@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: evidence-agent
+Version: 0.1.0
+Summary: EvidenceAgent: a verifiable RAG knowledge-base agent over FastAPI Chinese docs
+Requires-Python: >=3.11
+Requires-Dist: fastapi==0.168.3
+Requires-Dist: uvicorn==0.58.0
+Requires-Dist: httpx==0.29.0
+Requires-Dist: numpy==2.5.5
+Requires-Dist: scikit-learn==1.10.0
+Requires-Dist: jieba==0.42.1
+Requires-Dist: python-dotenv==1.2.4
+Provides-Extra: dev
+Requires-Dist: pytest==9.2.0; extra == "dev"

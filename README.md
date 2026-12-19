@@ -1,0 +1,180 @@
+# EvidenceAgent
+
+**每个答案，都有证据。** 一个面向 FastAPI 官方中文教程的可验证 RAG 知识库 Agent：先检索证据，再组织回答；引用可点回原文，证据不足就拒答。
+
+![EvidenceAgent 首页](docs/screenshots/home-v0.png)
+
+> 状态：v0.3 / Day 3 可运行增量。已配置本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
+
+## 现在有什么
+
+- **固定语料**：FastAPI 官方中文文档 `tutorial` 40 篇，commit `be154114d8e42cb8700f6da5e674581ee45acca0`（0.168.3），40 篇文档切为 **468 个证据块**（标题感知；展开 233 处 include、164 个去重 docs_src 文件）。
+- **四种可对比检索**：BM25、字符 n-gram TF-IDF → SVD 向量、RRF 混合、特征重排。
+- **真实评测**：两套各 50 题（dev + 独立 holdout，各 35 可回答 + 15 不可回答）；检索侧有 Hit@1/5、Recall@5、MRR@10、nDCG@10、P50/P95 延迟。
+- **回答编排**：`检索 → 证据 → 回答 → 引用校验 → 拒答`；产出答案、引用 JSON、证据列表与 trace。
+- **两种回答模式**：`extractive` 离线抽取基线（无需 Key，可复现）；`deepseek` JSON 生成 + 引用编号校验（需要 Key）。
+- **可演示界面**：EvidenceAgent Console（默认 `serve` 端口 8000；本次运行截图临时用 8765），支持 SSE 阶段事件、证据卡片、引用点击、执行轨迹。
+
+![EvidenceAgent 回答页](docs/screenshots/answer-deepseek-v0.png)
+
+<sub>上图：真实 `deepseek-chat` 回答；校验通过的 [E#] 引用在正文中显示为浅绿色可点击小标签。</sub>
+
+## 快速开始
+
+要求：Windows + Python 3.12（本机环境）；首次安装依赖约需几分钟。
+
+```powershell
+cd D:\edgu\evidence-agent
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\evidence-agent.exe build
+.\.venv\Scripts\evidence-agent.exe eval
+.\.venv\Scripts\evidence-agent.exe ask "怎么用 Field 给 Pydantic 模型字段添加校验和元数据？" --mode deepseek
+.\.venv\Scripts\evidence-agent.exe serve --port 8000
+```
+
+打开 <http://127.0.0.1:8000>。若要在浏览器里自动提问，可加 `?q=你的问题&mode=deepseek&retrieval=hybrid_rerank`。
+
+### 启用 DeepSeek 生成 / 复现回答层评测
+
+Key 只放本地 [.env](file:///D:/edgu/evidence-agent/.env)（已在 `.gitignore`）；**不要把 Key 提交或贴在对话里**。这台机器已配置 Key，所以 `serve` 后默认答复模式是 `auto → deepseek`；换机器时从 `.env.example` 复制再填。
+
+```powershell
+# dev：调试 prompt（只用于迭代，不作为泛化数字）
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\questions.jsonl --stem answer_deepseek_v0
+# holdout：锁定后验证（未用于调参）
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\test_questions.v0.jsonl --stem answer_deepseek_holdout_v0
+```
+
+脚本逐题调用 `deepseek-chat`（temperature=0，top_k=5）生成答案，再用同一个 `deepseek-chat` 按固定 rubric 做 LLM-as-judge，对照作者写的 `reference_answer` 与被引 excerpt。**这不是人工金标**：同模型自评可能偏宽，reference 也是作者/AI 初稿，只有一次 judge、没有第二评委或人工逐题标注。结果见下方“回答层”。
+
+## 评测结果（真实数字，2026-12-19）
+
+**检索与回答分开汇报。** 两套各 50 题（35 可回答 + 15 不可回答）：**dev** 用于找问题与选方案（不是最终数字）；**holdout** 是方案固定后另写的新题，未用于调参、未用于选阈值，引用成绩以它为主。两套题与 quote 都是 AI 起草并程序校验，仍需要人工复核。
+
+### 回答层 · DeepSeek holdout（LLM-as-judge，非人工金标）
+
+配置本地 Key 后，`deepseek-chat` 对 holdout 逐题作答，再由同一个 `deepseek-chat` 按固定 rubric 判分（对照作者参考答案 + 被引 excerpt）。
+
+| 指标 | 结果 |
+|---|---:|
+| 可回答题有作答 | 33/35 = 94.3% |
+| 回答正确（按 35 道可回答题；2 条拒答计错） | **32/35 = 91.4%** |
+| 回答正确（已作答的 33 条中） | 32/33 = 97.0% |
+| 不可回答题拒答 | **15/15 = 100%** |
+| 被引证据支持率（33 条已作答） | **33/33 = 100%** |
+| 回答延迟 P50 / P95（含检索与模型请求） | 786.6 / 1549.0 ms |
+| answer tokens / judge tokens | 65,906 / 29,106 |
+
+- **失败全部与检索有关**：3 道 top-5 未命中 gold 的可回答题正是全部失败（h007、h017 被模型拒答；h023 被 judge 判为不完整/错误）。检索 top-5 命中的 32 道可回答题：**32/32 judged correct**。
+- Wilson 95% CI：32/35 ≈ 77.6–97.0%；33/33 引用支持 ≈ 89.6–100%；15/15 拒答 ≈ 79.6–100%。n 很小，点估计不能当稳定能力。
+- 独立只读复核通读 33 条 judged：31 条无争议；边界偏宽的 h033（漏 SSE 事件内部格式）严格可降为 31/33 ≈ 88.6%；未发现明确错判。
+- 同 judge 的离线抽取基线（holdout）：回答正确 **11/35 = 31.4%**（among answered 11/31 = 35.5%），拒答 9/15 = 60%，引用支持 24/31 = 77.4%。
+- **LLM-as-judge caveats**：答题和判题都用 `deepseek-chat` 同一 endpoint、temperature 0、每问单次；没有人工逐题复核/第二评委/一致性指标；reference_answer 是作者/AI 初稿；`citations_support` 只看被引 excerpt 是否支持关键事实，不评引用是否最优或完整，且只覆盖 33 条作答，不覆盖拒答。
+
+完整结果：[answer_deepseek_holdout_v0.md](eval/reports/answer_deepseek_holdout_v0.md) · [answer_extractive_holdout_v0.md](eval/reports/answer_extractive_holdout_v0.md)（同 judge 基线）。**dev 回答层**：34/35 正确（97.1%）、15/15 拒答、35/35 引用支持（[answer_deepseek_v0.md](eval/reports/answer_deepseek_v0.md)）——只用于调试，泛化引用只取 holdout。
+
+### 检索层 · holdout 主结果（35 道可回答题）
+
+| 模式 | Hit@1 | Hit@5 | Recall@5 | MRR@10 | nDCG@10 | P50 / P95 延迟 |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.771 | 0.914 | 0.862 | 0.842 | 0.839 | 1.17 / 2.04 ms |
+| TF-IDF 向量（SVD 128d） | 0.543 | 0.857 | 0.757 | 0.682 | 0.694 | 4.21 / 4.50 ms |
+| 混合 RRF | 0.686 | 0.914 | 0.862 | 0.800 | 0.806 | 5.90 / 6.62 ms |
+| 混合 + 特征重排 | 0.800 | 0.914 | 0.862 | 0.855 | 0.841 | 5.98 / 6.60 ms |
+
+Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；Hit@1 28/35 vs 27/35；Hit@5 都是 32/35。配对 bootstrap（5000 次）的 MRR 差 95% CI 为 [-0.008, +0.046]，2 胜 2 负 31 平——**不能声称显著优于 BM25**。3 道题 gold 不在 top 5（h007 / h017 / h023），其中 h007 不在 top 10。**BM25 是强 baseline，这就是结果。** 这不是通用能力证明，也不是回答准确率。
+
+完整报告：[eval/reports/retrieval_holdout_v0.md](eval/reports/retrieval_holdout_v0.md)。
+
+### 开发集检索（用于找问题，不用来吹成绩）
+
+| 模式 | Hit@5 | MRR@10 |
+|---|---:|---:|
+| BM25 | 1.000 | 0.843 |
+| TF-IDF 向量 | 0.857 | 0.623 |
+| 混合 RRF | 1.000 | 0.829 |
+| 混合 + 特征重排 | 1.000 | 0.855 |
+
+开发集比 holdout 乐观（例如 Hit@5 从 1.000 掉到 0.914），所以**不引用 dev 当泛化成绩**。完整报告：[eval/reports/retrieval_v0.md](eval/reports/retrieval_v0.md)。
+
+### 离线抽取基线的门控（holdout 诊断，不是回答准确率）
+
+- 确定性门控（`min_coverage=0.40`）：可回答 31/35 有回答（4 误拒），不可回答 9/15 拒答（6 误答）。这个阈值是看 dev 后选的，holdout 未再调。
+- 同 judge 的 holdout 语义结果：正确 11/35 = 31.4%，among answered 11/31 = 35.5%，拒答 9/15 = 60%，引用支持 24/31 = 77.4%。
+- 引用编号按构造与用到的证据一致（不是独立质量指标）；不代表语义支持，也不代表回答正确。
+
+详见 [extractive_baseline_holdout_v0.md](eval/reports/extractive_baseline_holdout_v0.md) 与 [extractive_baseline_v0.md](eval/reports/extractive_baseline_v0.md)。
+
+## 工作方式
+
+```mermaid
+flowchart LR
+  Q[用户问题] --> R[search_docs]
+  R --> B[BM25]
+  R --> V[字符 n-gram TF-IDF → SVD 向量]
+  B --> F[RRF 融合]
+  V --> F
+  F --> RR[特征重排 top 30 → top 5]
+  RR --> E[EvidenceAgent]
+  E --> X{回答模式}
+  X -->|deepseek| L[DeepSeek JSON: answer + cited_evidence]
+  X -->|extractive| EX[句子覆盖度抽取 + 门控]
+  L --> C[引用编号校验]
+  EX --> C
+  C --> O[答案 · 引用 · 证据 · trace]
+```
+
+- `search_docs` 返回带 `chunk_id`、来源文件、标题路径、官网链接的 top-k 证据。
+- `deepseek` 模式只允许模型看这 top-k 证据；模型必须返回 JSON 的 `answer` 与 `cited_evidence`。引用了不存在的编号，或 `sufficient=false`，就变成拒答。
+- `extractive` 模式不调用大模型：按问题词覆盖度选句、附 `[E#]` 引用，用启发式覆盖度门控。它只是 baseline，不是最终回答能力。
+- Web 的 `/api/ask/stream` 用 SSE 发送 `status → evidence → answer → trace → done` 阶段事件。**当前是计算完成后依次发出阶段事件，不是逐 token 流式**；后续可改成真正的增量输出。
+
+## 目录
+
+```text
+evidence-agent/
+  PROJECT_BRIEF.md              # 范围、验收标准、2 小时/天里程碑
+  src/evidence_agent/
+    corpus.py                   # 标题感知切片 + docs_src 代码片段展开
+    retrieval.py                # BM25 / 向量 / RRF / 特征重排
+    answer.py                   # EvidenceAgent: 抽取/DeepSeek + 引用校验
+    answer_eval.py              # 回答层评测：LLM judge 指标与报告
+    evaluation.py               # 检索评测与 Markdown 报告
+    api.py                      # FastAPI + SSE + 静态页
+    cli.py                      # build / stats / ask / eval / serve
+  web/                          # 无外部依赖的单页 console
+  data/raw/fastapi-zh/          # 40 篇 pinned 文档
+  data/processed/chunks.jsonl   # 468 个可重建 chunks
+  eval/questions.jsonl          # dev 50 题（35 可回答 + 15 不可回答）
+  eval/test_questions.v0.jsonl  # 独立 holdout 50 题（未用于调参）
+  eval/reports/                 # 检索 + 回答评测 JSON/Markdown（dev + holdout）
+  scripts/run_answer_eval.py    # 回答层评测命令入口
+  docs/                         # 架构、Day1/2/3 记录、演示脚本、简历草稿
+  tests/                        # 27 tests
+```
+
+## 已经做过 / 下一步
+
+**Day 1 完成：** 固定语料 → 切片 → 四路检索 → 第一轮评测 → 50 题初稿 → 离线回答基线 → API/SSE/UI → 27 个测试通过。
+
+**Day 2 已完成：** 独立 holdout 50 题（未用于调参，跑出 0.914 Hit@5 等更保守结果）；paired bootstrap CI；答案层评测脚本 + LLM judge 指标；3 分钟演示脚本；复核对 tokenizer / 延迟 / 引用校验等修正。
+
+**Day 3 已完成：** 配置本地 Key → 真实 `deepseek-chat` 跑完 dev + holdout 回答层评测 → 同 judge 离线基线对比 → Wilson CI / 失败归因 → 独立只读复核 33 条 judged → 把真实回答层指标写进简历 v5（`D:\edgu\郑增林简历.pdf`，仍 1 页）。
+
+**还能继续做（非本 goal 阻塞）：** 人工逐题复核 LLM judge；补第二评委/一致性；录制 3 分钟演示视频；扩充 held-out 测试集。
+
+## 局限
+
+- 检索的向量基线是字符 n-gram TF-IDF + SVD，不是预训练 embedding；特征重排是透明规则，不是 cross-encoder，其权重在首轮评测前固定，未做超参搜索。
+- 检索延迟是单机、暖机后、每条问题 3 次进程内 `search` 的中位数；不含索引构建（约 1.5 s）、回答时间、网络或 UI。P50/P95 会随运行波动。
+- 两套各 50 题均由 AI 起草并程序校验 quote 可命中；holdout 未用于调参，但尚未经过人工复核。
+- 当前代表性数字是 **holdout**：检索 Hit@5 0.914、rerank MRR@10 0.855（CI 含 0）；回答正确 32/35（LLM-as-judge）。dev（Hit@5 1.000、回答 34/35）更乐观，不引用它作为泛化成绩。
+- 回答层数字来自同模型 LLM-as-judge，没有人工逐题复核、第二评委或多次运行一致性检验；h033 是边界偏宽，严格可降为 31/33（88.6%）。
+- 语料只覆盖 FastAPI 中文 tutorial 的 40 篇，不含 advanced/reference/dependencies 子目录，不能回答这些范围外的问题。
+- 回答评测的 3 个失败全部对应 3 个 retrieval top-5 miss；改善方向首先是检索。
+- LLM-as-judge 的 `citations_support` 只看被引 excerpt 能否支持关键事实，不评引用是否最优或完整；33/33 只覆盖已作答样本。
+
+## 语料与许可
+
+FastAPI 文档来自 <https://github.com/fastapi/fastapi>，固定 commit `be154114d8e42cb8700f6da5e674581ee45acca0`，MIT License；原始清单见 [data/raw/source_manifest.json](data/raw/source_manifest.json)，许可全文见 [data/raw/fastapi-LICENSE.txt](data/raw/fastapi-LICENSE.txt)。

@@ -1,0 +1,485 @@
+{
+  "generated_at": "2026-12-19T03:11:03.164883+00:00",
+  "mode": "extractive",
+  "note": "Gate behavior diagnostic only. The 0.40 coverage gate was chosen after inspecting this same draft set; not a held-out evaluation and not answer semantic accuracy. Extractive citation markers are derived from the same used-evidence list by construction, so they are not an independent citation-support metric.",
+  "metrics": {
+    "n_total": 50,
+    "n_answerable": 35,
+    "n_unanswerable": 15,
+    "answerable_answered": 31,
+    "answerable_coverage": 0.8857,
+    "unanswerable_refused": 7,
+    "unanswerable_refusal_rate": 0.4667,
+    "gate_accuracy": 0.76,
+    "latency_p50_ms": 10.7,
+    "latency_p95_ms": 13.8
+  },
+  "false_negatives": [
+    "q001 · 我刚装好 uv，想从零建一个最小的 FastAPI 项目并跑起来：需要执行哪些命令、把示例代码放在哪里、启动后交互式 API 文档在哪个地址？",
+    "q011 · 我在路径操作里把 `session_id` 声明成普通参数（没有用 `Cookie`），结果它被当成了查询参数。这是为什么？",
+    "q013 · 用户相关的数据模型为什么要拆成多个（例如输入模型、输出模型、数据库模型）？密码字段在这几个模型里分别该怎么安排？",
+    "q026 · 我想用 FastAPI 实现 SSE 流式响应，应该使用哪个 response class，怎么在路径操作里声明？"
+  ],
+  "false_positives": [
+    "q038 · 怎么用 `Depends` 声明可复用的依赖项，并在多个路径操作之间共享同一个 `get_db` 依赖？",
+    "q044 · 怎么用 pytest fixture 在多个测试之间复用同一个 `TestClient` 实例？",
+    "q045 · 如何用 pytest-asyncio 为 async 路径操作函数编写异步测试？",
+    "q046 · 怎么用 Jinja2 模板渲染 HTML 页面，并从路径操作返回模板响应？",
+    "q047 · 如何配置 FastAPI 的日志，例如自定义日志级别和输出格式？",
+    "q048 · 如何在路径操作里获取客户端 IP 地址？",
+    "q049 · 如何用 Alembic 初始化迁移环境，并自动生成、执行数据库迁移脚本？",
+    "q050 · 如何在 FastAPI 中集成 GraphQL（例如使用 Strawberry）并定义查询？"
+  ],
+  "rows": [
+    {
+      "id": "q001",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": false,
+      "latency_ms": 9.2,
+      "citation_valid": true,
+      "question": "我刚装好 uv，想从零建一个最小的 FastAPI 项目并跑起来：需要执行哪些命令、把示例代码放在哪里、启动后交互式 API 文档在哪个地址？"
+    },
+    {
+      "id": "q002",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 12.0,
+      "citation_valid": true,
+      "question": "我同时定义了 `/users/me` 和 `/users/{user_id}` 两个路径操作，访问 `/users/me` 时却被当成 `user_id=\"me\"` 处理了，为什么？应该怎么改？"
+    },
+    {
+      "id": "q003",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 12.2,
+      "citation_valid": true,
+      "question": "接口的查询参数 `skip=0`、`limit=10` 都有默认值。如果我只请求 `/items/?skip=20`，`skip` 和 `limit` 最终各是多少？"
+    },
+    {
+      "id": "q004",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 11.9,
+      "citation_valid": true,
+      "question": "一个路径操作同时有路径参数 `item_id`、普通类型参数 `q` 和一个 Pydantic 模型参数 `item` 时，FastAPI 依据什么规则决定它们分别从路径、查询还是请求体读取？"
+    },
+    {
+      "id": "q005",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 10.1,
+      "citation_valid": true,
+      "question": "在 Pydantic 模型里用 `Field` 给字段声明校验和元数据时，`Field` 应该从哪里导入？"
+    },
+    {
+      "id": "q006",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 13.6,
+      "citation_valid": true,
+      "question": "我的路径操作只接收一个 `Item` 模型参数，但希望请求体是 `{\"item\": {...}}` 这种带 `item` 键的形式。该怎么声明？"
+    },
+    {
+      "id": "q007",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 14.7,
+      "citation_valid": true,
+      "question": "把模型里的 `tags` 声明为 `set[str]` 后，如果客户端传来的 JSON 中有重复标签，会发生什么？返回值也会去重吗？"
+    },
+    {
+      "id": "q008",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 10.5,
+      "citation_valid": true,
+      "question": "更新资源时 `PUT` 和 `PATCH` 有什么区别？为什么用 `PUT` 做部分更新可能会把没传的字段改回默认值？"
+    },
+    {
+      "id": "q009",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 12.3,
+      "citation_valid": true,
+      "question": "查询参数 `q` 是可选的，但我想在提供了它的前提下限制最大长度为 50 个字符，用 `Annotated` 写法应该怎么声明？"
+    },
+    {
+      "id": "q010",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 11.6,
+      "citation_valid": true,
+      "question": "路径参数 `item_id` 是整数，我想要求它大于等于 1，应该给 `Path(...)` 传哪个校验参数？"
+    },
+    {
+      "id": "q011",
+      "answerable": true,
+      "type": "behavior",
+      "answered": false,
+      "latency_ms": 8.5,
+      "citation_valid": true,
+      "question": "我在路径操作里把 `session_id` 声明成普通参数（没有用 `Cookie`），结果它被当成了查询参数。这是为什么？"
+    },
+    {
+      "id": "q012",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 12.0,
+      "citation_valid": true,
+      "question": "代码里写 `user_agent: str` 能接收到 HTTP 请求头 `user-agent` 吗？如果不想让下划线自动转连字符，该设置哪个参数？"
+    },
+    {
+      "id": "q013",
+      "answerable": true,
+      "type": "fact",
+      "answered": false,
+      "latency_ms": 8.7,
+      "citation_valid": true,
+      "question": "用户相关的数据模型为什么要拆成多个（例如输入模型、输出模型、数据库模型）？密码字段在这几个模型里分别该怎么安排？"
+    },
+    {
+      "id": "q014",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 13.1,
+      "citation_valid": true,
+      "question": "在 FastAPI 中使用 `datetime.datetime` 类型的参数或字段时，它在请求和响应里会以什么形式表示？"
+    },
+    {
+      "id": "q015",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 13.8,
+      "citation_valid": true,
+      "question": "`jsonable_encoder()` 对一个含 `datetime` 的 Pydantic 模型调用后会返回什么？是 JSON 字符串吗？"
+    },
+    {
+      "id": "q016",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 10.6,
+      "citation_valid": true,
+      "question": "`response_model` 参数和函数返回类型注解有什么区别？两者同时声明时以哪个为准？"
+    },
+    {
+      "id": "q017",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 12.4,
+      "citation_valid": true,
+      "question": "响应里有 `tax`、`tags` 这类带默认值的字段，但我希望响应只返回实际设置过的值、省略默认值，应该设置哪个参数？"
+    },
+    {
+      "id": "q018",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 11.7,
+      "citation_valid": true,
+      "question": "FastAPI 路径操作的默认响应状态码是多少？`201` 和 `204` 分别表示什么？"
+    },
+    {
+      "id": "q019",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 8.0,
+      "citation_valid": true,
+      "question": "我想彻底关闭 OpenAPI 模式和随之提供的文档界面，应该给 `FastAPI()` 传什么参数？"
+    },
+    {
+      "id": "q020",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 7.3,
+      "citation_valid": true,
+      "question": "自动文档 UI 里标签（tags）的显示顺序是由什么决定的？"
+    },
+    {
+      "id": "q021",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 9.4,
+      "citation_valid": true,
+      "question": "`Body()` 的 `examples` 和 `openapi_examples` 有什么区别？为什么 Swagger UI 里用前者看不到多个示例？"
+    },
+    {
+      "id": "q022",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 11.1,
+      "citation_valid": true,
+      "question": "如果路径操作没有定义 `response_description`，FastAPI 会自动生成什么响应描述？"
+    },
+    {
+      "id": "q023",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 15.1,
+      "citation_valid": true,
+      "question": "在 SQLModel 示例里，PATCH 更新 hero 时怎样只更新客户端实际发送的字段，而不用默认值覆盖已有数据？"
+    },
+    {
+      "id": "q024",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 11.1,
+      "citation_valid": true,
+      "question": "FastAPI 的 `HTTPException` 和 Starlette 的 `HTTPException` 有什么区别？注册自定义异常处理器时应该注册哪一个？"
+    },
+    {
+      "id": "q025",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 10.2,
+      "citation_valid": true,
+      "question": "在 `main.py` 里写了 `if __name__ == \"__main__\": uvicorn.run(app, ...)`，这行什么时候会执行、什么时候不会？"
+    },
+    {
+      "id": "q026",
+      "answerable": true,
+      "type": "how_to",
+      "answered": false,
+      "latency_ms": 8.5,
+      "citation_valid": true,
+      "question": "我想用 FastAPI 实现 SSE 流式响应，应该使用哪个 response class，怎么在路径操作里声明？"
+    },
+    {
+      "id": "q027",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 10.1,
+      "citation_valid": true,
+      "question": "用 FastAPI 流式传输 JSON Lines 时，响应的内容类型是什么？它和普通 JSON 数组有什么区别？"
+    },
+    {
+      "id": "q028",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 11.2,
+      "citation_valid": true,
+      "question": "我有一组表单字段想复用 Pydantic 模型来声明（比如 `username`、`password`），应该怎么做？"
+    },
+    {
+      "id": "q029",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 11.0,
+      "citation_valid": true,
+      "question": "我启用了 `allow_credentials=True`（需要跨域携带 Cookie），这时 `allow_origins`、`allow_methods`、`allow_headers` 还能用 `['*']` 吗？应该怎么配？"
+    },
+    {
+      "id": "q030",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 9.2,
+      "citation_valid": true,
+      "question": "只想托管静态文件时可以用 `StaticFiles`，而要托管带客户端路由的前端应用时，文档为什么建议改用 `app.frontend()`？两者是什么关系？"
+    },
+    {
+      "id": "q031",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 10.8,
+      "citation_valid": true,
+      "question": "用 `app.frontend(..., fallback=\"index.html\")` 托管 SPA 后，访问不存在的 `/dashboard/settings` 会返回什么？缺失的 JS/CSS 文件也会返回 index.html 吗？"
+    },
+    {
+      "id": "q032",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 12.0,
+      "citation_valid": true,
+      "question": "查询参数模型、Header 参数模型和 Cookie 参数模型在“可选参数模型”上的规则是否一致？如果一组字段里只发送其中一个，会发生什么？"
+    },
+    {
+      "id": "q033",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 12.5,
+      "citation_valid": true,
+      "question": "我想在同一个请求里同时接收文本表单字段和上传文件：该用哪些参数类型？能同时再声明一个 JSON `Body` 字段吗？"
+    },
+    {
+      "id": "q034",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 11.0,
+      "citation_valid": true,
+      "question": "同时使用了 `yield` 依赖、中间件和 `BackgroundTasks` 时，它们的退出/执行先后顺序是怎样的？多个中间件之间又是谁先谁后？"
+    },
+    {
+      "id": "q035",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 13.1,
+      "citation_valid": true,
+      "question": "按“更大的应用”拆成 `app/main.py` 和 `app/routers/` 后，`test_main.py` 应该放在哪里、怎么导入 `app` 并创建 `TestClient`？"
+    },
+    {
+      "id": "q036",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 8.3,
+      "citation_valid": true,
+      "question": "我想做一个实时聊天功能，应该怎样用 FastAPI 的 WebSocket 写服务端并让浏览器连接？"
+    },
+    {
+      "id": "q037",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 7.6,
+      "citation_valid": true,
+      "question": "如何实现基于 JWT 的登录认证：用户登录成功后签发 token，之后的请求再校验它？"
+    },
+    {
+      "id": "q038",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 13.0,
+      "citation_valid": true,
+      "question": "怎么用 `Depends` 声明可复用的依赖项，并在多个路径操作之间共享同一个 `get_db` 依赖？"
+    },
+    {
+      "id": "q039",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 8.3,
+      "citation_valid": true,
+      "question": "如何使用 `lifespan` 在应用启动时初始化连接池，并在应用关闭时释放资源？"
+    },
+    {
+      "id": "q040",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.4,
+      "citation_valid": true,
+      "question": "怎么用 Docker 打包 FastAPI 应用，并用 Gunicorn 启动多个 worker 部署到生产环境？"
+    },
+    {
+      "id": "q041",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.1,
+      "citation_valid": true,
+      "question": "怎样让 `fastapi dev` 或 uvicorn 使用自签 HTTPS 证书启动？"
+    },
+    {
+      "id": "q042",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 7.4,
+      "citation_valid": true,
+      "question": "如何给接口加限流，比如限制每个 IP 每分钟最多 60 次请求？"
+    },
+    {
+      "id": "q043",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 7.7,
+      "citation_valid": true,
+      "question": "如何用 `FileResponse` 或 `StreamingResponse` 让客户端下载一个大文件？"
+    },
+    {
+      "id": "q044",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 12.0,
+      "citation_valid": true,
+      "question": "怎么用 pytest fixture 在多个测试之间复用同一个 `TestClient` 实例？"
+    },
+    {
+      "id": "q045",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 10.3,
+      "citation_valid": true,
+      "question": "如何用 pytest-asyncio 为 async 路径操作函数编写异步测试？"
+    },
+    {
+      "id": "q046",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 9.9,
+      "citation_valid": true,
+      "question": "怎么用 Jinja2 模板渲染 HTML 页面，并从路径操作返回模板响应？"
+    },
+    {
+      "id": "q047",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 9.7,
+      "citation_valid": true,
+      "question": "如何配置 FastAPI 的日志，例如自定义日志级别和输出格式？"
+    },
+    {
+      "id": "q048",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 8.6,
+      "citation_valid": true,
+      "question": "如何在路径操作里获取客户端 IP 地址？"
+    },
+    {
+      "id": "q049",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 8.6,
+      "citation_valid": true,
+      "question": "如何用 Alembic 初始化迁移环境，并自动生成、执行数据库迁移脚本？"
+    },
+    {
+      "id": "q050",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 12.1,
+      "citation_valid": true,
+      "question": "如何在 FastAPI 中集成 GraphQL（例如使用 Strawberry）并定义查询？"
+    }
+  ]
+}

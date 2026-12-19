@@ -1,0 +1,484 @@
+{
+  "generated_at": "2026-12-19T03:18:38.644524+00:00",
+  "evaluation_set": "holdout",
+  "mode": "extractive",
+  "note": "Gate behavior diagnostic on the locked holdout set. The 0.40 gate was fixed on dev before this set; not answer semantic accuracy. Extractive citation markers are derived from the same used-evidence list by construction, so they are not an independent citation-support metric.",
+  "metrics": {
+    "n_total": 50,
+    "n_answerable": 35,
+    "n_unanswerable": 15,
+    "answerable_answered": 31,
+    "answerable_coverage": 0.8857,
+    "unanswerable_refused": 9,
+    "unanswerable_refusal_rate": 0.6,
+    "gate_accuracy": 0.8,
+    "latency_p50_ms": 10.5,
+    "latency_p95_ms": 15.3
+  },
+  "false_negatives": [
+    "h003 · 我有个耗时字段想直接用 `datetime.timedelta` 声明。按文档，它在请求和响应里默认会换算成什么类型和单位？Pydantic 还支持哪种表示方式？",
+    "h014 · 我想统一修改请求数据校验失败时的响应格式，应该注册哪个异常的处理器？处理器里怎样拿到客户端发来的无效请求体？",
+    "h017 · 有一个旧接口暂时还不能删除，但我希望自动文档把它清楚地标为已弃用，应该在路径操作装饰器上传什么参数？",
+    "h026 · `BackgroundTasks` 和 `BackgroundTask` 有什么区别？如果我只想单独用一个后台任务，该怎么做？"
+  ],
+  "false_positives": [
+    "h038 · 如何用 `pydantic-settings`（或 `BaseSettings`）从 `.env` 文件读取应用配置？",
+    "h043 · 如何用 SQLAlchemy 的 `AsyncSession` / `create_async_engine` 把 SQLModel 示例改造成异步数据库访问？",
+    "h045 · 把应用部署在 Nginx 反向代理的子路径（例如 /api）下时，如何设置 `root_path` 让文档和路由正确生成？",
+    "h046 · 如何为 GET 响应设置 ETag，并在客户端带 `If-None-Match` 时返回 304？",
+    "h048 · 怎样给某个路径操作设置请求超时，例如处理超过 5 秒就自动中断并返回 504？",
+    "h050 · 如何用 passlib 和 bcrypt 对用户密码做安全哈希后再存入数据库？"
+  ],
+  "rows": [
+    {
+      "id": "h001",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 13.1,
+      "citation_valid": true,
+      "question": "`Query`、`Path`、`Body` 与 Pydantic 的 `Field` 在内部类层次上有什么关系？从 `fastapi` 导入的 `Query` 是类还是函数？"
+    },
+    {
+      "id": "h002",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 12.8,
+      "citation_valid": true,
+      "question": "在某个 Cookie 参数模型里把模型配置设为 `extra=\"forbid\"`，它只拦截该模型自己声明的 cookie 吗？"
+    },
+    {
+      "id": "h003",
+      "answerable": true,
+      "type": "fact",
+      "answered": false,
+      "latency_ms": 10.1,
+      "citation_valid": true,
+      "question": "我有个耗时字段想直接用 `datetime.timedelta` 声明。按文档，它在请求和响应里默认会换算成什么类型和单位？Pydantic 还支持哪种表示方式？"
+    },
+    {
+      "id": "h004",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 12.4,
+      "citation_valid": true,
+      "question": "同一个使用 `File` 和 `Form` 的请求里，可以把一部分文件声明为 `bytes`、另一部分声明为 `UploadFile` 吗？"
+    },
+    {
+      "id": "h005",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 12.4,
+      "citation_valid": true,
+      "question": "把路径操作的 `status_code` 设为 `204` 时，响应还能带响应体吗？为什么？"
+    },
+    {
+      "id": "h006",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 10.8,
+      "citation_valid": true,
+      "question": "`openapi_examples` 接收的 `dict` 中，每个具体示例的 `dict` 可以写哪些字段？"
+    },
+    {
+      "id": "h007",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 15.3,
+      "citation_valid": true,
+      "question": "SQLite 引擎的 `connect_args={\"check_same_thread\": False}` 是为了解决什么问题？"
+    },
+    {
+      "id": "h008",
+      "answerable": true,
+      "type": "fact",
+      "answered": true,
+      "latency_ms": 13.6,
+      "citation_valid": true,
+      "question": "在 `Header` 参数中把重复出现的请求头（例如两次 `X-Token`）声明为 `list[str]`，会收到什么？文档里的响应示例是什么？"
+    },
+    {
+      "id": "h009",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 15.5,
+      "citation_valid": true,
+      "question": "`app/internal/admin.py` 里的 `APIRouter` 是组织内多个项目共享的，不能改它；我只想在自己的应用里给它统一加 `/admin` 前缀、`admin` 标签、`get_token_header` 依赖和 `418` 响应，应该怎么做？"
+    },
+    {
+      "id": "h010",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 16.6,
+      "citation_valid": true,
+      "question": "路径操作已经有 `item` 和 `user` 两个 Pydantic 模型参数，我还想把单一值 `importance` 也放进同一个 JSON 请求体，而不是让它变成查询参数，应该怎么声明？"
+    },
+    {
+      "id": "h011",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 12.1,
+      "citation_valid": true,
+      "question": "如果客户端发来的 JSON 请求体最外层直接就是一个数组（例如图片对象组成的列表），路径操作函数的参数应该如何声明？"
+    },
+    {
+      "id": "h012",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 10.2,
+      "citation_valid": true,
+      "question": "我想在 VS Code 里调试用 `uvicorn.run()` 直接从代码启动的 FastAPI 应用，文档建议选择哪个调试配置？"
+    },
+    {
+      "id": "h013",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 11.4,
+      "citation_valid": true,
+      "question": "我的应用文件是 `backend/main.py`，希望 `fastapi` 命令不用每次传路径或 `--entrypoint` 就能找到 `app`。`pyproject.toml` 里应该怎么写？"
+    },
+    {
+      "id": "h014",
+      "answerable": true,
+      "type": "how_to",
+      "answered": false,
+      "latency_ms": 8.4,
+      "citation_valid": true,
+      "question": "我想统一修改请求数据校验失败时的响应格式，应该注册哪个异常的处理器？处理器里怎样拿到客户端发来的无效请求体？"
+    },
+    {
+      "id": "h015",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 10.5,
+      "citation_valid": true,
+      "question": "我用 `uv add \"fastapi[standard]\"` 安装时不想带上 `fastapi-cloud-cli`，应该改用哪个安装命令？"
+    },
+    {
+      "id": "h016",
+      "answerable": true,
+      "type": "how_to",
+      "answered": true,
+      "latency_ms": 8.0,
+      "citation_valid": true,
+      "question": "我想把 Swagger UI 挂到 `/documentation`，同时关闭 ReDoc，应该给 `FastAPI()` 传哪两个参数？"
+    },
+    {
+      "id": "h017",
+      "answerable": true,
+      "type": "how_to",
+      "answered": false,
+      "latency_ms": 7.5,
+      "citation_valid": true,
+      "question": "有一个旧接口暂时还不能删除，但我希望自动文档把它清楚地标为已弃用，应该在路径操作装饰器上传什么参数？"
+    },
+    {
+      "id": "h018",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 10.8,
+      "citation_valid": true,
+      "question": "用 `PATCH` 做部分更新时，如果输入模型里仍有必填字段，而客户端只发送了要改的字段，会发生什么？"
+    },
+    {
+      "id": "h019",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 11.8,
+      "citation_valid": true,
+      "question": "查询参数 `short` 声明为 `bool` 后，`?short=on`、`?short=0`、`?short=` 和 `?short=maybe` 分别会怎样？"
+    },
+    {
+      "id": "h020",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 9.1,
+      "citation_valid": true,
+      "question": "在 `/docs` 的 API 文档 UI 中，我按提示填写了 cookie 并点击 Execute，但后端看起来像没有收到；这是为什么？"
+    },
+    {
+      "id": "h021",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 10.3,
+      "citation_valid": true,
+      "question": "在 Python 3.10 中，为什么不能在 `response_model` 里直接写 `response_model=PlaneItem | CarItem`？应该怎么写？"
+    },
+    {
+      "id": "h022",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 9.6,
+      "citation_valid": true,
+      "question": "我用 `app.frontend()` 托管前端，但构建目录暂时还没生成。`check_dir=\"auto\"` 在开发环境和其它环境下分别会怎样？"
+    },
+    {
+      "id": "h023",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 12.2,
+      "citation_valid": true,
+      "question": "路径参数 `item_id` 写成 `item_id: int | None`，或者给它加默认值，能让它变成可选吗？"
+    },
+    {
+      "id": "h024",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 14.4,
+      "citation_valid": true,
+      "question": "同时声明了两个查询参数模型（比如 `pagination` 和 `filters`）后，客户端请求的查询字符串要按 `?pagination.limit=...` 这种带模型名的嵌套形式来写吗？"
+    },
+    {
+      "id": "h025",
+      "answerable": true,
+      "type": "behavior",
+      "answered": true,
+      "latency_ms": 12.1,
+      "citation_valid": true,
+      "question": "Header 参数模型配置了 `extra=\"allow\"`，客户端只发送了 `Host` 头（没有任何已声明字段）时，这个模型会被当作已提供吗？"
+    },
+    {
+      "id": "h026",
+      "answerable": true,
+      "type": "compare",
+      "answered": false,
+      "latency_ms": 7.5,
+      "citation_valid": true,
+      "question": "`BackgroundTasks` 和 `BackgroundTask` 有什么区别？如果我只想单独用一个后台任务，该怎么做？"
+    },
+    {
+      "id": "h027",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 10.5,
+      "citation_valid": true,
+      "question": "上传文件时，把参数声明为 `bytes` 和声明为 `UploadFile` 有什么区别？各自适合什么场景？"
+    },
+    {
+      "id": "h028",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 9.4,
+      "citation_valid": true,
+      "question": "路径模板 `/files/{file_path}` 与 `/files/{file_path:path}` 相比，哪一种能让参数包含 `/`？使用后者的 URL 写法和文档影响是什么？"
+    },
+    {
+      "id": "h029",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 11.4,
+      "citation_valid": true,
+      "question": "只想从响应里去掉少数字段时，用 `response_model_include`/`response_model_exclude` 和另建一个输出模型相比，文档更推荐哪种？为什么？"
+    },
+    {
+      "id": "h030",
+      "answerable": true,
+      "type": "compare",
+      "answered": true,
+      "latency_ms": 8.9,
+      "citation_valid": true,
+      "question": "用 `StaticFiles` 挂载一个静态目录，和用 `APIRouter` 组织一组路由，在 OpenAPI 文档的收录上有什么不同？"
+    },
+    {
+      "id": "h031",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 11.9,
+      "citation_valid": true,
+      "question": "我在自定义 HTTP 中间件里给响应加了 `X-Process-Time` 头，但浏览器里的前端 JS 读不到它。除了中间件本身，还要在 CORS 配置里设置哪个参数？"
+    },
+    {
+      "id": "h032",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 13.8,
+      "citation_valid": true,
+      "question": "在 `TestClient` 测试里，我想把路径操作使用的一个 Pydantic 模型直接作为 JSON 数据传给 client，但文档说这样不行；应该怎么转换？"
+    },
+    {
+      "id": "h033",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 7.6,
+      "citation_valid": true,
+      "question": "SSE 和 JSON Lines 都用于流式发送数据，它们在响应格式和浏览器支持上有什么区别？"
+    },
+    {
+      "id": "h034",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 11.5,
+      "citation_valid": true,
+      "question": "用表单模型声明一个 HTML 复选框的布尔字段时，默认值应该怎么设？未选中和选中时分别会发生什么？"
+    },
+    {
+      "id": "h035",
+      "answerable": true,
+      "type": "multi_section",
+      "answered": true,
+      "latency_ms": 12.5,
+      "citation_valid": true,
+      "question": "我给查询参数写了 `q: Annotated[str | None, Query(min_length=3)]`，但没有写默认值。这个参数是可选的吗？客户端不传、传 `?q=None`、传 `?q=` 分别会怎样？"
+    },
+    {
+      "id": "h036",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 7.6,
+      "citation_valid": true,
+      "question": "如何给 FastAPI 应用加上 GZip 响应压缩，比如用 `GZipMiddleware` 压缩大响应？"
+    },
+    {
+      "id": "h037",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 8.3,
+      "citation_valid": true,
+      "question": "写测试时如何用 `dependency_overrides` 把真实的数据库依赖替换成测试用的替代实现？"
+    },
+    {
+      "id": "h038",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 12.6,
+      "citation_valid": true,
+      "question": "如何用 `pydantic-settings`（或 `BaseSettings`）从 `.env` 文件读取应用配置？"
+    },
+    {
+      "id": "h039",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 7.5,
+      "citation_valid": true,
+      "question": "登录成功后，如何用响应对象的 `set_cookie()` 给浏览器写入一个名为 `login_session` 的 Cookie？"
+    },
+    {
+      "id": "h040",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.3,
+      "citation_valid": true,
+      "question": "如何限制上传文件的大小，例如文件超过 5MB 时返回 413 错误？"
+    },
+    {
+      "id": "h041",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 8.2,
+      "citation_valid": true,
+      "question": "如何为 FastAPI 应用接入 OpenTelemetry，做分布式链路追踪？"
+    },
+    {
+      "id": "h042",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.9,
+      "citation_valid": true,
+      "question": "如何暴露 Prometheus 指标（/metrics），供 Prometheus 和 Grafana 抓取监控？"
+    },
+    {
+      "id": "h043",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 11.9,
+      "citation_valid": true,
+      "question": "如何用 SQLAlchemy 的 `AsyncSession` / `create_async_engine` 把 SQLModel 示例改造成异步数据库访问？"
+    },
+    {
+      "id": "h044",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.9,
+      "citation_valid": true,
+      "question": "如何把默认的 JSON 响应换成 `ORJSONResponse`（或用 orjson）来提升序列化性能？"
+    },
+    {
+      "id": "h045",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 9.5,
+      "citation_valid": true,
+      "question": "把应用部署在 Nginx 反向代理的子路径（例如 /api）下时，如何设置 `root_path` 让文档和路由正确生成？"
+    },
+    {
+      "id": "h046",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 10.1,
+      "citation_valid": true,
+      "question": "如何为 GET 响应设置 ETag，并在客户端带 `If-None-Match` 时返回 304？"
+    },
+    {
+      "id": "h047",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 8.0,
+      "citation_valid": true,
+      "question": "基于 Cookie 登录的表单应用，怎样做 CSRF 防护（例如校验 CSRF token）？"
+    },
+    {
+      "id": "h048",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 7.8,
+      "citation_valid": true,
+      "question": "怎样给某个路径操作设置请求超时，例如处理超过 5 秒就自动中断并返回 504？"
+    },
+    {
+      "id": "h049",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": false,
+      "latency_ms": 6.9,
+      "citation_valid": true,
+      "question": "怎样用 pytest-cov 统计测试覆盖率并生成覆盖率报告？"
+    },
+    {
+      "id": "h050",
+      "answerable": false,
+      "type": "unanswerable",
+      "answered": true,
+      "latency_ms": 11.4,
+      "citation_valid": true,
+      "question": "如何用 passlib 和 bcrypt 对用户密码做安全哈希后再存入数据库？"
+    }
+  ]
+}

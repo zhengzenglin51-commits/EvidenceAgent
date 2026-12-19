@@ -1,0 +1,3510 @@
+{
+  "n_answerable": 35,
+  "n_total": 50,
+  "metrics": {
+    "bm25": {
+      "summary": {
+        "n": 35,
+        "hit_at_1": 0.7714,
+        "hit_at_5": 0.9143,
+        "recall_at_5": 0.8619,
+        "mrr_at_10": 0.8417,
+        "ndcg_at_10": 0.839,
+        "misses": 1,
+        "latency_p50_ms": 1.167,
+        "latency_p95_ms": 2.042
+      },
+      "by_type": {
+        "behavior": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.75
+        },
+        "compare": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.9
+        },
+        "fact": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.8906
+        },
+        "how_to": {
+          "n": 9,
+          "hit_at_5": 0.8889,
+          "recall_at_5": 0.8889,
+          "mrr_at_10": 0.7593
+        },
+        "multi_section": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.7333,
+          "mrr_at_10": 1.0
+        }
+      }
+    },
+    "vector": {
+      "summary": {
+        "n": 35,
+        "hit_at_1": 0.5429,
+        "hit_at_5": 0.8571,
+        "recall_at_5": 0.7571,
+        "mrr_at_10": 0.6817,
+        "ndcg_at_10": 0.6944,
+        "misses": 1,
+        "latency_p50_ms": 4.205,
+        "latency_p95_ms": 4.505
+      },
+      "by_type": {
+        "behavior": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.75
+        },
+        "compare": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7667
+        },
+        "fact": {
+          "n": 8,
+          "hit_at_5": 0.75,
+          "recall_at_5": 0.6875,
+          "mrr_at_10": 0.6083
+        },
+        "how_to": {
+          "n": 9,
+          "hit_at_5": 0.7778,
+          "recall_at_5": 0.7222,
+          "mrr_at_10": 0.5918
+        },
+        "multi_section": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.6,
+          "mrr_at_10": 0.7667
+        }
+      }
+    },
+    "hybrid": {
+      "summary": {
+        "n": 35,
+        "hit_at_1": 0.6857,
+        "hit_at_5": 0.9143,
+        "recall_at_5": 0.8619,
+        "mrr_at_10": 0.8,
+        "ndcg_at_10": 0.806,
+        "misses": 1,
+        "latency_p50_ms": 5.899,
+        "latency_p95_ms": 6.625
+      },
+      "by_type": {
+        "behavior": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.7708
+        },
+        "compare": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 1.0
+        },
+        "fact": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.75
+        },
+        "how_to": {
+          "n": 9,
+          "hit_at_5": 0.8889,
+          "recall_at_5": 0.8889,
+          "mrr_at_10": 0.7037
+        },
+        "multi_section": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.7333,
+          "mrr_at_10": 0.9
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "n": 35,
+        "hit_at_1": 0.8,
+        "hit_at_5": 0.9143,
+        "recall_at_5": 0.8619,
+        "mrr_at_10": 0.8549,
+        "ndcg_at_10": 0.8406,
+        "misses": 1,
+        "latency_p50_ms": 5.98,
+        "latency_p95_ms": 6.598
+      },
+      "by_type": {
+        "behavior": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.7639
+        },
+        "compare": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 1.0
+        },
+        "fact": {
+          "n": 8,
+          "hit_at_5": 0.875,
+          "recall_at_5": 0.875,
+          "mrr_at_10": 0.875
+        },
+        "how_to": {
+          "n": 9,
+          "hit_at_5": 0.8889,
+          "recall_at_5": 0.8889,
+          "mrr_at_10": 0.7566
+        },
+        "multi_section": {
+          "n": 5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.7333,
+          "mrr_at_10": 1.0
+        }
+      }
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "h001",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-fields::003",
+        "body-fields::002",
+        "body-fields::001",
+        "path-params-numeric-validations::010",
+        "header-params::003"
+      ],
+      "gold_ids": [
+        "body-fields::003"
+      ],
+      "latency_ms": 1.319
+    },
+    {
+      "question_id": "h001",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body-fields::001",
+        "body-fields::003",
+        "body::011",
+        "body-fields::002",
+        "query-param-models::002"
+      ],
+      "gold_ids": [
+        "body-fields::003"
+      ],
+      "latency_ms": 4.221
+    },
+    {
+      "question_id": "h001",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-fields::003",
+        "body-fields::001",
+        "body-fields::002",
+        "header-params::003",
+        "query-param-models::002"
+      ],
+      "gold_ids": [
+        "body-fields::003"
+      ],
+      "latency_ms": 5.774
+    },
+    {
+      "question_id": "h001",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-fields::003",
+        "body-fields::002",
+        "body-fields::001",
+        "header-params::003",
+        "path-params-numeric-validations::010"
+      ],
+      "gold_ids": [
+        "body-fields::003"
+      ],
+      "latency_ms": 5.971
+    },
+    {
+      "question_id": "h002",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "cookie-param-models::005",
+        "cookie-param-models::004",
+        "query-param-models::005",
+        "header-param-models::006",
+        "query-param-models::006"
+      ],
+      "gold_ids": [
+        "cookie-param-models::005"
+      ],
+      "latency_ms": 1.256
+    },
+    {
+      "question_id": "h002",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "cookie-param-models::005",
+        "cookie-params::001",
+        "cookie-params::004",
+        "cookie-param-models::007",
+        "cookie-param-models::004"
+      ],
+      "gold_ids": [
+        "cookie-param-models::005"
+      ],
+      "latency_ms": 4.116
+    },
+    {
+      "question_id": "h002",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "cookie-param-models::005",
+        "cookie-param-models::004",
+        "query-param-models::005",
+        "header-param-models::006",
+        "cookie-param-models::007"
+      ],
+      "gold_ids": [
+        "cookie-param-models::005"
+      ],
+      "latency_ms": 5.899
+    },
+    {
+      "question_id": "h002",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "cookie-param-models::005",
+        "cookie-param-models::004",
+        "query-param-models::005",
+        "header-param-models::006",
+        "cookie-params::004"
+      ],
+      "gold_ids": [
+        "cookie-param-models::005"
+      ],
+      "latency_ms": 6.146
+    },
+    {
+      "question_id": "h003",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-data-types::002",
+        "response-status-code::002",
+        "cors::006",
+        "schema-extra-example::009",
+        "body::001"
+      ],
+      "gold_ids": [
+        "extra-data-types::002"
+      ],
+      "latency_ms": 2.042
+    },
+    {
+      "question_id": "h003",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-data-types::002",
+        "extra-data-types::003",
+        "extra-data-types::004",
+        "encoder::002",
+        "body::011"
+      ],
+      "gold_ids": [
+        "extra-data-types::002"
+      ],
+      "latency_ms": 4.275
+    },
+    {
+      "question_id": "h003",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-data-types::002",
+        "schema-extra-example::002",
+        "response-model::003",
+        "response-model::001",
+        "body::007"
+      ],
+      "gold_ids": [
+        "extra-data-types::002"
+      ],
+      "latency_ms": 6.508
+    },
+    {
+      "question_id": "h003",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-data-types::002",
+        "response-status-code::002",
+        "cors::006",
+        "body::001",
+        "response-model::017"
+      ],
+      "gold_ids": [
+        "extra-data-types::002"
+      ],
+      "latency_ms": 6.598
+    },
+    {
+      "question_id": "h004",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms-and-files::003",
+        "request-files::003",
+        "request-forms-and-files::002",
+        "request-files::009",
+        "request-files::011"
+      ],
+      "gold_ids": [
+        "request-forms-and-files::003"
+      ],
+      "latency_ms": 0.842
+    },
+    {
+      "question_id": "h004",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1667,
+      "ndcg_at_10": 0.3562,
+      "first_gold_rank": 6,
+      "top5": [
+        "request-files::004",
+        "request-files::008",
+        "request-files::003",
+        "request-files::002",
+        "request-files::007"
+      ],
+      "gold_ids": [
+        "request-forms-and-files::003"
+      ],
+      "latency_ms": 4.29
+    },
+    {
+      "question_id": "h004",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "request-files::003",
+        "request-forms-and-files::003",
+        "request-files::004",
+        "request-files::008",
+        "request-forms-and-files::002"
+      ],
+      "gold_ids": [
+        "request-forms-and-files::003"
+      ],
+      "latency_ms": 5.652
+    },
+    {
+      "question_id": "h004",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms-and-files::003",
+        "request-files::003",
+        "request-forms-and-files::002",
+        "request-files::004",
+        "request-files::008"
+      ],
+      "gold_ids": [
+        "request-forms-and-files::003"
+      ],
+      "latency_ms": 5.469
+    },
+    {
+      "question_id": "h005",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-status-code::001",
+        "response-status-code::002",
+        "path-operation-configuration::002",
+        "response-model::008",
+        "body-multiple-params::007"
+      ],
+      "gold_ids": [
+        "response-status-code::001",
+        "response-status-code::002"
+      ],
+      "latency_ms": 0.705
+    },
+    {
+      "question_id": "h005",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-status-code::001",
+        "response-status-code::003",
+        "path-operation-configuration::002",
+        "bigger-applications::012",
+        "testing::008"
+      ],
+      "gold_ids": [
+        "response-status-code::001",
+        "response-status-code::002"
+      ],
+      "latency_ms": 4.149
+    },
+    {
+      "question_id": "h005",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8503,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-status-code::001",
+        "path-operation-configuration::002",
+        "bigger-applications::015",
+        "bigger-applications::014",
+        "response-status-code::002"
+      ],
+      "gold_ids": [
+        "response-status-code::001",
+        "response-status-code::002"
+      ],
+      "latency_ms": 5.104
+    },
+    {
+      "question_id": "h005",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-status-code::001",
+        "path-operation-configuration::002",
+        "response-status-code::002",
+        "bigger-applications::015",
+        "response-status-code::003"
+      ],
+      "gold_ids": [
+        "response-status-code::001",
+        "response-status-code::002"
+      ],
+      "latency_ms": 5.283
+    },
+    {
+      "question_id": "h006",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "schema-extra-example::010",
+        "schema-extra-example::009",
+        "schema-extra-example::016",
+        "schema-extra-example::014",
+        "cookie-param-models::005"
+      ],
+      "gold_ids": [
+        "schema-extra-example::010"
+      ],
+      "latency_ms": 0.641
+    },
+    {
+      "question_id": "h006",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.2,
+      "ndcg_at_10": 0.3869,
+      "first_gold_rank": 5,
+      "top5": [
+        "schema-extra-example::009",
+        "schema-extra-example::012",
+        "schema-extra-example::005",
+        "schema-extra-example::016",
+        "schema-extra-example::010"
+      ],
+      "gold_ids": [
+        "schema-extra-example::010"
+      ],
+      "latency_ms": 4.167
+    },
+    {
+      "question_id": "h006",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "schema-extra-example::009",
+        "schema-extra-example::010",
+        "schema-extra-example::016",
+        "schema-extra-example::012",
+        "schema-extra-example::014"
+      ],
+      "gold_ids": [
+        "schema-extra-example::010"
+      ],
+      "latency_ms": 5.012
+    },
+    {
+      "question_id": "h006",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "schema-extra-example::010",
+        "schema-extra-example::009",
+        "schema-extra-example::016",
+        "schema-extra-example::014",
+        "schema-extra-example::012"
+      ],
+      "gold_ids": [
+        "schema-extra-example::010"
+      ],
+      "latency_ms": 5.255
+    },
+    {
+      "question_id": "h007",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.125,
+      "ndcg_at_10": 0.3155,
+      "first_gold_rank": 8,
+      "top5": [
+        "sql-databases::007",
+        "schema-extra-example::016",
+        "sql-databases::033",
+        "sql-databases::039",
+        "sql-databases::004"
+      ],
+      "gold_ids": [
+        "sql-databases::008"
+      ],
+      "latency_ms": 0.498
+    },
+    {
+      "question_id": "h007",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "first_gold_rank": null,
+      "top5": [
+        "sql-databases::011",
+        "sql-databases::007",
+        "sql-databases::015",
+        "sql-databases::009",
+        "sql-databases::047"
+      ],
+      "gold_ids": [
+        "sql-databases::008"
+      ],
+      "latency_ms": 4.173
+    },
+    {
+      "question_id": "h007",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "first_gold_rank": null,
+      "top5": [
+        "sql-databases::007",
+        "sql-databases::004",
+        "sql-databases::009",
+        "sql-databases::021",
+        "sql-databases::047"
+      ],
+      "gold_ids": [
+        "sql-databases::008"
+      ],
+      "latency_ms": 5.132
+    },
+    {
+      "question_id": "h007",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "first_gold_rank": null,
+      "top5": [
+        "sql-databases::007",
+        "sql-databases::004",
+        "sql-databases::021",
+        "sql-databases::019",
+        "sql-databases::009"
+      ],
+      "gold_ids": [
+        "sql-databases::008"
+      ],
+      "latency_ms": 5.124
+    },
+    {
+      "question_id": "h008",
+      "question_type": "fact",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-params::005",
+        "header-param-models::004",
+        "header-param-models::005",
+        "query-params-str-validations::014",
+        "body-fields::004"
+      ],
+      "gold_ids": [
+        "header-params::005"
+      ],
+      "latency_ms": 1.726
+    },
+    {
+      "question_id": "h008",
+      "question_type": "fact",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-params::005",
+        "bigger-applications::007",
+        "testing::008",
+        "testing::007",
+        "header-param-models::002"
+      ],
+      "gold_ids": [
+        "header-params::005"
+      ],
+      "latency_ms": 4.317
+    },
+    {
+      "question_id": "h008",
+      "question_type": "fact",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-params::005",
+        "bigger-applications::007",
+        "header-param-models::005",
+        "testing::007",
+        "header-param-models::004"
+      ],
+      "gold_ids": [
+        "header-params::005"
+      ],
+      "latency_ms": 6.206
+    },
+    {
+      "question_id": "h008",
+      "question_type": "fact",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-params::005",
+        "bigger-applications::007",
+        "header-param-models::005",
+        "testing::008",
+        "testing::007"
+      ],
+      "gold_ids": [
+        "header-params::005"
+      ],
+      "latency_ms": 6.426
+    },
+    {
+      "question_id": "h009",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "bigger-applications::023",
+        "bigger-applications::022",
+        "bigger-applications::024",
+        "bigger-applications::017",
+        "bigger-applications::021"
+      ],
+      "gold_ids": [
+        "bigger-applications::022",
+        "bigger-applications::023"
+      ],
+      "latency_ms": 1.605
+    },
+    {
+      "question_id": "h009",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8316,
+      "first_gold_rank": 1,
+      "top5": [
+        "bigger-applications::022",
+        "bigger-applications::021",
+        "bigger-applications::018",
+        "bigger-applications::020",
+        "bigger-applications::017"
+      ],
+      "gold_ids": [
+        "bigger-applications::022",
+        "bigger-applications::023"
+      ],
+      "latency_ms": 4.145
+    },
+    {
+      "question_id": "h009",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "bigger-applications::022",
+        "bigger-applications::023",
+        "bigger-applications::021",
+        "bigger-applications::018",
+        "bigger-applications::017"
+      ],
+      "gold_ids": [
+        "bigger-applications::022",
+        "bigger-applications::023"
+      ],
+      "latency_ms": 6.625
+    },
+    {
+      "question_id": "h009",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "bigger-applications::023",
+        "bigger-applications::022",
+        "bigger-applications::024",
+        "bigger-applications::017",
+        "bigger-applications::021"
+      ],
+      "gold_ids": [
+        "bigger-applications::022",
+        "bigger-applications::023"
+      ],
+      "latency_ms": 6.59
+    },
+    {
+      "question_id": "h010",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-multiple-params::004",
+        "body-multiple-params::005",
+        "body-multiple-params::003",
+        "body::010",
+        "body::009"
+      ],
+      "gold_ids": [
+        "body-multiple-params::004"
+      ],
+      "latency_ms": 2.131
+    },
+    {
+      "question_id": "h010",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body::011",
+        "body-multiple-params::004",
+        "body-multiple-params::003",
+        "body-multiple-params::005",
+        "body-fields::001"
+      ],
+      "gold_ids": [
+        "body-multiple-params::004"
+      ],
+      "latency_ms": 4.202
+    },
+    {
+      "question_id": "h010",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-multiple-params::004",
+        "body-multiple-params::005",
+        "body-multiple-params::003",
+        "body::009",
+        "body::010"
+      ],
+      "gold_ids": [
+        "body-multiple-params::004"
+      ],
+      "latency_ms": 6.966
+    },
+    {
+      "question_id": "h010",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-multiple-params::004",
+        "body-multiple-params::005",
+        "body-multiple-params::003",
+        "body::010",
+        "body::009"
+      ],
+      "gold_ids": [
+        "body-multiple-params::004"
+      ],
+      "latency_ms": 7.186
+    },
+    {
+      "question_id": "h011",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-nested-models::012",
+        "middleware::004",
+        "frontend::003",
+        "response-model::002",
+        "body-multiple-params::007"
+      ],
+      "gold_ids": [
+        "body-nested-models::012"
+      ],
+      "latency_ms": 1.578
+    },
+    {
+      "question_id": "h011",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-nested-models::012",
+        "path-operation-configuration::001",
+        "body-multiple-params::007",
+        "body::011",
+        "body::006"
+      ],
+      "gold_ids": [
+        "body-nested-models::012"
+      ],
+      "latency_ms": 4.2
+    },
+    {
+      "question_id": "h011",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-nested-models::012",
+        "body-multiple-params::007",
+        "response-model::002",
+        "path-operation-configuration::001",
+        "body::001"
+      ],
+      "gold_ids": [
+        "body-nested-models::012"
+      ],
+      "latency_ms": 6.245
+    },
+    {
+      "question_id": "h011",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "body-nested-models::012",
+        "body-multiple-params::007",
+        "response-model::002",
+        "path-operation-configuration::001",
+        "body::001"
+      ],
+      "gold_ids": [
+        "body-nested-models::012"
+      ],
+      "latency_ms": 6.356
+    },
+    {
+      "question_id": "h012",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "debugging::005",
+        "debugging::002",
+        "bigger-applications::025",
+        "debugging::004",
+        "index::002"
+      ],
+      "gold_ids": [
+        "debugging::005"
+      ],
+      "latency_ms": 1.338
+    },
+    {
+      "question_id": "h012",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.4307,
+      "first_gold_rank": 4,
+      "top5": [
+        "debugging::002",
+        "debugging::003",
+        "debugging::004",
+        "debugging::005",
+        "sql-databases::023"
+      ],
+      "gold_ids": [
+        "debugging::005"
+      ],
+      "latency_ms": 4.06
+    },
+    {
+      "question_id": "h012",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "debugging::002",
+        "debugging::005",
+        "debugging::004",
+        "debugging::001",
+        "index::002"
+      ],
+      "gold_ids": [
+        "debugging::005"
+      ],
+      "latency_ms": 6.0
+    },
+    {
+      "question_id": "h012",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "debugging::005",
+        "debugging::002",
+        "debugging::004",
+        "debugging::003",
+        "bigger-applications::025"
+      ],
+      "gold_ids": [
+        "debugging::005"
+      ],
+      "latency_ms": 5.98
+    },
+    {
+      "question_id": "h013",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "bigger-applications::025",
+        "first-steps::014",
+        "first-steps::013",
+        "testing::011",
+        "response-model::009"
+      ],
+      "gold_ids": [
+        "first-steps::013"
+      ],
+      "latency_ms": 1.512
+    },
+    {
+      "question_id": "h013",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "bigger-applications::025",
+        "first-steps::014",
+        "first-steps::013",
+        "index::004",
+        "frontend::002"
+      ],
+      "gold_ids": [
+        "first-steps::013"
+      ],
+      "latency_ms": 4.205
+    },
+    {
+      "question_id": "h013",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "bigger-applications::025",
+        "first-steps::014",
+        "first-steps::013",
+        "frontend::002",
+        "index::004"
+      ],
+      "gold_ids": [
+        "first-steps::013"
+      ],
+      "latency_ms": 6.372
+    },
+    {
+      "question_id": "h013",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "bigger-applications::025",
+        "first-steps::014",
+        "first-steps::013",
+        "frontend::002",
+        "index::004"
+      ],
+      "gold_ids": [
+        "first-steps::013"
+      ],
+      "latency_ms": 6.334
+    },
+    {
+      "question_id": "h014",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5706,
+      "first_gold_rank": 3,
+      "top5": [
+        "handling-errors::015",
+        "handling-errors::009",
+        "handling-errors::014",
+        "handling-errors::010",
+        "handling-errors::016"
+      ],
+      "gold_ids": [
+        "handling-errors::010",
+        "handling-errors::014"
+      ],
+      "latency_ms": 1.09
+    },
+    {
+      "question_id": "h014",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1429,
+      "ndcg_at_10": 0.389,
+      "first_gold_rank": 7,
+      "top5": [
+        "handling-errors::009",
+        "handling-errors::015",
+        "handling-errors::002",
+        "handling-errors::013",
+        "handling-errors::001"
+      ],
+      "gold_ids": [
+        "handling-errors::010",
+        "handling-errors::014"
+      ],
+      "latency_ms": 4.246
+    },
+    {
+      "question_id": "h014",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5706,
+      "first_gold_rank": 3,
+      "top5": [
+        "handling-errors::009",
+        "handling-errors::015",
+        "handling-errors::010",
+        "handling-errors::014",
+        "handling-errors::016"
+      ],
+      "gold_ids": [
+        "handling-errors::010",
+        "handling-errors::014"
+      ],
+      "latency_ms": 5.589
+    },
+    {
+      "question_id": "h014",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5706,
+      "first_gold_rank": 3,
+      "top5": [
+        "handling-errors::009",
+        "handling-errors::015",
+        "handling-errors::014",
+        "handling-errors::010",
+        "handling-errors::016"
+      ],
+      "gold_ids": [
+        "handling-errors::010",
+        "handling-errors::014"
+      ],
+      "latency_ms": 5.837
+    },
+    {
+      "question_id": "h015",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "index::004",
+        "sql-databases::002",
+        "request-forms::001",
+        "request-forms-and-files::001",
+        "request-form-models::001"
+      ],
+      "gold_ids": [
+        "index::004"
+      ],
+      "latency_ms": 0.733
+    },
+    {
+      "question_id": "h015",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "index::004",
+        "testing::012",
+        "first-steps::015",
+        "sql-databases::002",
+        "index::005"
+      ],
+      "gold_ids": [
+        "index::004"
+      ],
+      "latency_ms": 4.299
+    },
+    {
+      "question_id": "h015",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "index::004",
+        "sql-databases::002",
+        "testing::012",
+        "first-steps::015",
+        "index::005"
+      ],
+      "gold_ids": [
+        "index::004"
+      ],
+      "latency_ms": 5.312
+    },
+    {
+      "question_id": "h015",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "index::004",
+        "sql-databases::002",
+        "testing::012",
+        "request-forms::001",
+        "request-forms-and-files::001"
+      ],
+      "gold_ids": [
+        "index::004"
+      ],
+      "latency_ms": 5.977
+    },
+    {
+      "question_id": "h016",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "metadata::011",
+        "testing::011",
+        "query-params-str-validations::007",
+        "schema-extra-example::016",
+        "first-steps::004"
+      ],
+      "gold_ids": [
+        "metadata::011"
+      ],
+      "latency_ms": 1.113
+    },
+    {
+      "question_id": "h016",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "metadata::011",
+        "first-steps::004",
+        "path-params::005",
+        "first-steps::005",
+        "schema-extra-example::016"
+      ],
+      "gold_ids": [
+        "metadata::011"
+      ],
+      "latency_ms": 4.36
+    },
+    {
+      "question_id": "h016",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "metadata::011",
+        "first-steps::004",
+        "path-params::005",
+        "schema-extra-example::016",
+        "first-steps::005"
+      ],
+      "gold_ids": [
+        "metadata::011"
+      ],
+      "latency_ms": 5.649
+    },
+    {
+      "question_id": "h016",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "metadata::011",
+        "first-steps::004",
+        "path-params::005",
+        "schema-extra-example::016",
+        "first-steps::005"
+      ],
+      "gold_ids": [
+        "metadata::011"
+      ],
+      "latency_ms": 5.954
+    },
+    {
+      "question_id": "h017",
+      "question_type": "how_to",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1667,
+      "ndcg_at_10": 0.3562,
+      "first_gold_rank": 6,
+      "top5": [
+        "path-operation-configuration::001",
+        "first-steps::020",
+        "query-params-str-validations::007",
+        "query-params-str-validations::019",
+        "path-operation-configuration::009"
+      ],
+      "gold_ids": [
+        "path-operation-configuration::008"
+      ],
+      "latency_ms": 1.443
+    },
+    {
+      "question_id": "h017",
+      "question_type": "how_to",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1,
+      "ndcg_at_10": 0.2891,
+      "first_gold_rank": 10,
+      "top5": [
+        "path-operation-configuration::001",
+        "path-operation-configuration::009",
+        "first-steps::026",
+        "response-model::025",
+        "first-steps::020"
+      ],
+      "gold_ids": [
+        "path-operation-configuration::008"
+      ],
+      "latency_ms": 4.137
+    },
+    {
+      "question_id": "h017",
+      "question_type": "how_to",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1667,
+      "ndcg_at_10": 0.3562,
+      "first_gold_rank": 6,
+      "top5": [
+        "path-operation-configuration::001",
+        "first-steps::020",
+        "path-operation-configuration::009",
+        "first-steps::026",
+        "response-model::025"
+      ],
+      "gold_ids": [
+        "path-operation-configuration::008"
+      ],
+      "latency_ms": 6.093
+    },
+    {
+      "question_id": "h017",
+      "question_type": "how_to",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1429,
+      "ndcg_at_10": 0.3333,
+      "first_gold_rank": 7,
+      "top5": [
+        "path-operation-configuration::001",
+        "path-operation-configuration::009",
+        "first-steps::020",
+        "query-params-str-validations::007",
+        "first-steps::026"
+      ],
+      "gold_ids": [
+        "path-operation-configuration::008"
+      ],
+      "latency_ms": 6.593
+    },
+    {
+      "question_id": "h018",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body-updates::003",
+        "body-updates::009",
+        "body::001",
+        "body-updates::008",
+        "body-updates::004"
+      ],
+      "gold_ids": [
+        "body-updates::009"
+      ],
+      "latency_ms": 1.39
+    },
+    {
+      "question_id": "h018",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body-updates::003",
+        "body-updates::009",
+        "body-updates::007",
+        "body-updates::005",
+        "body-updates::002"
+      ],
+      "gold_ids": [
+        "body-updates::009"
+      ],
+      "latency_ms": 4.366
+    },
+    {
+      "question_id": "h018",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body-updates::003",
+        "body-updates::009",
+        "body-updates::007",
+        "body-updates::008",
+        "body::001"
+      ],
+      "gold_ids": [
+        "body-updates::009"
+      ],
+      "latency_ms": 6.043
+    },
+    {
+      "question_id": "h018",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "body-updates::003",
+        "body-updates::009",
+        "body-updates::007",
+        "body::001",
+        "body-updates::008"
+      ],
+      "gold_ids": [
+        "body-updates::009"
+      ],
+      "latency_ms": 6.18
+    },
+    {
+      "question_id": "h019",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params::004",
+        "query-params::005",
+        "request-forms::004",
+        "body::010",
+        "path-params::007"
+      ],
+      "gold_ids": [
+        "query-params::004"
+      ],
+      "latency_ms": 0.836
+    },
+    {
+      "question_id": "h019",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params::004",
+        "query-params::005",
+        "query-params::003",
+        "body::010",
+        "request-forms::004"
+      ],
+      "gold_ids": [
+        "query-params::004"
+      ],
+      "latency_ms": 4.254
+    },
+    {
+      "question_id": "h019",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params::004",
+        "query-params::005",
+        "request-forms::004",
+        "body::010",
+        "query-params::006"
+      ],
+      "gold_ids": [
+        "query-params::004"
+      ],
+      "latency_ms": 5.401
+    },
+    {
+      "question_id": "h019",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params::004",
+        "query-params::005",
+        "body::010",
+        "request-forms::004",
+        "query-params::003"
+      ],
+      "gold_ids": [
+        "query-params::004"
+      ],
+      "latency_ms": 6.105
+    },
+    {
+      "question_id": "h020",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "cookie-param-models::003",
+        "cookie-params::003",
+        "schema-extra-example::007",
+        "metadata::003",
+        "request-form-models::003"
+      ],
+      "gold_ids": [
+        "cookie-params::003"
+      ],
+      "latency_ms": 1.167
+    },
+    {
+      "question_id": "h020",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "cookie-param-models::003",
+        "cookie-params::001",
+        "cookie-params::003",
+        "cookie-params::004",
+        "request-form-models::003"
+      ],
+      "gold_ids": [
+        "cookie-params::003"
+      ],
+      "latency_ms": 4.418
+    },
+    {
+      "question_id": "h020",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "cookie-param-models::003",
+        "cookie-params::003",
+        "request-form-models::003",
+        "schema-extra-example::007",
+        "query-param-models::003"
+      ],
+      "gold_ids": [
+        "cookie-params::003"
+      ],
+      "latency_ms": 6.112
+    },
+    {
+      "question_id": "h020",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "cookie-param-models::003",
+        "cookie-params::003",
+        "schema-extra-example::007",
+        "request-form-models::003",
+        "query-param-models::003"
+      ],
+      "gold_ids": [
+        "cookie-params::003"
+      ],
+      "latency_ms": 6.382
+    },
+    {
+      "question_id": "h021",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-models::009",
+        "extra-models::008",
+        "response-model::008",
+        "query-params-str-validations::007",
+        "handling-errors::004"
+      ],
+      "gold_ids": [
+        "extra-models::009"
+      ],
+      "latency_ms": 0.709
+    },
+    {
+      "question_id": "h021",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-models::009",
+        "extra-models::008",
+        "extra-models::010",
+        "response-model::004",
+        "response-model::023"
+      ],
+      "gold_ids": [
+        "extra-models::009"
+      ],
+      "latency_ms": 4.537
+    },
+    {
+      "question_id": "h021",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-models::009",
+        "extra-models::008",
+        "response-model::008",
+        "response-model::018",
+        "extra-models::010"
+      ],
+      "gold_ids": [
+        "extra-models::009"
+      ],
+      "latency_ms": 5.484
+    },
+    {
+      "question_id": "h021",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "extra-models::009",
+        "extra-models::008",
+        "response-model::008",
+        "extra-models::010",
+        "response-model::004"
+      ],
+      "gold_ids": [
+        "extra-models::009"
+      ],
+      "latency_ms": 5.427
+    },
+    {
+      "question_id": "h022",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "frontend::007",
+        "frontend::005",
+        "frontend::001",
+        "static-files::001",
+        "frontend::002"
+      ],
+      "gold_ids": [
+        "frontend::007"
+      ],
+      "latency_ms": 0.909
+    },
+    {
+      "question_id": "h022",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "frontend::007",
+        "frontend::001",
+        "frontend::010",
+        "static-files::001",
+        "frontend::005"
+      ],
+      "gold_ids": [
+        "frontend::007"
+      ],
+      "latency_ms": 4.273
+    },
+    {
+      "question_id": "h022",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "frontend::007",
+        "frontend::001",
+        "frontend::005",
+        "static-files::001",
+        "frontend::010"
+      ],
+      "gold_ids": [
+        "frontend::007"
+      ],
+      "latency_ms": 5.46
+    },
+    {
+      "question_id": "h022",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "frontend::007",
+        "frontend::001",
+        "frontend::010",
+        "static-files::001",
+        "frontend::005"
+      ],
+      "gold_ids": [
+        "frontend::007"
+      ],
+      "latency_ms": 5.485
+    },
+    {
+      "question_id": "h023",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "ndcg_at_10": 0.0,
+      "first_gold_rank": null,
+      "top5": [
+        "query-params-str-validations::006",
+        "query-params::003",
+        "query-params-str-validations::001",
+        "body::010",
+        "query-params::007"
+      ],
+      "gold_ids": [
+        "path-params-numeric-validations::003"
+      ],
+      "latency_ms": 1.362
+    },
+    {
+      "question_id": "h023",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1667,
+      "ndcg_at_10": 0.3562,
+      "first_gold_rank": 6,
+      "top5": [
+        "query-params::003",
+        "path-params::002",
+        "path-params::001",
+        "body::009",
+        "body::010"
+      ],
+      "gold_ids": [
+        "path-params-numeric-validations::003"
+      ],
+      "latency_ms": 4.101
+    },
+    {
+      "question_id": "h023",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1667,
+      "ndcg_at_10": 0.3562,
+      "first_gold_rank": 6,
+      "top5": [
+        "query-params::003",
+        "body::010",
+        "body::009",
+        "path-params-numeric-validations::005",
+        "query-params-str-validations::001"
+      ],
+      "gold_ids": [
+        "path-params-numeric-validations::003"
+      ],
+      "latency_ms": 6.007
+    },
+    {
+      "question_id": "h023",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1111,
+      "ndcg_at_10": 0.301,
+      "first_gold_rank": 9,
+      "top5": [
+        "query-params::003",
+        "query-params-str-validations::001",
+        "body::010",
+        "body::009",
+        "query-params-str-validations::006"
+      ],
+      "gold_ids": [
+        "path-params-numeric-validations::003"
+      ],
+      "latency_ms": 6.044
+    },
+    {
+      "question_id": "h024",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-param-models::005",
+        "body::001",
+        "query-params-str-validations::014",
+        "body-nested-models::004",
+        "body-nested-models::003"
+      ],
+      "gold_ids": [
+        "query-param-models::005"
+      ],
+      "latency_ms": 1.573
+    },
+    {
+      "question_id": "h024",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-param-models::005",
+        "query-param-models::002",
+        "query-param-models::004",
+        "header-param-models::006",
+        "cookie-param-models::005"
+      ],
+      "gold_ids": [
+        "query-param-models::005"
+      ],
+      "latency_ms": 4.139
+    },
+    {
+      "question_id": "h024",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-param-models::005",
+        "query-param-models::004",
+        "query-params-str-validations::014",
+        "query-params::005",
+        "query-param-models::007"
+      ],
+      "gold_ids": [
+        "query-param-models::005"
+      ],
+      "latency_ms": 6.294
+    },
+    {
+      "question_id": "h024",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-param-models::005",
+        "body::001",
+        "query-param-models::004",
+        "query-param-models::002",
+        "query-params-str-validations::014"
+      ],
+      "gold_ids": [
+        "query-param-models::005"
+      ],
+      "latency_ms": 6.555
+    },
+    {
+      "question_id": "h025",
+      "question_type": "behavior",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-param-models::007",
+        "header-param-models::006",
+        "header-param-models::004",
+        "cookie-param-models::005",
+        "request-form-models::005"
+      ],
+      "gold_ids": [
+        "header-param-models::006",
+        "header-param-models::007"
+      ],
+      "latency_ms": 1.577
+    },
+    {
+      "question_id": "h025",
+      "question_type": "behavior",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-param-models::006",
+        "cookie-param-models::005",
+        "header-param-models::007",
+        "query-param-models::005",
+        "header-param-models::008"
+      ],
+      "gold_ids": [
+        "header-param-models::006",
+        "header-param-models::007"
+      ],
+      "latency_ms": 4.217
+    },
+    {
+      "question_id": "h025",
+      "question_type": "behavior",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-param-models::006",
+        "header-param-models::007",
+        "cookie-param-models::005",
+        "header-param-models::004",
+        "request-form-models::005"
+      ],
+      "gold_ids": [
+        "header-param-models::006",
+        "header-param-models::007"
+      ],
+      "latency_ms": 6.203
+    },
+    {
+      "question_id": "h025",
+      "question_type": "behavior",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "header-param-models::007",
+        "header-param-models::006",
+        "cookie-param-models::005",
+        "header-param-models::004",
+        "request-form-models::005"
+      ],
+      "gold_ids": [
+        "header-param-models::006",
+        "header-param-models::007"
+      ],
+      "latency_ms": 6.333
+    },
+    {
+      "question_id": "h026",
+      "question_type": "compare",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "background-tasks::006",
+        "background-tasks::005",
+        "background-tasks::002",
+        "background-tasks::008",
+        "background-tasks::004"
+      ],
+      "gold_ids": [
+        "background-tasks::006"
+      ],
+      "latency_ms": 0.637
+    },
+    {
+      "question_id": "h026",
+      "question_type": "compare",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309,
+      "first_gold_rank": 2,
+      "top5": [
+        "background-tasks::008",
+        "background-tasks::006",
+        "background-tasks::005",
+        "background-tasks::002",
+        "background-tasks::004"
+      ],
+      "gold_ids": [
+        "background-tasks::006"
+      ],
+      "latency_ms": 4.234
+    },
+    {
+      "question_id": "h026",
+      "question_type": "compare",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "background-tasks::006",
+        "background-tasks::008",
+        "background-tasks::005",
+        "background-tasks::002",
+        "background-tasks::004"
+      ],
+      "gold_ids": [
+        "background-tasks::006"
+      ],
+      "latency_ms": 5.2
+    },
+    {
+      "question_id": "h026",
+      "question_type": "compare",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "background-tasks::006",
+        "background-tasks::005",
+        "background-tasks::008",
+        "background-tasks::002",
+        "background-tasks::004"
+      ],
+      "gold_ids": [
+        "background-tasks::006"
+      ],
+      "latency_ms": 5.33
+    },
+    {
+      "question_id": "h027",
+      "question_type": "compare",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6934,
+      "first_gold_rank": 2,
+      "top5": [
+        "request-files::011",
+        "request-files::004",
+        "request-files::003",
+        "request-forms-and-files::003",
+        "request-files::010"
+      ],
+      "gold_ids": [
+        "request-files::003",
+        "request-files::004"
+      ],
+      "latency_ms": 0.766
+    },
+    {
+      "question_id": "h027",
+      "question_type": "compare",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8772,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-files::004",
+        "request-files::008",
+        "request-files::002",
+        "request-files::003",
+        "request-files::011"
+      ],
+      "gold_ids": [
+        "request-files::003",
+        "request-files::004"
+      ],
+      "latency_ms": 4.095
+    },
+    {
+      "question_id": "h027",
+      "question_type": "compare",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-files::004",
+        "request-files::011",
+        "request-files::003",
+        "request-files::008",
+        "request-files::010"
+      ],
+      "gold_ids": [
+        "request-files::003",
+        "request-files::004"
+      ],
+      "latency_ms": 5.237
+    },
+    {
+      "question_id": "h027",
+      "question_type": "compare",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-files::004",
+        "request-files::011",
+        "request-files::003",
+        "request-files::010",
+        "request-files::009"
+      ],
+      "gold_ids": [
+        "request-files::003",
+        "request-files::004"
+      ],
+      "latency_ms": 5.436
+    },
+    {
+      "question_id": "h028",
+      "question_type": "compare",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "path-params::019",
+        "path-params::017",
+        "path-params::018",
+        "metadata::005",
+        "background-tasks::006"
+      ],
+      "gold_ids": [
+        "path-params::018",
+        "path-params::019"
+      ],
+      "latency_ms": 1.037
+    },
+    {
+      "question_id": "h028",
+      "question_type": "compare",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "path-params::019",
+        "path-params::017",
+        "path-params::018",
+        "request-files::002",
+        "request-files::008"
+      ],
+      "gold_ids": [
+        "path-params::018",
+        "path-params::019"
+      ],
+      "latency_ms": 4.157
+    },
+    {
+      "question_id": "h028",
+      "question_type": "compare",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "path-params::019",
+        "path-params::017",
+        "path-params::018",
+        "request-files::004",
+        "metadata::005"
+      ],
+      "gold_ids": [
+        "path-params::018",
+        "path-params::019"
+      ],
+      "latency_ms": 5.902
+    },
+    {
+      "question_id": "h028",
+      "question_type": "compare",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9197,
+      "first_gold_rank": 1,
+      "top5": [
+        "path-params::019",
+        "path-params::017",
+        "path-params::018",
+        "metadata::005",
+        "request-files::004"
+      ],
+      "gold_ids": [
+        "path-params::018",
+        "path-params::019"
+      ],
+      "latency_ms": 5.943
+    },
+    {
+      "question_id": "h029",
+      "question_type": "compare",
+      "mode": "bm25",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-model::022",
+        "response-model::023",
+        "response-model::008",
+        "response-model::024",
+        "response-model::009"
+      ],
+      "gold_ids": [
+        "response-model::022"
+      ],
+      "latency_ms": 1.054
+    },
+    {
+      "question_id": "h029",
+      "question_type": "compare",
+      "mode": "vector",
+      "gold_count": 1,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.5,
+      "first_gold_rank": 3,
+      "top5": [
+        "response-model::025",
+        "response-model::023",
+        "response-model::022",
+        "response-model::024",
+        "response-model::004"
+      ],
+      "gold_ids": [
+        "response-model::022"
+      ],
+      "latency_ms": 4.281
+    },
+    {
+      "question_id": "h029",
+      "question_type": "compare",
+      "mode": "hybrid",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-model::022",
+        "response-model::023",
+        "response-model::024",
+        "response-model::008",
+        "response-model::020"
+      ],
+      "gold_ids": [
+        "response-model::022"
+      ],
+      "latency_ms": 5.753
+    },
+    {
+      "question_id": "h029",
+      "question_type": "compare",
+      "mode": "hybrid_rerank",
+      "gold_count": 1,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "response-model::022",
+        "response-model::023",
+        "response-model::008",
+        "response-model::024",
+        "response-model::020"
+      ],
+      "gold_ids": [
+        "response-model::022"
+      ],
+      "latency_ms": 5.876
+    },
+    {
+      "question_id": "h030",
+      "question_type": "compare",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "static-files::003",
+        "static-files::001",
+        "static-files::002",
+        "bigger-applications::028",
+        "static-files::004"
+      ],
+      "gold_ids": [
+        "bigger-applications::024",
+        "static-files::003"
+      ],
+      "latency_ms": 0.832
+    },
+    {
+      "question_id": "h030",
+      "question_type": "compare",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "static-files::003",
+        "static-files::002",
+        "static-files::001",
+        "bigger-applications::028",
+        "static-files::004"
+      ],
+      "gold_ids": [
+        "bigger-applications::024",
+        "static-files::003"
+      ],
+      "latency_ms": 4.125
+    },
+    {
+      "question_id": "h030",
+      "question_type": "compare",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "static-files::003",
+        "static-files::001",
+        "static-files::002",
+        "bigger-applications::028",
+        "static-files::004"
+      ],
+      "gold_ids": [
+        "bigger-applications::024",
+        "static-files::003"
+      ],
+      "latency_ms": 5.326
+    },
+    {
+      "question_id": "h030",
+      "question_type": "compare",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "static-files::003",
+        "static-files::001",
+        "static-files::002",
+        "bigger-applications::028",
+        "static-files::004"
+      ],
+      "gold_ids": [
+        "bigger-applications::024",
+        "static-files::003"
+      ],
+      "latency_ms": 5.346
+    },
+    {
+      "question_id": "h031",
+      "question_type": "multi_section",
+      "mode": "bm25",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "middleware::002",
+        "cors::006",
+        "middleware::003",
+        "cors::005",
+        "cors::007"
+      ],
+      "gold_ids": [
+        "cors::006",
+        "middleware::002",
+        "middleware::003"
+      ],
+      "latency_ms": 1.304
+    },
+    {
+      "question_id": "h031",
+      "question_type": "multi_section",
+      "mode": "vector",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.6667,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.7654,
+      "first_gold_rank": 1,
+      "top5": [
+        "middleware::002",
+        "middleware::003",
+        "cors::007",
+        "cors::008",
+        "cors::009"
+      ],
+      "gold_ids": [
+        "cors::006",
+        "middleware::002",
+        "middleware::003"
+      ],
+      "latency_ms": 4.178
+    },
+    {
+      "question_id": "h031",
+      "question_type": "multi_section",
+      "mode": "hybrid",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9469,
+      "first_gold_rank": 1,
+      "top5": [
+        "middleware::002",
+        "middleware::003",
+        "cors::007",
+        "cors::008",
+        "cors::006"
+      ],
+      "gold_ids": [
+        "cors::006",
+        "middleware::002",
+        "middleware::003"
+      ],
+      "latency_ms": 5.995
+    },
+    {
+      "question_id": "h031",
+      "question_type": "multi_section",
+      "mode": "hybrid_rerank",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "middleware::002",
+        "middleware::003",
+        "cors::006",
+        "cors::007",
+        "cors::008"
+      ],
+      "gold_ids": [
+        "cors::006",
+        "middleware::002",
+        "middleware::003"
+      ],
+      "latency_ms": 6.158
+    },
+    {
+      "question_id": "h032",
+      "question_type": "multi_section",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8175,
+      "first_gold_rank": 1,
+      "top5": [
+        "testing::011",
+        "testing::002",
+        "testing::005",
+        "testing::009",
+        "schema-extra-example::017"
+      ],
+      "gold_ids": [
+        "encoder::002",
+        "testing::011"
+      ],
+      "latency_ms": 1.508
+    },
+    {
+      "question_id": "h032",
+      "question_type": "multi_section",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.3333,
+      "ndcg_at_10": 0.3066,
+      "first_gold_rank": 3,
+      "top5": [
+        "testing::002",
+        "testing::005",
+        "testing::011",
+        "testing::009",
+        "testing::010"
+      ],
+      "gold_ids": [
+        "encoder::002",
+        "testing::011"
+      ],
+      "latency_ms": 4.206
+    },
+    {
+      "question_id": "h032",
+      "question_type": "multi_section",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.5912,
+      "first_gold_rank": 2,
+      "top5": [
+        "testing::002",
+        "testing::011",
+        "testing::005",
+        "testing::009",
+        "schema-extra-example::015"
+      ],
+      "gold_ids": [
+        "encoder::002",
+        "testing::011"
+      ],
+      "latency_ms": 6.147
+    },
+    {
+      "question_id": "h032",
+      "question_type": "multi_section",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.7977,
+      "first_gold_rank": 1,
+      "top5": [
+        "testing::011",
+        "testing::002",
+        "testing::005",
+        "testing::009",
+        "testing::010"
+      ],
+      "gold_ids": [
+        "encoder::002",
+        "testing::011"
+      ],
+      "latency_ms": 6.294
+    },
+    {
+      "question_id": "h033",
+      "question_type": "multi_section",
+      "mode": "bm25",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.6667,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.7039,
+      "first_gold_rank": 1,
+      "top5": [
+        "server-sent-events::001",
+        "stream-json-lines::010",
+        "stream-json-lines::003",
+        "body::001",
+        "stream-json-lines::001"
+      ],
+      "gold_ids": [
+        "server-sent-events::001",
+        "server-sent-events::002",
+        "stream-json-lines::003"
+      ],
+      "latency_ms": 0.756
+    },
+    {
+      "question_id": "h033",
+      "question_type": "multi_section",
+      "mode": "vector",
+      "gold_count": 3,
+      "hit_at_1": 0.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.3333,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6113,
+      "first_gold_rank": 2,
+      "top5": [
+        "stream-json-lines::001",
+        "server-sent-events::001",
+        "stream-json-lines::010",
+        "stream-json-lines::004",
+        "stream-json-lines::007"
+      ],
+      "gold_ids": [
+        "server-sent-events::001",
+        "server-sent-events::002",
+        "stream-json-lines::003"
+      ],
+      "latency_ms": 4.505
+    },
+    {
+      "question_id": "h033",
+      "question_type": "multi_section",
+      "mode": "hybrid",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.6667,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8194,
+      "first_gold_rank": 1,
+      "top5": [
+        "server-sent-events::001",
+        "stream-json-lines::010",
+        "stream-json-lines::001",
+        "stream-json-lines::003",
+        "stream-json-lines::004"
+      ],
+      "gold_ids": [
+        "server-sent-events::001",
+        "server-sent-events::002",
+        "stream-json-lines::003"
+      ],
+      "latency_ms": 5.321
+    },
+    {
+      "question_id": "h033",
+      "question_type": "multi_section",
+      "mode": "hybrid_rerank",
+      "gold_count": 3,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.6667,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6714,
+      "first_gold_rank": 1,
+      "top5": [
+        "server-sent-events::001",
+        "stream-json-lines::010",
+        "stream-json-lines::001",
+        "stream-json-lines::003",
+        "stream-json-lines::004"
+      ],
+      "gold_ids": [
+        "server-sent-events::001",
+        "server-sent-events::002",
+        "stream-json-lines::003"
+      ],
+      "latency_ms": 5.408
+    },
+    {
+      "question_id": "h034",
+      "question_type": "multi_section",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms::004",
+        "request-form-models::002",
+        "request-form-models::006",
+        "cookie-param-models::006",
+        "header-param-models::007"
+      ],
+      "gold_ids": [
+        "request-form-models::002",
+        "request-forms::004"
+      ],
+      "latency_ms": 1.091
+    },
+    {
+      "question_id": "h034",
+      "question_type": "multi_section",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms::004",
+        "request-form-models::002",
+        "request-form-models::005",
+        "request-form-models::010",
+        "request-forms::006"
+      ],
+      "gold_ids": [
+        "request-form-models::002",
+        "request-forms::004"
+      ],
+      "latency_ms": 4.007
+    },
+    {
+      "question_id": "h034",
+      "question_type": "multi_section",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms::004",
+        "request-form-models::002",
+        "request-form-models::006",
+        "request-form-models::005",
+        "request-form-models::009"
+      ],
+      "gold_ids": [
+        "request-form-models::002",
+        "request-forms::004"
+      ],
+      "latency_ms": 5.545
+    },
+    {
+      "question_id": "h034",
+      "question_type": "multi_section",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "first_gold_rank": 1,
+      "top5": [
+        "request-forms::004",
+        "request-form-models::002",
+        "request-form-models::006",
+        "cookie-param-models::006",
+        "request-form-models::005"
+      ],
+      "gold_ids": [
+        "request-form-models::002",
+        "request-forms::004"
+      ],
+      "latency_ms": 5.715
+    },
+    {
+      "question_id": "h035",
+      "question_type": "multi_section",
+      "mode": "bm25",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params-str-validations::013",
+        "query-params-str-validations::007",
+        "query-params-str-validations::006",
+        "query-params-str-validations::011",
+        "query-params-str-validations::012"
+      ],
+      "gold_ids": [
+        "body::010",
+        "query-params-str-validations::013"
+      ],
+      "latency_ms": 1.682
+    },
+    {
+      "question_id": "h035",
+      "question_type": "multi_section",
+      "mode": "vector",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params-str-validations::013",
+        "query-params-str-validations::012",
+        "query-params-str-validations::011",
+        "query-params-str-validations::009",
+        "query-params-str-validations::010"
+      ],
+      "gold_ids": [
+        "body::010",
+        "query-params-str-validations::013"
+      ],
+      "latency_ms": 4.129
+    },
+    {
+      "question_id": "h035",
+      "question_type": "multi_section",
+      "mode": "hybrid",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params-str-validations::013",
+        "query-params-str-validations::012",
+        "query-params-str-validations::011",
+        "query-params-str-validations::006",
+        "query-params-str-validations::009"
+      ],
+      "gold_ids": [
+        "body::010",
+        "query-params-str-validations::013"
+      ],
+      "latency_ms": 6.157
+    },
+    {
+      "question_id": "h035",
+      "question_type": "multi_section",
+      "mode": "hybrid_rerank",
+      "gold_count": 2,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.6131,
+      "first_gold_rank": 1,
+      "top5": [
+        "query-params-str-validations::013",
+        "query-params-str-validations::011",
+        "query-params-str-validations::012",
+        "query-params-str-validations::006",
+        "query-params-str-validations::009"
+      ],
+      "gold_ids": [
+        "body::010",
+        "query-params-str-validations::013"
+      ],
+      "latency_ms": 6.372
+    }
+  ],
+  "generated_at": "2026-12-19T03:17:57.199141+00:00",
+  "dataset": {
+    "path": "D:\\edgu\\evidence-agent\\eval\\test_questions.v0.jsonl",
+    "sha256": "1bb693c581604d93f64d40aa49e8a03034c6a0af4ffa05915e3fe503888c32e5",
+    "n_total": 50,
+    "n_answerable": 35,
+    "n_unanswerable": 15
+  },
+  "corpus": {
+    "source": "FastAPI 官方中文文档 tutorial 40 篇",
+    "commit": "be154114d8e42cb8700f6da5e674581ee45acca0",
+    "chunks": 468
+  },
+  "uncertainty_vs_bm25": {
+    "vector": {
+      "mean_diff": -0.16,
+      "ci95_low": -0.2604,
+      "ci95_high": -0.0638,
+      "wins": 2,
+      "losses": 13,
+      "ties": 20
+    },
+    "hybrid": {
+      "mean_diff": -0.0417,
+      "ci95_low": -0.1048,
+      "ci95_high": 0.019,
+      "wins": 2,
+      "losses": 5,
+      "ties": 28
+    },
+    "hybrid_rerank": {
+      "mean_diff": 0.0132,
+      "ci95_low": -0.0082,
+      "ci95_high": 0.0456,
+      "wins": 2,
+      "losses": 2,
+      "ties": 31
+    }
+  },
+  "uncertainty_method": "paired bootstrap over the 35 answerable question rows, 5000 resamples, seed 20261219; MRR@10 difference vs BM25",
+  "caveats": [
+    "Gold chunk ids are quote-derived from the drafted question evidence_quotes and restricted to each question's source_files; a quote that spans multiple chunks maps to multiple gold ids.",
+    "Rerank is a transparent feature-based reranker, not a trained cross-encoder. Its weights were fixed before evaluation and were not tuned on this eval set.",
+    "Only retrieval is evaluated here; answer-level metrics require the answer/eval layer.",
+    "Latency excludes index construction (~1.5 s here) and answer generation; after one warm-up per mode, each question is the median of 3 in-process search calls. Timings vary run to run and are single-machine only."
+  ]
+}

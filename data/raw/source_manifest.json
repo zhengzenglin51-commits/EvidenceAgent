@@ -1,0 +1,290 @@
+{
+  "source": "FastAPI official Chinese documentation (tutorial)",
+  "repo": "https://github.com/fastapi/fastapi",
+  "ref": "be154114d8e42cb8700f6da5e674581ee45acca0",
+  "version": "0.168.3",
+  "retrieved_at": "2026-12-19",
+  "license": "MIT",
+  "files": [
+    {
+      "name": "index.md",
+      "path": "docs/zh/docs/tutorial/index.md",
+      "sha": "b0ce32674801f3cdda2bd151346ac4929cd13bce",
+      "bytes": 7339,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/index.md"
+    },
+    {
+      "name": "first-steps.md",
+      "path": "docs/zh/docs/tutorial/first-steps.md",
+      "sha": "c6d5da8a5a4481e3e7fecba166ed458065f43d80",
+      "bytes": 14043,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/first-steps.md"
+    },
+    {
+      "name": "path-params.md",
+      "path": "docs/zh/docs/tutorial/path-params.md",
+      "sha": "1fa8c897e77a2abbb674a4fbdb119e1c21b0ae45",
+      "bytes": 7980,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/path-params.md"
+    },
+    {
+      "name": "query-params.md",
+      "path": "docs/zh/docs/tutorial/query-params.md",
+      "sha": "19c737f69b93debe15c3f5aa65b36a838e0128de",
+      "bytes": 4487,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/query-params.md"
+    },
+    {
+      "name": "body.md",
+      "path": "docs/zh/docs/tutorial/body.md",
+      "sha": "28fdef52ce155023caaca94e5bb6f5f402c158c8",
+      "bytes": 6017,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/body.md"
+    },
+    {
+      "name": "body-fields.md",
+      "path": "docs/zh/docs/tutorial/body-fields.md",
+      "sha": "82543bd93fe46f1882c4691f35a7f6039cfb2bf8",
+      "bytes": 2202,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/body-fields.md"
+    },
+    {
+      "name": "body-multiple-params.md",
+      "path": "docs/zh/docs/tutorial/body-multiple-params.md",
+      "sha": "f07cda25dcedac6ff23bdc8e4b4f845cc29665d2",
+      "bytes": 4964,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/body-multiple-params.md"
+    },
+    {
+      "name": "body-nested-models.md",
+      "path": "docs/zh/docs/tutorial/body-nested-models.md",
+      "sha": "9ed8d2783d080b3204c66850bb9528dd3aa795f4",
+      "bytes": 6939,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/body-nested-models.md"
+    },
+    {
+      "name": "body-updates.md",
+      "path": "docs/zh/docs/tutorial/body-updates.md",
+      "sha": "0fd822cc1a79bac95766799aab15bd12d3afce81",
+      "bytes": 3731,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/body-updates.md"
+    },
+    {
+      "name": "query-params-str-validations.md",
+      "path": "docs/zh/docs/tutorial/query-params-str-validations.md",
+      "sha": "e63c4a2420dd769d61efc2248ebe2c3859ac965a",
+      "bytes": 16041,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/query-params-str-validations.md"
+    },
+    {
+      "name": "path-params-numeric-validations.md",
+      "path": "docs/zh/docs/tutorial/path-params-numeric-validations.md",
+      "sha": "3214909e87546e875f808435a6389c7a1d163e60",
+      "bytes": 6097,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/path-params-numeric-validations.md"
+    },
+    {
+      "name": "query-param-models.md",
+      "path": "docs/zh/docs/tutorial/query-param-models.md",
+      "sha": "10f833d7ef6f595b066eab0b9865417284800504",
+      "bytes": 4261,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/query-param-models.md"
+    },
+    {
+      "name": "cookie-params.md",
+      "path": "docs/zh/docs/tutorial/cookie-params.md",
+      "sha": "5bbadf58e63c1f0025fef38308e0b7b74ca6fded",
+      "bytes": 1444,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/cookie-params.md"
+    },
+    {
+      "name": "cookie-param-models.md",
+      "path": "docs/zh/docs/tutorial/cookie-param-models.md",
+      "sha": "fd145288241067796467d627f2e6f483a77feb9a",
+      "bytes": 4230,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/cookie-param-models.md"
+    },
+    {
+      "name": "header-params.md",
+      "path": "docs/zh/docs/tutorial/header-params.md",
+      "sha": "8bb71dc8cc37ea71e4a750764dc4f403347e89e2",
+      "bytes": 2625,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/header-params.md"
+    },
+    {
+      "name": "header-param-models.md",
+      "path": "docs/zh/docs/tutorial/header-param-models.md",
+      "sha": "4e69a9b87ac8227e0225f85800ef90f372015ece",
+      "bytes": 4096,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/header-param-models.md"
+    },
+    {
+      "name": "response-model.md",
+      "path": "docs/zh/docs/tutorial/response-model.md",
+      "sha": "27940fddc7210cbb2fdcab3affe2b046147a09c6",
+      "bytes": 14786,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/response-model.md"
+    },
+    {
+      "name": "response-status-code.md",
+      "path": "docs/zh/docs/tutorial/response-status-code.md",
+      "sha": "f9513b170da24ce795124e938d50fae439476cb1",
+      "bytes": 3711,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/response-status-code.md"
+    },
+    {
+      "name": "extra-models.md",
+      "path": "docs/zh/docs/tutorial/extra-models.md",
+      "sha": "bebc7fd3b39d12c8d516acab631fa2ae886d7d26",
+      "bytes": 6575,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/extra-models.md"
+    },
+    {
+      "name": "extra-data-types.md",
+      "path": "docs/zh/docs/tutorial/extra-data-types.md",
+      "sha": "4e5fdf455b5d15ddfd2103f9cb3a64be395a4bb9",
+      "bytes": 2538,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/extra-data-types.md"
+    },
+    {
+      "name": "request-files.md",
+      "path": "docs/zh/docs/tutorial/request-files.md",
+      "sha": "4b6d0f163bb386a40bc63b9e8ac50ec677e84bcf",
+      "bytes": 6795,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/request-files.md"
+    },
+    {
+      "name": "request-forms.md",
+      "path": "docs/zh/docs/tutorial/request-forms.md",
+      "sha": "a01e931ad8561b4503a63968203c0a3a2584a060",
+      "bytes": 3557,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/request-forms.md"
+    },
+    {
+      "name": "request-forms-and-files.md",
+      "path": "docs/zh/docs/tutorial/request-forms-and-files.md",
+      "sha": "6b558c8059925210be538205e273e53674c38e20",
+      "bytes": 1257,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/request-forms-and-files.md"
+    },
+    {
+      "name": "request-form-models.md",
+      "path": "docs/zh/docs/tutorial/request-form-models.md",
+      "sha": "d3bdd6414b6471ea913e6b88f9dcef9903fa1a61",
+      "bytes": 4897,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/request-form-models.md"
+    },
+    {
+      "name": "background-tasks.md",
+      "path": "docs/zh/docs/tutorial/background-tasks.md",
+      "sha": "f9c4c39d900018cb9692d494610dd96d77f54faa",
+      "bytes": 4188,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/background-tasks.md"
+    },
+    {
+      "name": "bigger-applications.md",
+      "path": "docs/zh/docs/tutorial/bigger-applications.md",
+      "sha": "ae648f03fad83c5cdaa10f9cd50de3ec5245fec1",
+      "bytes": 20522,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/bigger-applications.md"
+    },
+    {
+      "name": "cors.md",
+      "path": "docs/zh/docs/tutorial/cors.md",
+      "sha": "fea8303eab3686291838cff97100026e95e8721f",
+      "bytes": 5022,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/cors.md"
+    },
+    {
+      "name": "debugging.md",
+      "path": "docs/zh/docs/tutorial/debugging.md",
+      "sha": "ff4fc1ff77026cdce9498587936acc59326be808",
+      "bytes": 2470,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/debugging.md"
+    },
+    {
+      "name": "encoder.md",
+      "path": "docs/zh/docs/tutorial/encoder.md",
+      "sha": "9c96de002a0b36aba9c297c55832c32d83d3ef9b",
+      "bytes": 1553,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/encoder.md"
+    },
+    {
+      "name": "frontend.md",
+      "path": "docs/zh/docs/tutorial/frontend.md",
+      "sha": "a8a63ced3f9befefd6a905a25bb70370dd2a9c38",
+      "bytes": 6214,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/frontend.md"
+    },
+    {
+      "name": "handling-errors.md",
+      "path": "docs/zh/docs/tutorial/handling-errors.md",
+      "sha": "0d160837b48be7e4e0f57dc939e3b853bb806a72",
+      "bytes": 8411,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/handling-errors.md"
+    },
+    {
+      "name": "metadata.md",
+      "path": "docs/zh/docs/tutorial/metadata.md",
+      "sha": "5a1282dabbd471475f87a0d0c1b81b084809d398",
+      "bytes": 5663,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/metadata.md"
+    },
+    {
+      "name": "middleware.md",
+      "path": "docs/zh/docs/tutorial/middleware.md",
+      "sha": "8c2ef7b14623818501bef119e99c7043754c70f7",
+      "bytes": 3783,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/middleware.md"
+    },
+    {
+      "name": "path-operation-configuration.md",
+      "path": "docs/zh/docs/tutorial/path-operation-configuration.md",
+      "sha": "df69ea3c893dc9691dddf6e2f8d775214f5d8237",
+      "bytes": 3717,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/path-operation-configuration.md"
+    },
+    {
+      "name": "schema-extra-example.md",
+      "path": "docs/zh/docs/tutorial/schema-extra-example.md",
+      "sha": "38fe7cca46f63aa29da559cfa86a0a59eccda67d",
+      "bytes": 8824,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/schema-extra-example.md"
+    },
+    {
+      "name": "server-sent-events.md",
+      "path": "docs/zh/docs/tutorial/server-sent-events.md",
+      "sha": "d283efa4b1437d049fa8411f7dc8b7b3b3d720a2",
+      "bytes": 4630,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/server-sent-events.md"
+    },
+    {
+      "name": "sql-databases.md",
+      "path": "docs/zh/docs/tutorial/sql-databases.md",
+      "sha": "7ac7af9ea4ef11c82974c65e7f52e8a3bea9611d",
+      "bytes": 15663,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/sql-databases.md"
+    },
+    {
+      "name": "static-files.md",
+      "path": "docs/zh/docs/tutorial/static-files.md",
+      "sha": "a51a416b10c56e5db1c661c222928cc1d5ec3511",
+      "bytes": 1814,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/static-files.md"
+    },
+    {
+      "name": "stream-json-lines.md",
+      "path": "docs/zh/docs/tutorial/stream-json-lines.md",
+      "sha": "f7034e34d09fac97a52ec1524c0b7f55738d33e4",
+      "bytes": 4241,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/stream-json-lines.md"
+    },
+    {
+      "name": "testing.md",
+      "path": "docs/zh/docs/tutorial/testing.md",
+      "sha": "c3ab295b15c9661a30da3f6b6737391806c9d32e",
+      "bytes": 5381,
+      "html_url": "https://github.com/fastapi/fastapi/blob/be154114d8e42cb8700f6da5e674581ee45acca0/docs/zh/docs/tutorial/testing.md"
+    }
+  ]
+}

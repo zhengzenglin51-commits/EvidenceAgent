@@ -1,0 +1,16 @@
+pyproject.toml
+src/evidence_agent/__init__.py
+src/evidence_agent/answer.py
+src/evidence_agent/cli.py
+src/evidence_agent/config.py
+src/evidence_agent/corpus.py
+src/evidence_agent/evaluation.py
+src/evidence_agent/llm.py
+src/evidence_agent/retrieval.py
+src/evidence_agent/text.py
+src/evidence_agent.egg-info/PKG-INFO
+src/evidence_agent.egg-info/SOURCES.txt
+src/evidence_agent.egg-info/dependency_links.txt
+src/evidence_agent.egg-info/entry_points.txt
+src/evidence_agent.egg-info/requires.txt
+src/evidence_agent.egg-info/top_level.txt

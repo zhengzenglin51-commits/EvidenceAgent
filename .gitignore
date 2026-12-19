@@ -1,0 +1,15 @@
+# local env & secrets
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+_pip_install.log
+*.log
+# generated / local artifacts (rebuildable)
+data/processed/chunks.jsonl
+data/processed/index.pkl
+data/traces/*.jsonl
+# os
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+[console_scripts]
+evidence-agent = evidence_agent.cli:main

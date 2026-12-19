@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidenceAgent — 每个答案，都有证据</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="EvidenceAgent 首页"><span class="brand-mark">E</span><span>EvidenceAgent</span></a>
+  <div class="topbar-note"><span class="pulse"></span><span>本地演示 · 证据优先</span></div>
+  <a class="toplink" href="#method">看懂评测 <span>↓</span></a>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow"><span class="eyebrow-line"></span> VERIFIABLE RAG · FASTAPI DOCS</p>
+    <h1>每个答案，<br><span class="accent">都有证据。</span></h1>
+    <p class="lede">EvidenceAgent 只依据 FastAPI 官方中文教程作答。先检索证据，再组织回答；引用可以点开原文，证据不足就明确拒答。</p>
+
+    <div class="hero-stats" aria-label="项目规模">
+      <div><strong id="statDocs">40</strong><span>篇官方文档</span></div>
+      <div><strong id="statChunks">468</strong><span>个证据块</span></div>
+      <div><strong id="statQuestions">50</strong><span>道评测题</span></div>
+    </div>
+
+    <section class="snapshot" id="method">
+      <div class="snapshot-head"><span>检索快照</span><span class="mono" id="snapshotMeta">holdout · 35 道可回答题</span></div>
+      <div class="snapshot-bars" id="snapshotBars"></div>
+      <p class="snapshot-note">MRR@10，越高越好。独立 holdout 的检索结果，不是回答准确率；差异不显著。</p>
+    </section>
+
+    <p class="hero-foot">CORPUS · FastAPI 中文文档 tutorial · 40 篇 · pin <span class="mono">be154114</span></p>
+  </section>
+
+  <section class="console" aria-label="EvidenceAgent 问答控制台">
+    <div class="console-top">
+      <div>
+        <p class="console-kicker">EVIDENCE CONSOLE</p>
+        <h2>把一个文档问题交给它。</h2>
+      </div>
+      <div class="service-pill" id="serviceStatus"><span class="pulse"></span><span>loading…</span></div>
+    </div>
+
+    <form id="askForm" autocomplete="off">
+      <label class="field-label" for="question">你的问题</label>
+      <textarea id="question" name="question" rows="3" maxlength="800" spellcheck="false" placeholder="例如：怎么用 Field 给 Pydantic 模型字段添加校验和元数据？"></textarea>
+      <div class="examples" id="examples" aria-label="示例问题"></div>
+      <div class="controls">
+        <label class="control"><span>回答模式</span><select id="mode" name="mode"><option value="auto">自动</option><option value="extractive">离线抽取基线</option><option value="deepseek">DeepSeek 生成</option></select></label>
+        <label class="control"><span>检索策略</span><select id="retrieval" name="retrieval"><option value="hybrid_rerank">混合 + 特征重排</option><option value="hybrid">混合检索 RRF</option><option value="bm25">BM25</option><option value="vector">TF-IDF 向量</option></select></label>
+        <button class="ask-btn" id="askBtn" type="submit"><span>校验答案</span><span class="btn-arrow">→</span></button>
+      </div>
+      <p class="mode-hint" id="modeHint">加载运行配置…</p>
+    </form>
+
+    <div class="result placeholder" id="result" aria-live="polite">
+      <div class="placeholder-grid">
+        <div class="placeholder-number">01</div><div><strong>检索证据</strong><span>在 468 个证据块中找候选。</span></div>
+        <div class="placeholder-number">02</div><div><strong>带着出处回答</strong><span>每个关键结论都标 [E1]。</span></div>
+        <div class="placeholder-number">03</div><div><strong>证据不足就拒答</strong><span>不猜，不靠模型记忆。</span></div>
+      </div>
+      <p class="placeholder-foot">等待一个问题…<span class="blink">▍</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>EvidenceAgent v0.1 · 公开、可复现的 RAG 评测项目</span>
+  <span class="mono">FastAPI tutorial · MIT corpus · <span title="commit">be154114</span></span>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
