@@ -1,5 +1,7 @@
 # EvidenceAgent 作品集包（v1）
 
+> GitHub 仓库：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
+
 > 目标岗位：AI 应用开发 / LLM 应用 / RAG 工程 / Agent 应用（初级—1–3 年）
 > 核心定位：**一个可验证的 RAG 知识库问答 Agent + 一次诚实的评测复盘。**
 
@@ -14,7 +16,7 @@
 
 - **L0 · 1 页 proof**：作品集第 2 页。HR / 技术负责人 30 秒扫完：问题 → 结果 → 三个真实发现 → 可信度。
 - **L1 · 项目 dossier**：作品集 3–9 页。问题定义、架构、数据与检索、引用契约、评测、工程、复盘。
-- **L2 · 可验证**：GitHub repo + README + 原始评测 JSON + 3 分钟演示视频 + 可复跑命令。
+- **L2 · 可验证**：[GitHub repo](https://github.com/zhengzenglin51-commits/EvidenceAgent) + README + 原始评测 JSON + 3 分钟演示视频 + 可复跑命令。
 - 招聘方读作品集的 6 个问题：问题是否定义清楚 / 是否端到端可运行 / 评测是否可信 / 能否解释失败与取舍 / 是否可复现 / 是否诚实标注边界。
 
 ## 使用方式
@@ -25,6 +27,6 @@
 
 ## 当前就绪度
 
-- 已完成：作品集 PDF、面试问答手册、本地 Git 提交、EvidenceAgent v0.3 评测。
-- 还没完成（最重要）：把本地 Git 推到 GitHub 并把链接写进简历 / README；录 3 分钟 demo；按第 10 页的 30 天计划补人工抽检与 tool loop。
+- 已完成：作品集 PDF、面试问答手册、GitHub 公开仓库（代码、评测、作品集）与 EvidenceAgent v0.3 评测。
+- 还没完成（最重要）：录 3 分钟 demo；按第 10 页的 30 天计划补人工抽检与 tool loop。
 - 没有真实用户、没有生产监控；不要把项目说成“生产级自主 Agent”。
