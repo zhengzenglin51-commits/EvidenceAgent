@@ -1,10 +1,13 @@
 # EvidenceAgent
 
+> **GitHub 仓库**：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
+> **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v1.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v1.pdf)
+
 **每个答案，都有证据。** 一个面向 FastAPI 官方中文教程的可验证 RAG 知识库 Agent：先检索证据，再组织回答；引用可点回原文，证据不足就拒答。
 
 ![EvidenceAgent 首页](docs/screenshots/home-v0.png)
 
-> 状态：v0.3 / Day 3 可运行增量。已配置本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
+> 状态：v0.3 / Day 3 可运行增量。评测时配置了本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
 
 ## 现在有什么
 
@@ -21,10 +24,11 @@
 
 ## 快速开始
 
-要求：Windows + Python 3.12（本机环境）；首次安装依赖约需几分钟。
+要求：Python 3.12。以下命令适用于 Windows PowerShell（本项目在 Windows 上验证；macOS/Linux 请改用 `.venv/bin/` 下的对应命令）。首次安装依赖约需几分钟。
 
 ```powershell
-cd D:\edgu\evidence-agent
+git clone https://github.com/zhengzenglin51-commits/EvidenceAgent.git
+cd EvidenceAgent
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\evidence-agent.exe build
@@ -37,7 +41,7 @@ python -m venv .venv
 
 ### 启用 DeepSeek 生成 / 复现回答层评测
 
-Key 只放本地 [.env](file:///D:/edgu/evidence-agent/.env)（已在 `.gitignore`）；**不要把 Key 提交或贴在对话里**。这台机器已配置 Key，所以 `serve` 后默认答复模式是 `auto → deepseek`；换机器时从 `.env.example` 复制再填。
+Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴在对话里**。首次使用时把 `.env.example` 复制为 `.env`，填入你自己的 `DEEPSEEK_API_KEY`；没有 Key 时可用 `extractive` 离线模式，`serve` 后在 Key 存在时默认 `auto → deepseek`。
 
 ```powershell
 # dev：调试 prompt（只用于迭代，不作为泛化数字）
@@ -160,7 +164,7 @@ evidence-agent/
 
 **Day 2 已完成：** 独立 holdout 50 题（未用于调参，跑出 0.914 Hit@5 等更保守结果）；paired bootstrap CI；答案层评测脚本 + LLM judge 指标；3 分钟演示脚本；复核对 tokenizer / 延迟 / 引用校验等修正。
 
-**Day 3 已完成：** 配置本地 Key → 真实 `deepseek-chat` 跑完 dev + holdout 回答层评测 → 同 judge 离线基线对比 → Wilson CI / 失败归因 → 独立只读复核 33 条 judged → 把真实回答层指标写进简历 v5（`D:\edgu\郑增林简历.pdf`，仍 1 页）。
+**Day 3 已完成：** 配置本地 Key → 真实 `deepseek-chat` 跑完 dev + holdout 回答层评测 → 同 judge 离线基线对比 → Wilson CI / 失败归因 → 独立只读复核 33 条 judged → 把真实回答层指标写进简历 v5（仍 1 页）。
 
 **还能继续做（非本 goal 阻塞）：** 人工逐题复核 LLM judge；补第二评委/一致性；录制 3 分钟演示视频；扩充 held-out 测试集。
 
