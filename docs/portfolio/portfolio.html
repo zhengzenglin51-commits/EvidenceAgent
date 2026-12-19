@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>EvidenceAgent 作品集 · 郑增林</title>
+<style>
+
+@page { size: 210mm 297mm; margin: 0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;color:#11261e;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:15mm 17mm 16mm;position:relative;overflow:hidden;background:#fbfaf4;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.page.dark{background:#0b211a;color:#f2f7e8}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:7.3pt;letter-spacing:.11em;color:#63776d;text-transform:uppercase;margin-bottom:9mm}
+.topbar b{color:#173e2e;font-weight:700}
+.topbar .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#72b33e;margin:0 2.2mm 0 1mm}
+.kicker{font-size:7.5pt;font-weight:700;letter-spacing:.13em;color:#52705f;text-transform:uppercase;margin-bottom:3.5mm}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:31pt;line-height:1.12;letter-spacing:-.035em;margin-bottom:5mm}
+h2{font-size:23pt;line-height:1.18;letter-spacing:-.03em;margin-bottom:4mm}
+h3{font-size:12.2pt;letter-spacing:-.01em;margin:0 0 2mm}
+.lede{font-size:10.2pt;line-height:1.72;color:#344e42;max-width:158mm}
+.small{font-size:8.3pt;line-height:1.58;color:#62766b}
+.tiny{font-size:7.3pt;line-height:1.55;color:#687971}
+.lime{color:#bde65d}
+.rule{height:1px;background:#cad4c8;margin:6mm 0}
+.rule.thin{margin:4mm 0}
+.footer{position:absolute;left:17mm;right:17mm;bottom:7mm;display:flex;justify-content:space-between;border-top:1px solid #cfd8cb;padding-top:2.8mm;font-size:7.2pt;letter-spacing:.06em;color:#75847b}
+.cover{background:#0b211a;color:#f2f7e8;padding:16mm 17mm 14mm}
+.cover .topbar{color:#8ca697;margin-bottom:22mm}
+.cover .topbar b{color:#dff3c4}
+.cover-title{font-size:64pt;line-height:.92;letter-spacing:-.055em;font-weight:800;margin:0 0 6mm;color:#f5f8ed}
+.cover-title span{color:#c9f168}
+.cover-cn{font-size:20pt;letter-spacing:-.02em;color:#d7e8c1;margin-bottom:6mm}
+.cover-quote{font-size:26pt;font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:11mm}
+.cover-quote small{display:block;font-size:10pt;font-weight:400;letter-spacing:.05em;color:#91aa9d;margin-top:6mm}
+.cover-bottom{position:absolute;left:17mm;right:17mm;bottom:14mm}
+.cover-stats{display:flex;gap:0;border-top:1px solid #416052;border-bottom:1px solid #416052;padding:5mm 0;margin-bottom:6mm}
+.cover-stats div{flex:1;border-left:1px solid #416052;padding-left:5mm}
+.cover-stats div:first-child{border-left:0;padding-left:0}
+.cover-stats b{display:block;font-size:24pt;letter-spacing:-.04em;color:#d8f395}
+.cover-stats span{font-size:8pt;color:#a7b9ae}
+.cover-meta{display:flex;justify-content:space-between;align-items:end;font-size:10pt;line-height:1.55}
+.cover-meta b{font-size:13pt}
+.cover-meta .who{font-size:14pt;font-weight:700;letter-spacing:.04em}
+.cover-meta .muted{color:#9db4a8;font-size:8.4pt}
+.eyebrow{font-size:7.7pt;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#6c8176}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm;margin:6mm 0 5mm}
+.stat{background:#f0f4e7;border-top:2.4mm solid #c9ed68;padding:4.5mm 4mm 4mm;min-height:33mm}
+.stat b{display:block;font-size:28pt;line-height:1;letter-spacing:-.045em;color:#0b2f22}
+.stat .label{font-size:9.1pt;font-weight:700;margin-top:2.2mm}
+.stat small{display:block;font-size:7.2pt;line-height:1.45;color:#697d70;margin-top:1mm}
+.thesis{font-size:23pt;line-height:1.35;letter-spacing:-.03em;font-weight:700;margin:2mm 0 4mm}
+.thesis span{background:linear-gradient(transparent 58%, #d5f27c 58%);padding:0 .5mm}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:11mm}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.card{border:1px solid #d1dccf;border-radius:2.5mm;padding:4.5mm;background:#fdfcf8}
+.card.darkcard{background:#0f2c21;border-color:#0f2c21;color:#eff7e5}
+.card h3{font-size:11pt}
+.card p,.card li{font-size:8.8pt;line-height:1.65;color:#3c5347}
+.card.darkcard p,.card.darkcard li{color:#bfd3c4}
+.num{display:inline-flex;width:8mm;height:8mm;border-radius:50%;align-items:center;justify-content:center;background:#c9ed68;color:#122c1e;font-size:8.5pt;font-weight:800;margin-right:2.5mm}
+.list{margin:0;padding-left:4.8mm}
+.list li{margin:1.5mm 0;font-size:9.4pt;line-height:1.65}
+.list.compact li{margin:1mm 0;font-size:8.7pt;line-height:1.58}
+.list.tight li{margin:.7mm 0;font-size:8.35pt;line-height:1.55}
+.callout{background:#eaf4d8;border-left:2.2mm solid #b9e15d;padding:4mm 5mm;margin:4mm 0;font-size:8.8pt;line-height:1.62}
+.callout strong{color:#123525}
+.callout.warn{background:#f4eedc;border-left-color:#e0ac48}
+.tag{display:inline-block;background:#153b2d;color:#cbf16e;border-radius:20px;padding:1.2mm 3mm;font-size:7.3pt;font-weight:700;letter-spacing:.06em;margin-right:1.5mm}
+.tag.light{background:#edf3dd;color:#2e5a3a}
+.flowbox{background:#0e2a20;border-radius:3mm;padding:5.5mm 6mm;color:#eaf5dd;margin:5mm 0}
+.flowrow{display:flex;align-items:stretch;gap:2.2mm}
+.flowrow + .flowrow{margin-top:3mm}
+.flowlabel{width:18mm;flex:none;font-size:7.2pt;font-weight:700;letter-spacing:.1em;color:#8fac9b;display:flex;align-items:center}
+.node{flex:1;background:#193d2f;border:1px solid #385d4c;border-radius:2mm;padding:3mm 3mm;min-height:17mm;font-size:8.4pt;line-height:1.45;font-weight:700}
+.node small{display:block;font-weight:400;color:#a9c0b2;font-size:7pt;margin-top:1.3mm}
+.node.accent{background:#c6ee69;color:#11301e;border-color:#c6ee69}
+.node.accent small{color:#426143}
+.arrow{flex:none;width:5.6mm;display:flex;align-items:center;justify-content:center;color:#9dc7ad;font-size:14pt}
+.flowrow .arrow{width:4mm}
+.tablewrap{margin:4mm 0}
+table{width:100%;border-collapse:collapse;font-size:8.35pt}
+th{text-align:left;border-bottom:1.2pt solid #173e2f;padding:2mm 2.1mm;font-size:7.8pt;color:#3e5c4e}
+td{border-bottom:1px solid #d4ded2;padding:2.1mm 2.1mm;vertical-align:top;line-height:1.45}
+tr.best td{background:#eaf4d8;font-weight:700;color:#153d2c}
+.numcell{text-align:right;white-space:nowrap}
+.mutation{font-family:Consolas,"Courier New",monospace;font-size:7.9pt;line-height:1.6;background:#0d2a20;color:#e8f2df;border-radius:2.5mm;padding:4mm 4.5mm;white-space:pre-wrap;overflow-wrap:anywhere}
+.codeinline{font-family:Consolas,"Courier New",monospace;font-size:8pt;background:#e9efe3;padding:.3mm 1.2mm;border-radius:1mm}
+.checkline{display:flex;gap:2.5mm;margin:1.6mm 0;font-size:8.7pt;line-height:1.55}
+.checkmark{flex:none;color:#2b6a38;font-weight:800}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0}
+.metric{border-top:2.2mm solid #c7eb66;background:#f0f5e4;padding:3.5mm 3mm}
+.metric b{display:block;font-size:25pt;letter-spacing:-.045em;line-height:1}
+.metric span{display:block;font-size:8pt;font-weight:700;margin-top:1.3mm}
+.metric small{display:block;color:#687b6d;font-size:7pt;margin-top:.6mm}
+.smallbar{height:3.5mm;background:#e0e8d7;border-radius:10px;overflow:hidden;margin-top:1.4mm}
+.smallbar i{display:block;height:100%;background:#a9d55b;border-radius:10px}
+.twocol{display:grid;grid-template-columns:1.1fr .9fr;gap:8mm}
+.widecol{display:grid;grid-template-columns:1.25fr .75fr;gap:8mm}
+.quote{font-size:17pt;line-height:1.5;letter-spacing:-.02em;font-weight:700;margin:3mm 0 5mm}
+.badge{display:inline-block;padding:1.2mm 2.5mm;border:1px solid #9fb5a3;border-radius:20px;font-size:7.3pt;color:#3e5c4d;margin:0 1mm 1.2mm 0}
+.probecard{background:#edf3df;border-radius:2mm;padding:3.4mm 4mm;margin:2mm 0;font-size:8.5pt;line-height:1.5}
+.probecard b{font-size:8.3pt;color:#1e4a32}
+.split2{padding-top:1mm}
+.hrline{height:1px;background:#ccd7c9;margin:4mm 0}
+.shot{width:100%;border-radius:2.5mm;border:1px solid #b7c7b8;display:block}
+.video-route{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:4mm 0}
+.route{border-top:2.5mm solid #c8ed68;background:#f0f5e5;padding:3mm;min-height:30mm}
+.route b{display:block;font-size:17pt;color:#153e2c}
+.route span{display:block;font-size:7.2pt;font-weight:700;margin-top:1mm}
+.route small{display:block;font-size:7pt;line-height:1.45;color:#607368;margin-top:1.4mm}
+.footer.dark{border-color:#315145;color:#89a296}
+.cover .footer{border-color:#315145;color:#839d8d}
+.subtle{color:#6d8174}
+.strong{font-weight:700;color:#123524}
+.ticks{font-size:8.7pt;line-height:1.6}
+.ticks div{margin:1.2mm 0}
+.eyeline{display:flex;justify-content:space-between;gap:4mm;border-top:1px solid #cbd6c8;padding-top:2.5mm;margin-top:3mm;font-size:7.4pt;color:#6e8175}
+.legend{display:flex;gap:1.8mm;align-items:center;font-size:7.3pt;color:#64776b}
+.dotlvl{letter-spacing:1.2px;color:#78b448;font-weight:800;font-size:10pt}
+.dotlvl.off{color:#c6d1c4}
+.minihead{font-size:8pt;font-weight:800;letter-spacing:.1em;color:#5c7565;text-transform:uppercase;margin-bottom:2mm}
+.nobullets{margin:0;padding:0;list-style:none}
+.nobullets li{margin:2mm 0;font-size:8.8pt;line-height:1.6}
+.rightcol p{font-size:8.6pt;line-height:1.62;color:#3d5547}
+.smallbadge{font-size:7.2pt;color:#658071;border:1px solid #c4d2c3;border-radius:20px;padding:.8mm 2.2mm;display:inline-block}
+
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="topbar"><div><b>● EA</b> &nbsp; EVIDENCEAGENT / PORTFOLIO</div><div>2026.12 &nbsp;·&nbsp; SHENZHEN</div></div>
+  <div class="kicker" style="color:#8da899">PORTFOLIO / PROJECT DEEP-DIVE / INTERVIEW PREP</div>
+  <div class="cover-title">Evidence<span>Agent</span></div>
+  <div class="cover-cn">一个可验证的 RAG 知识库问答 Agent</div>
+  <div class="lede" style="color:#b9cfbe;max-width:146mm;font-size:11.2pt">只依据 FastAPI 官方中文教程作答：先检索证据，再生成带 [E#] 引用的回答；证据不足就拒答。把“答对”拆成可复现、可验证的每一步。</div>
+  <div class="cover-quote">每个答案，<br><span class="lime">都有证据。</span><small>NOT JUST ANOTHER CHATBOT.</small></div>
+  <div class="cover-bottom">
+    <div class="cover-stats">
+      <div><b>40</b><span>篇固定版本教程</span></div>
+      <div><b>468</b><span>个证据块</span></div>
+      <div><b>100</b><span>道 dev + holdout 题</span></div>
+      <div><b>27</b><span>项自动测试</span></div>
+    </div>
+    <div class="cover-meta"><div><span class="who">郑增林</span><br><span class="muted">AI Agent 开发工程师 · 大模型应用开发</span></div><div style="text-align:right"><span class="muted">作品集 · 项目复盘 · 面试展示</span><br><span class="muted">zhengzenglin51@gmail.com</span></div></div>
+  </div>
+  <div class="footer dark"><span>EVIDENCEAGENT · v0.3</span><span>01 / 11</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ONE-PAGE BRIEF</div><div>02 / 11</div></div>
+  <div class="kicker">00 / 30 秒看懂</div>
+  <div class="thesis">把“答对”拆成<br><span>可验证的每一步。</span></div>
+  <div class="lede">EvidenceAgent 是一个只依据 <b>FastAPI 官方中文教程</b>作答的 RAG 知识库问答 Agent。它先检索 top-5 证据，再让 DeepSeek 生成带 <span class="codeinline">[E#]</span> 引用的 JSON 回答；程序校验引用编号，证据不足时拒答。</div>
+  <div class="stat-grid">
+    <div class="stat"><b>468</b><div class="label">个证据块</div><small>来自 40 篇固定版本教程；展开 233 处 docs_src include。</small></div>
+    <div class="stat"><b>91.4%</b><div class="label">LLM judge 判为正确</div><small>holdout 32/35 可回答题；2 条拒答计错，不是人工金标。</small></div>
+    <div class="stat"><b>15/15</b><div class="label">不可回答题全部拒答</div><small>holdout 的 15 道不可回答题，answered=false。</small></div>
+    <div class="stat"><b>33/33</b><div class="label">作答引用支持</div><small>33 条作答的被引 excerpt 均获 judge 支持；是 LLM 判读，不是人工核验。</small></div>
+  </div>
+  <div class="eyeline"><span class="strong">三个真实发现</span><span>不是“我的方法最好”，而是把测量结果留下</span></div>
+  <div class="split3" style="margin-top:3.5mm">
+    <div class="card"><div class="tiny" style="letter-spacing:.1em">01 / NEGATIVE RESULT</div><h3 style="margin-top:2mm">BM25 很强。</h3><p>holdout 上 BM25 的 MRR@10 是 <b>0.842</b>；混合+特征重排 <b>0.855</b>，只高 0.013。配对 bootstrap 95% CI <b>[-0.008, +0.046]</b> 含 0——<b>不能声称显著更优</b>。</p></div>
+    <div class="card"><div class="tiny" style="letter-spacing:.1em">02 / ERROR ANALYSIS</div><h3 style="margin-top:2mm">失败全部在检索。</h3><p>3 道回答失败，正好是 3 道检索 top-5 未命中 gold 的题：h007、h017 被拒答，h023 被判不完整。top-5 命中的 32 题，<b>32/32 判正确</b>。</p></div>
+    <div class="card"><div class="tiny" style="letter-spacing:.1em">03 / BASELINE</div><h3 style="margin-top:2mm">不是接个 API 就完。</h3><p>同一 judge 下，离线抽取基线 holdout 正确 <b>11/35（31.4%）</b>、拒答 9/15（60%）；DeepSeek 模式 <b>32/35（91.4%）</b>、拒答 15/15（100%）。</p></div>
+  </div>
+  <div class="callout" style="margin-top:5mm"><strong>招聘方读这个项目，可以验证 6 件事：</strong>问题是否定义清楚 · 是否端到端可运行 · 评测是否可信 · 能否解释失败与取舍 · 是否可复现 · 是否诚实标注边界。<br><span class="small">本作品集的后续页面就按这 6 个问题展开；索引见页 3 / 4 / 5 / 7 / 9 / 10。</span></div>
+  <div class="footer"><span>郑增林 · EvidenceAgent 作品集</span><span>真实数字来自 eval/reports；LLM-as-judge ≠ 人工金标</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>PROBLEM FRAMING</div><div>03 / 11</div></div>
+  <div class="kicker">01 / PROBLEM FRAMING</div>
+  <h2>先定义问题，<br>再选模型。</h2>
+  <div class="quote">“一个不能拒答的 RAG，<br>只是把幻觉包装得更像真的。”</div>
+  <div class="split">
+    <div>
+      <h3>目标场景</h3>
+      <p style="font-size:9.6pt;line-height:1.68;color:#344e42">正在使用 FastAPI 的开发者，想确认某个参数、依赖或行为在官方中文教程里到底怎么说。答案需要能点回原文；查不到时，宁可明确说“不知道”。</p>
+      <div style="margin-top:3.5mm"><span class="badge">查 API 用法</span><span class="badge">查参数行为</span><span class="badge">追到原文</span></div>
+      <h3 style="margin-top:7mm">为什么是 RAG，不是直接问模型？</h3>
+      <ul class="list compact">
+        <li>知识是版本化的外部文档：语料 pin 到 FastAPI 0.168.3 的 commit，可重建。</li>
+        <li>回答要能引用原文；纯生成无法给出可检查的来源。</li>
+        <li>可以单独测检索是否命中，再把问题定位到“没找到”还是“没答好”。</li>
+        <li>对比微调：这里首先需要可更新的知识和引用，不是改变模型风格。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h3>边界（刻意不做）</h3>
+        <ul class="list compact">
+          <li>只覆盖官方中文 tutorial 40 篇，不含 advanced / reference / dependencies。</li>
+          <li>单轮问答；不做多轮会话记忆，不做长期记忆。</li>
+          <li>不执行代码、不接外部搜索，不做自主规划。</li>
+          <li>不把它叫生产级 Agent：没有真实用户、监控、权限系统。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:3mm">
+        <h3>验收不是“感觉不错”</h3>
+        <ul class="list compact">
+          <li><b>检索</b>：Hit@k、Recall@5、MRR@10、nDCG@10、P50/P95。</li>
+          <li><b>回答</b>：正确率、引用支持、拒答率、延迟、token。</li>
+          <li><b>口径</b>：dev 找问题，独立 holdout 才用于泛化报告。</li>
+          <li><b>诚实</b>：LLM-as-judge 的 95% CI 与 caveats 一起写。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:5mm"><strong>这一页的取舍：</strong>把范围收窄到一个可验证的问题，而不是铺成一个“什么都能问”的聊天机器人。范围小，才能把检索、引用、拒答和评测每一项做真。</div>
+  <div class="footer"><span>01 / 问题定义</span><span>EVIDENCEAGENT · 作品集</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ARCHITECTURE</div><div>04 / 11</div></div>
+  <div class="kicker">02 / ARCHITECTURE</div>
+  <h2>一条可审计的<br>RAG 工作流。</h2>
+  <div class="flowbox">
+    <div class="flowrow"><div class="flowlabel">OFFLINE</div>
+      <div class="node">40 篇<br>Markdown<small>FastAPI 中文教程 · pinned commit</small></div><div class="arrow">→</div>
+      <div class="node">展开 include<small>233 处 → 164 个 docs_src 文件</small></div><div class="arrow">→</div>
+      <div class="node">标题感知切块<small>纯文本 · 最大 1100 / 重叠 120</small></div><div class="arrow">→</div>
+      <div class="node accent">468 chunks<small>id · source · heading · url</small></div>
+    </div>
+    <div class="flowrow"><div class="flowlabel">ONLINE</div>
+      <div class="node">问题<small>query</small></div><div class="arrow">→</div>
+      <div class="node">BM25 + 向量<small>jieba/ASCII · char 2–4gram → SVD 128</small></div><div class="arrow">→</div>
+      <div class="node">RRF 重排<small>k=60 · top30 → top5</small></div><div class="arrow">→</div>
+      <div class="node">E1…E5 + DeepSeek<small>JSON answer + cited_evidence</small></div><div class="arrow">→</div>
+      <div class="node accent">校验 → 回答/拒答<small>+ trace · latency · evidence</small></div>
+    </div>
+  </div>
+  <div class="split3" style="margin-top:5mm">
+    <div class="card"><h3>模型负责</h3><ul class="list compact"><li>读证据、选引用编号</li><li>组织自然语言回答</li><li>输出 sufficient / cited_evidence</li></ul></div>
+    <div class="card"><h3>程序负责</h3><ul class="list compact"><li>检索、排序、top-k</li><li>JSON schema 与编号范围检查</li><li>标记一致性 → 拒答 → trace</li></ul></div>
+    <div class="card"><h3>评测负责</h3><ul class="list compact"><li>dev / holdout 题与 gold chunk</li><li>检索指标 / LLM judge 指标</li><li>bootstrap CI 与失败归因</li></ul></div>
+  </div>
+  <div class="split" style="margin-top:5mm">
+    <div><h3>接口</h3><div class="small"><span class="codeinline">POST /api/ask</span> · <span class="codeinline">POST /api/ask/stream</span> · <span class="codeinline">/api/stats</span> · <span class="codeinline">/api/examples</span></div><p style="font-size:8.7pt;line-height:1.62;color:#3d5547;margin-top:1.8mm">SSE 阶段事件：<b>status → evidence → answer → trace → done</b>。前端用它渲染证据卡片、引用跳转和执行轨迹。注意：是阶段事件，不是逐 token 流式。</p></div>
+    <div><h3>技术栈</h3><div class="small">Python 3.12 · FastAPI · httpx · numpy · scikit-learn · jieba · 原生 JS + SSE。<br>468 chunks 内存索引，启动重建约 1–2 秒；未用外部向量数据库。</div></div>
+  </div>
+  <div class="callout" style="margin-top:3mm"><strong>设计的边界：</strong>模型只在这个固定工作流里做“选证据 + 写答案”；检索、校验、拒答均由程序执行。自主规划没有实现，也不会把它写成 AutoGPT 式 Agent。</div>
+  <div class="footer"><span>02 / 架构</span><span>EVIDENCEAGENT · 作品集</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>DATA & RETRIEVAL</div><div>05 / 11</div></div>
+  <div class="kicker">03 / DATA & RETRIEVAL</div>
+  <h2>先找得到，<br>再谈答得对。</h2>
+  <div class="split" style="gap:8mm">
+    <div>
+      <h3>468 个证据块怎么来</h3>
+      <ul class="list compact">
+        <li><b>固定语料：</b>40 篇 FastAPI 中文 tutorial，commit <span class="codeinline">be154114…</span>（0.168.3）。</li>
+        <li><b>补齐代码：</b>展开 233 处 <span class="codeinline">{* docs_src … *}</span> include，对应 164 个去重文件。</li>
+        <li><b>标题感知：</b>按 Markdown 标题路径切成小节，保留 source / heading / url。</li>
+        <li><b>边界切片：</b>max 1100 字符、overlap 120；优先在句号、问号、分号、换行处断。</li>
+        <li><b>结果：</b>468 chunks；id 如 <span class="codeinline">body-fields::001</span>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Gold 怎么定义</h3>
+      <p class="small">每题附 <b>evidence_quotes</b> 原文片段。规范化后在 chunk 中做匹配，并限制在该题的 source_files 内；匹配到的 chunk 集合就是 gold chunk。必须说明：题目和 quote 是作者/AI 起草初稿，不是人工金标。</p>
+      <div class="callout" style="margin-top:2.5mm"><strong>评测题：</strong>dev 50 题（35 可回答 / 15 不可回答）；<br>holdout 50 题，独立另写，未用于调参。</div>
+    </div>
+  </div>
+  <div class="minihead" style="margin-top:4mm">四路检索 — 用同一套题比较</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm">
+    <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">BM25</h3><p class="small">jieba + ASCII tokens；<br>k1=1.5，b=0.75；关键词 / 专有名词强。</p></div>
+    <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">TF-IDF → SVD</h3><p class="small">char_wb 2–4 gram，≤30k 特征，SVD 128 维，L2 归一化；<b>不是</b>预训练 embedding。</p></div>
+    <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">RRF 混合</h3><p class="small">1/(60+BM25 名次) + 1/(60+向量名次)；融合两个排名，不用硬拼分数。</p></div>
+    <div class="card" style="padding:3.5mm"><h3 style="font-size:10pt">特征重排</h3><p class="small">top30 → 0.60 BM25 + 0.30 向量 + 0.10 标题重合 → top5。规则特征，不是 cross-encoder。</p></div>
+  </div>
+  <div class="tablewrap" style="margin-top:5mm">
+    <div class="minihead">holdout · 35 道可回答题 · 最终引用数字</div>
+    <table>
+      <thead><tr><th>模式</th><th class="numcell">Hit@1</th><th class="numcell">Hit@5</th><th class="numcell">Recall@5</th><th class="numcell">MRR@10</th><th class="numcell">nDCG@10</th><th class="numcell">P50 / P95 ms</th></tr></thead>
+      <tbody>
+        <tr><td>BM25</td><td class="numcell">0.771</td><td class="numcell">0.914</td><td class="numcell">0.862</td><td class="numcell">0.842</td><td class="numcell">0.839</td><td class="numcell">1.17 / 2.04</td></tr>
+        <tr><td>TF-IDF 向量（SVD 128d）</td><td class="numcell">0.543</td><td class="numcell">0.857</td><td class="numcell">0.757</td><td class="numcell">0.682</td><td class="numcell">0.694</td><td class="numcell">4.21 / 4.50</td></tr>
+        <tr><td>混合 RRF</td><td class="numcell">0.686</td><td class="numcell">0.914</td><td class="numcell">0.862</td><td class="numcell">0.800</td><td class="numcell">0.806</td><td class="numcell">5.90 / 6.62</td></tr>
+        <tr class="best"><td>混合 + 特征重排</td><td class="numcell">0.800</td><td class="numcell">0.914</td><td class="numcell">0.862</td><td class="numcell">0.855</td><td class="numcell">0.841</td><td class="numcell">5.98 / 6.60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><strong>负结果也留下：</strong>重排 MRR@10 只比 BM25 高 +0.013；paired bootstrap（5000 次）95% CI <b>[-0.008, +0.046]</b>，2 胜 2 负 31 平 → <b>不能声称显著优于 BM25</b>。Hit@5 都是 32/35；3 个 top5 miss 是 h007 / h017 / h023。BM25 是强 baseline，不是要被“高级方法”躲开的弱基线。</div>
+  <div class="footer"><span>03 / 数据与检索</span><span>详细结果：eval/reports/retrieval_holdout_v0.md</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ANSWER & CITATION</div><div>06 / 11</div></div>
+  <div class="kicker">04 / ANSWER & CITATION</div>
+  <h2>引用不是装饰，<br>是能被程序检查的契约。</h2>
+  <div class="lede">检索到的 top-5 证据被编号成 E1…E5，交给 DeepSeek 生成 JSON。正文中的 [E#] 必须和 cited_evidence 完全一致；引用编号越界、缺失、格式不对或证据不足，都走拒答。</div>
+  <div class="twocol" style="margin-top:5mm">
+    <div>
+      <div class="minihead">证据包长这样</div>
+      <div class="mutation">[E1] body-fields.md · 请求体 - 字段
+在 Pydantic 模型内部使用 Field 声明字段的校验和元数据……
+
+[E2] body-fields.md · 小结
+Field 可以为模型属性声明更多校验和元数据……
+
+[E3] …</div>
+      <div class="minihead" style="margin-top:4mm">模型输出契约</div>
+      <div class="mutation">{
+  "sufficient": true,
+  "answer": "…… [E1] …… [E2]",
+  "cited_evidence": [1, 2]
+}</div>
+    </div>
+    <div>
+      <h3>程序校验什么</h3>
+      <div class="checkline"><span class="checkmark">✓</span><span><b>sufficient</b> 必须是 JSON 布尔 true；不是字符串。</span></div>
+      <div class="checkline"><span class="checkmark">✓</span><span><b>cited_evidence</b> 必须是列表，编号范围 1..k。</span></div>
+      <div class="checkline"><span class="checkmark">✓</span><span>正文 <b>[E#]</b> 标记集合必须与 cited_evidence 一致。</span></div>
+      <div class="checkline"><span class="checkmark">✓</span><span>任何一项不通过 → 拒答，不给带错编号的“看似有引用”答案。</span></div>
+      <div class="callout warn" style="margin-top:3.5mm"><strong>它不能证明：</strong>“证据真的蕴含这个结论”。程序校验的是引用结构和编号一致性；事实支持由 LLM judge 对照被引 excerpt 判读，仍有偏宽风险。</div>
+    </div>
+  </div>
+  <div class="split" style="margin-top:5mm;gap:8mm">
+    <div class="card"><h3>Extractive 离线基线</h3><p class="small">不调用大模型：按问题词覆盖度选句，附 E# 引用，用 <span class="codeinline">min_coverage=0.40</span> 门控。阈值看 dev 后固定、holdout 未再调。holdout 上：回答正确 11/35（31.4%），拒答 9/15（60%），引用支持 24/31（77.4%）。</p></div>
+    <div class="card"><h3>为什么保留基线</h3><p class="small">没有 baseline 的“91.4%”没有意义。同一套题、同一 judge 下，规则基线只有 11/35，说明提升来自 DeepSeek 生成，而不是评测把所有人都判对。</p></div>
+  </div>
+  <div class="callout" style="margin-top:4mm"><strong>拒答不是失败：</strong>当前标准拒答是「当前已收录的教程中没有足够证据回答该问题。」它表示系统承认证据不足，不编答案。Holdout 的 15/15 不可回答题均拒答。</div>
+  <div class="footer"><span>04 / 回答与引用</span><span>代码：answer.py / test_answer_eval.py</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ANSWER EVALUATION</div><div>07 / 11</div></div>
+  <div class="kicker">05 / ANSWER EVALUATION</div>
+  <h2>把“看起来不错”<br>变成可复算的数字。</h2>
+  <div class="metrics-grid">
+    <div class="metric"><b>91.4%</b><span>回答正确 · all answerable</span><small>32/35；2 条拒答计错</small></div>
+    <div class="metric"><b>97.0%</b><span>回答正确 · among answered</span><small>32/33；judge 的 33 条作答</small></div>
+    <div class="metric"><b>15/15</b><span>不可回答题拒答</span><small>100%；answered=false</small></div>
+    <div class="metric"><b>33/33</b><span>被引证据支持</span><small>100%；仅 33 条作答样本</small></div>
+  </div>
+  <div class="split" style="gap:9mm">
+    <div>
+      <h3>这道题怎么算</h3>
+      <ul class="list compact">
+        <li>holdout 50 题：<b>35 可回答 + 15 不可回答</b>；完全另写、未用于调参。</li>
+        <li>DeepSeek 逐题作答 → 同一个 <span class="codeinline">deepseek-chat</span> 按固定 rubric 对照 <span class="codeinline">reference_answer</span> + 被引 excerpt 判 <b>correct / citations_support</b>。</li>
+        <li>“正确答案”是作者/AI 写的参考，不是客观真值；这是 <b>LLM-as-judge</b>，不是人工金标。</li>
+        <li>Wilson 95% CI：32/35 ≈ <b>77.6–97.0%</b>；15/15 拒答 ≈ <b>79.6–100%</b>；n 很小。</li>
+        <li>延迟 P50/P95 = <b>786.6 / 1549.0 ms</b>；answer tokens 65,906，judge tokens 29,106。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="minihead">同 judge 的答案质量对比（holdout）</div>
+      <table style="font-size:8.2pt">
+        <thead><tr><th></th><th class="numcell">抽取基线</th><th class="numcell">DeepSeek</th></tr></thead>
+        <tbody>
+          <tr><td>回答正确（全部可回答）</td><td class="numcell">11/35 · 31.4%</td><td class="numcell"><b>32/35 · 91.4%</b></td></tr>
+          <tr><td>among answered</td><td class="numcell">11/31 · 35.5%</td><td class="numcell">32/33 · 97.0%</td></tr>
+          <tr><td>引用支持</td><td class="numcell">24/31 · 77.4%</td><td class="numcell">33/33 · 100%</td></tr>
+          <tr><td>不可回答拒答</td><td class="numcell">9/15 · 60%</td><td class="numcell">15/15 · 100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="eyeline" style="margin-top:4mm"><span class="strong">失败长什么样</span><span>3 个回答失败 = 3 个检索 top-5 miss</span></div>
+  <div class="split3" style="margin-top:2.5mm">
+    <div class="card" style="border-top:2.5mm solid #d9a84a;padding:3.5mm"><div class="tiny">h007 · top-5 未命中</div><h3 style="font-size:10.1pt;margin-top:1.5mm">SQLite connect_args</h3><p class="small">gold 是 sql-databases::008。模型回答：证据不足，拒答。检索 top10 都没有。</p></div>
+    <div class="card" style="border-top:2.5mm solid #d9a84a;padding:3.5mm"><div class="tiny">h017 · top-5 未命中</div><h3 style="font-size:10.1pt;margin-top:1.5mm">deprecated 标记</h3><p class="small">gold 是 path-operation-configuration::008。模型拒答。</p></div>
+    <div class="card" style="border-top:2.5mm solid #d9a84a;padding:3.5mm"><div class="tiny">h023 · top-5 未命中</div><h3 style="font-size:10.1pt;margin-top:1.5mm">路径参数可选？</h3><p class="small">参考：路径参数总是必需。模型先说“不能”又说“无法确认”，judge 判为不完整/错误。</p></div>
+  </div>
+  <div class="callout" style="margin-top:4mm"><strong>关键事实：</strong>检索 top-5 命中的 32 道可回答题，<b>32/32 judged correct</b>。所以当前瓶颈首先是检索，不是生成。这个归因直接决定下一步投资方向。</div>
+  <div class="footer"><span>05 / 回答层评测</span><span>caveat：同模型 judge、单次、无人工逐题复核</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ENGINEERING</div><div>08 / 11</div></div>
+  <div class="kicker">06 / ENGINEERING</div>
+  <h2>可复现，<br>不靠一张截图。</h2>
+  <div class="widecol" style="margin-top:3mm">
+    <div>
+      <img class="shot" src="../screenshots/answer-deepseek-v0.png" alt="EvidenceAgent UI" style="width:100%">
+      <div class="tiny" style="margin-top:1.5mm">真实 deepseek-chat 模式：答案、[E#] 引用、证据卡片、score、trace；点击引用可跳到对应证据。</div>
+    </div>
+    <div class="rightcol">
+      <h3>交付了什么</h3>
+      <ul class="list compact">
+        <li><b>API + SSE：</b><span class="codeinline">/api/ask</span>、<span class="codeinline">/api/ask/stream</span>、<span class="codeinline">/api/stats</span>、<span class="codeinline">/api/examples</span>。</li>
+        <li><b>Web Console：</b>问题、回答模式、检索模式、证据卡片、引用点击、trace。</li>
+        <li><b>CLI：</b><span class="codeinline">build</span> / <span class="codeinline">eval</span> / <span class="codeinline">ask</span> / <span class="codeinline">serve</span>。</li>
+        <li><b>一条命令重建</b> chunks 与评测；索引启动重建约 1–2 秒。</li>
+      </ul>
+      <div class="hrline"></div>
+      <h3>测试与证据文件</h3>
+      <div class="tiny"><b>27 passed</b>（pytest）。包含 tokenizer 回归、语义检索/重排测试、DeepSeek JSON 负例（non-dict、bool 字符串、越界编号、正文 marker 与 cited 不一致）等。</div>
+      <div class="mutation" style="margin-top:2.5mm;font-size:7.25pt;padding:3mm">pytest -q                    → 27 passed
+scripts/run_answer_eval.py --questions ... \
+  --stem answer_deepseek_holdout_v0</div>
+      <div class="tiny" style="margin-top:2mm">报告：<span class="codeinline">eval/reports/answer_deepseek_holdout_v0.json</span> 可回查每一题的 answer / judge / usage。</div>
+    </div>
+  </div>
+  <div class="split" style="margin-top:4mm">
+    <div><h3>SSE 与 trace</h3><p class="small">事件顺序：<span class="codeinline">status → evidence → answer → trace → done</span>。trace 展示 search_docs → generate → validate 各步。<b>不是逐 token 流式</b>：当前是阶段事件，计算完成后依次发出。</p></div>
+    <div><h3>诚实标注</h3><p class="small">无 auth / 多租户 / 队列 / 生产监控；没有真实用户。系统是单机个人项目，不是“生产级 Agent”。</p></div>
+  </div>
+  <div class="callout" style="margin-top:2.5mm"><strong>能复现才算作品集：</strong>README 给出从安装、build、eval、ask 到 serve 的命令；评测报告保留每题的分数与 judge rationale。没有跳过测试的“截图式 Demo”。</div>
+  <div class="footer"><span>06 / 工程化</span><span>27 tests · 可复算 eval · 原始 JSON 报告</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>RETROSPECTIVE</div><div>09 / 11</div></div>
+  <div class="kicker">07 / RETROSPECTIVE</div>
+  <h2>项目最有价值的，<br>是那些不好看的数字。</h2>
+  <div class="split" style="gap:9mm;margin-top:5mm">
+    <div>
+      <h3>做对了什么</h3>
+      <ul class="list compact">
+        <li><b>评测先于调参。</b>dev 50 题找问题，独立 holdout 50 题不用于调参；报告只引用 holdout。</li>
+        <li><b>保留强 baseline 与负结果。</b>BM25 0.842 没被“高级方法”遮住；重排 +0.013 的 CI 含 0，就写“不显著”。</li>
+        <li><b>分层归因。</b>检索和回答分开评；3 个失败全部对应 3 个 top-5 miss，而不是笼统说“模型不行”。</li>
+        <li><b>把校验写进程序。</b>引用编号范围、marker 一致性、strict bool、错误 JSON 全部拒答，27 tests。</li>
+        <li><b>主动写 caveat。</b>LLM-as-judge 同模型、单次、非人工金标；h033 偏宽；n=35、CI 很宽。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>还不够（已知边界）</h3>
+      <ul class="list compact">
+        <li>holdout 只有 35 道可回答题；Wilson 95% CI 约 77.6–97.0%，点估计不稳定。</li>
+        <li>答题与判题都是同一个 deepseek-chat，temperature 0、每问单次；没有人工逐题复核、第二评委或一致性指标。</li>
+        <li>reference_answer 是作者/AI 初稿；citation_support 只看 excerpt，不评引用最优/完整。</li>
+        <li>只覆盖 40 篇中文 tutorial；没有真实用户，也不是生产系统。</li>
+        <li>没有真正的 Agent 自主规划 / 动态 tool-use 循环；当前是固定 RAG 工作流。</li>
+        <li>向量是 TF-IDF→SVD；重排是手工特征；没有 pretrained embedding / cross-encoder。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="eyeline" style="margin-top:5mm"><span class="strong">如果重做，先不做这些</span><span>别把时间花在“看起来像 Agent”上</span></div>
+  <div class="split3" style="margin-top:3mm">
+    <div class="card"><h3>不先加 Multi-Agent</h3><p class="small">一个固定流程的失败都还没修完，多 Agent 只会增加不可归因的复杂度。</p></div>
+    <div class="card"><h3>不先换更大模型</h3><p class="small">3 个失败都是检索没找到 gold。先修检索与证据，再谈模型。</p></div>
+    <div class="card"><h3>不先加长期记忆</h3><p class="small">单轮问答的价值还没被证明；记忆会引入新的写错、隐私与评测问题。</p></div>
+  </div>
+  <div class="callout" style="margin-top:5mm"><strong>下一步（按优先级）：</strong>① 人工抽检 20 条 judge + 补第二评委；② 换真实 embedding / cross-encoder 做 A/B；③ 做一个有界 tool loop（搜索 / 读证据 / 再搜，max steps）；④ 扩 holdout 题量；⑤ 3 分钟演示视频 + 公开发布。每一项都要有 before/after 评测。</div>
+  <div class="footer"><span>07 / 复盘</span><span>先保留负面证据，再谈“优化”</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>ROLE FIT</div><div>10 / 11</div></div>
+  <div class="kicker">08 / ROLE FIT &amp; 30-DAY PLAN</div>
+  <h2>能证明什么，<br>不能证明什么。</h2>
+  <div class="lede">按常见 LLM / Agent 应用岗 JD 做自评，不是招聘机构的评级。目标：<b>AI 应用开发 / LLM 应用 / RAG 工程 / Agent 应用</b>（初级—1–3 年）。</div>
+  <div class="legend" style="margin-top:2.5mm"><span class="dotlvl">●●●</span> 强&nbsp;&nbsp; <span class="dotlvl">●●</span><span class="dotlvl off">○</span> 有证据&nbsp;&nbsp; <span class="dotlvl off">○○○</span> 未展示</div>
+  <div class="tablewrap" style="margin-top:4mm">
+    <table>
+      <thead><tr><th style="width:27%">能力项</th><th>作品集里的证据</th><th class="numcell" style="width:12%">自评</th></tr></thead>
+      <tbody>
+        <tr><td>LLM API / Prompt / 结构化输出</td><td>DeepSeek JSON、sufficient、citation 编号校验、错误 JSON 负例测试</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
+        <tr><td>RAG / 检索工程</td><td>chunk 策略、BM25 / 向量 / RRF / 重排、gold 映射、四路 A/B</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
+        <tr><td>评测 / 数据分析</td><td>dev / holdout、bootstrap CI、失败归因、LLM-judge caveat</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
+        <tr><td>后端 / 交付可复现</td><td>FastAPI、SSE 阶段事件、trace、27 tests、CLI、报告 JSON</td><td class="numcell"><span class="dotlvl">●●</span><span class="dotlvl off">○</span></td></tr>
+        <tr><td>Agent 工作流 / 工具治理</td><td>EvidenceAgent 是固定流程；工具调用与拦截主要在企业经历，不在本级作品集</td><td class="numcell"><span class="dotlvl">●●</span><span class="dotlvl off">○</span></td></tr>
+        <tr><td>自主规划 / 动态工具循环</td><td>未实现：没有 ReAct / plan-execute loop</td><td class="numcell"><span class="dotlvl off">○○○</span></td></tr>
+        <tr><td>生产化 / 安全 / 权限</td><td>本地个人项目；无 auth、多租户、监控、队列</td><td class="numcell"><span class="dotlvl off">○○○</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="eyeline" style="margin-top:4mm"><span class="strong">接下来 30 天 — 只做能把证据变强的事</span><span>每天约 2 小时</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.8mm;margin-top:3mm">
+    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 1</div><h3 style="font-size:10.3pt;margin-top:1mm">发布</h3><p class="small">GitHub 公开 repo；确认 .env/.venv 未入库；README 首屏放 one-pager；简历补链接。</p></div>
+    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 2</div><h3 style="font-size:10.3pt;margin-top:1mm">补证据</h3><p class="small">人工抽检 20 条 judge；记录改判率；可加第二 judge；重跑 holdout，更新报告。</p></div>
+    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 3</div><h3 style="font-size:10.3pt;margin-top:1mm">补 Agent loop</h3><p class="small">把 search_docs 等做成有限工具循环：max steps、超时、trace、失败兜底，再评。</p></div>
+    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 4</div><h3 style="font-size:10.3pt;margin-top:1mm">呈现</h3><p class="small">录 3 分钟 demo；按面试 30 问做 2 次口述；拿作品集做模拟面。</p></div>
+  </div>
+  <div class="callout warn" style="margin-top:4mm"><strong>定位边界：</strong>这个主项目足以证明你能做 RAG 应用、评测与工程取舍；不足以单独证明大模型训练 / 算法研究、复杂 Agent 自主规划或生产平台架构。面试里主动说明边界，比硬吹“全能 Agent”更可靠。</div>
+  <div class="footer"><span>08 / 岗位对照与 30 天计划</span><span>自评仅针对本作品集主项目</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><div><b>EVIDENCEAGENT</b><span class="dot"></span>HOW TO SHOW IT</div><div>11 / 11</div></div>
+  <div class="kicker">09 / HOW TO SHOW IT</div>
+  <h2>让它被看见，<br>而不是只被写进简历。</h2>
+  <div class="split" style="gap:9mm;margin-top:5mm">
+    <div>
+      <h3>作品集三层</h3>
+      <ul class="list compact">
+        <li><b>L0 · 1 页 proof：</b>本 PDF 第 2 页。HR / 技术负责人 30 秒扫完；投递时放在第一页。</li>
+        <li><b>L1 · 项目 dossier：</b>本 PDF 3–9 页。讲清楚问题、架构、评测、工程与边界。</li>
+        <li><b>L2 · 可验证：</b>GitHub 仓库 + README + 原始评测 JSON + 3 分钟视频。</li>
+      </ul>
+      <div class="callout" style="margin-top:3mm"><strong>现在就差三件：</strong>① 把本地 Git 推到 GitHub（现在只有本地 commit）；② 录 3 分钟 demo；③ 简历里放上链接。没有链接，作品集就还是“听你说”。</div>
+    </div>
+    <div>
+      <h3>作品集主页 / README 首屏</h3>
+      <div class="mutation" style="font-size:7.4pt">Hero：EvidenceAgent — 可验证的 RAG 知识库问答 Agent
+两个数字：32/35 回答正确 · 15/15 拒答
+三行证据：468 块 · 4 路检索 · LLM judge
+按钮：GitHub / 3 分钟演示 / 评测报告
+底部：Limitations 与 LLM-as-judge caveat</div>
+      <div class="tiny" style="margin-top:2mm">顺序：问题 → 结果 → 架构 → 评测 → 失败 → 复现 → 局限。不要上来就列框架。</div>
+    </div>
+  </div>
+  <div class="eyeline" style="margin-top:5mm"><span class="strong">面试 3 分钟线路</span><span>先给结论，再给证据</span></div>
+  <div class="video-route">
+    <div class="route"><b>0:00</b><span>问题和数字</span><small>“我做了 EvidenceAgent… 32/35、15/15、91.4% 是 LLM judge。”</small></div>
+    <div class="route"><b>0:30</b><span>架构</span><small>40 篇 → 468 块 → 四路检索 → top5 → DeepSeek → 校验。</small></div>
+    <div class="route"><b>1:15</b><span>一个取舍</span><small>BM25 强，重排 +0.013 不显著；保留负结果。</small></div>
+    <div class="route"><b>2:00</b><span>失败</span><small>3 个失败 = 3 个 top5 miss；后续先改检索。</small></div>
+    <div class="route"><b>2:40</b><span>局限</span><small>同模型 judge、n=35、非生产；下一步计划。</small></div>
+  </div>
+  <div class="split" style="gap:9mm;margin-top:5mm">
+    <div><h3>必须说</h3><div class="ticks"><div>• “91.4% 是 LLM-as-judge 判为正确，32/35 的分母；2 条拒答计错。”</div><div>• “97.0% 是 among answered 32/33，不能当总体准确率。”</div><div>• “BM25 很强；重排只高 0.013，CI 包含 0，不称显著更好。”</div><div>• “我的主项目是固定 RAG 工作流，不是自主规划 Agent。”</div></div></div>
+    <div><h3>不要这样说</h3><div class="ticks"><div>× “准确率 97%。” —— 分母不对。</div><div>× “多 Agent / 自适应规划。” —— 没做。</div><div>× “RAG 解决了幻觉。” —— 不能保证。</div><div>× “生产级系统。” —— 没有用户、监控、权限。</div></div></div>
+  </div>
+  <div class="callout" style="margin-top:4mm"><strong>给招聘方的 3 行信息：</strong>郑增林 · AI Agent 开发工程师（深圳）｜EvidenceAgent：FastAPI 中文文档 RAG 问答；holdout 32/35 LLM judge 正确、15/15 拒答｜[GitHub 链接] · [3 分钟演示]</div>
+  <div class="footer"><span>09 / 如何展示</span><span>材料：本 PDF + 面试问答手册 + README</span></div>
+</section>
+</body>
+</html>

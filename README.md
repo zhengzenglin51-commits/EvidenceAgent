@@ -178,3 +178,10 @@ evidence-agent/
 ## 语料与许可
 
 FastAPI 文档来自 <https://github.com/fastapi/fastapi>，固定 commit `be154114d8e42cb8700f6da5e674581ee45acca0`，MIT License；原始清单见 [data/raw/source_manifest.json](data/raw/source_manifest.json)，许可全文见 [data/raw/fastapi-LICENSE.txt](data/raw/fastapi-LICENSE.txt)。
+
+
+## 作品集与面试材料
+
+- [EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v1.pdf)
+- [Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v1.pdf)
+- [作品集包的说明与设计逻辑](docs/portfolio/README.md)
