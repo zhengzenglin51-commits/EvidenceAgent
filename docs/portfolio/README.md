@@ -27,6 +27,6 @@
 
 ## 当前就绪度
 
-- 已完成：作品集 PDF、面试问答手册、GitHub 公开仓库（代码、评测、作品集）与 EvidenceAgent v0.3 评测。
-- 还没完成（最重要）：录 3 分钟 demo；按第 10 页的 30 天计划补人工抽检与 tool loop。
+- 已完成：作品集 PDF、面试问答手册、GitHub 公开仓库（代码、评测、作品集）、EvidenceAgent v0.3 评测，以及 [3 分钟演示视频](../../docs/demo/EvidenceAgent_3min_demo.mp4)。
+- 还没完成（最重要）：按第 10 页的 30 天计划补人工抽检与 tool loop；视频 v1 用系统中文 TTS 旁白，可后续用真声重录。
 - 没有真实用户、没有生产监控；不要把项目说成“生产级自主 Agent”。

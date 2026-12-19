@@ -2,6 +2,7 @@
 
 > **GitHub 仓库**：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
 > **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v1.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v1.pdf)
+> **3 分钟演示**：[观看 EvidenceAgent 演示视频](docs/demo/EvidenceAgent_3min_demo.mp4)（1280×720 · 约 3:05 · 中文合成旁白与字幕）
 
 **每个答案，都有证据。** 一个面向 FastAPI 官方中文教程的可验证 RAG 知识库 Agent：先检索证据，再组织回答；引用可点回原文，证据不足就拒答。
 

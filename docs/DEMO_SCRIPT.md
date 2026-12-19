@@ -1,5 +1,7 @@
 # EvidenceAgent — 3 分钟演示脚本（v0.3，DeepSeek 版）
 
+> 已录制 v1：[docs/demo/EvidenceAgent_3min_demo.mp4](demo/EvidenceAgent_3min_demo.mp4)（约 3:05，中文合成旁白 + 字幕；下面时间轴是目标稿，成片按实际语速略有出入）。
+
 > 录屏前：`.venv\Scripts\evidence-agent.exe serve --port 8765`，浏览器打开 <http://127.0.0.1:8765>。Key 已配置在本地 .env；**录屏时不要打开或展示 .env**。
 > 回答模式选「DeepSeek 生成 / 自动」，检索策略选「混合 + 特征重排」。
 
