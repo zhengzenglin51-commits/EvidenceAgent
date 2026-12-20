@@ -44,7 +44,7 @@
 ## 候选队列（每轮更新 done 状态）
 
 1. [x] **有界 tool loop（v0.4）**：实现 + 离线验证（15:30）→ 真实 LLM dev→holdout 首轮对比（16:00）：holdout 32/35→**34/35 correct**（h007/h017 被第 2 轮救回），35/35 作答，15/15 拒答，引用支持 33/33→**34/35**（h023 降），answer tokens **+68.6%**；dev 34/35→35/35。**主判 deepseek-chat、单次、exact McNemar p=0.5 不显著；16:30 补 deepseek-reasoner 第二评审：correct 与引用支持均 35/35 一致（κ=1.0），仍非人工金标、无重复运行。** 报告 `eval/reports/tool_loop_v0.md`，原始报告 `answer_deepseek_tool_loop_{dev,holdout}_v0.*`，第二评审 `answer_deepseek_tool_loop_holdout_judge2_v0.*`。**下一步：重复运行一致性；暂不改默认主口径。**
-2. [~] **真实 embedding / cross-encoder A/B**：2026-12-20 17:00 轮次 —— 联网可用，安装 sentence-transformers 6.3.0 + torch 2.16.0+cpu，跑 BAAI/bge-small-zh-v1.5（holdout 35 题）。embedding-only Hit@5 1.000 / MRR@10 0.713（低于 hybrid_rerank 0.855，配对 CI 为负）；探索性 RRF(BM25,BGE) Hit@5 1.000 / MRR@10 0.852（CI 含 0，不显著）/ nDCG .864。未调参、未改默认。**cross-encoder 未做**。报告 `eval/reports/embedding_ab_holdout_v0.md`。
+2. [x] **真实 embedding / cross-encoder A/B**：17:00 embedding（BAAI/bge-small-zh-v1.5）：embedding-only Hit@5 1.000 / MRR .713 < hybrid_rerank .855；探索性 RRF(BM25,BGE) Hit@5 1.000 / MRR .852 / nDCG .864（CI 含 0）。17:30 cross-encoder（bge-reranker-base，**缩减协议：只重排 RRF top-10**）：MRR .789、Hit@1 .629、Hit@5 .971 → **无改善**；top-30 双池尝试 CPU >11 分钟无数字已终止。报告 `embedding_ab_holdout_v0.md` / `cross_encoder_ab_holdout_v0.md`。未调参、未改默认。
 3. [ ] **LLM judge 复核**：做一份可人工填的 10–20 条抽检表（含 question / reference / answer / 引用 / judge 决定），不要冒充人工已完成；继续记录 h023、h033 与第二评审分歧。
 4. [ ] **扩 holdout**：新写一批独立题（不要用已有 dev/holdout 调参），程序校验 quote 可映射 gold，落盘并复评。
 5. [ ] **GitHub CI / 工程卫生**：尽量加一个真实可跑的测试 workflow 或可复现检查；不能验证的不要添加假徽章。
@@ -57,5 +57,6 @@
 - BM25 MRR@10 0.842，rerank 0.855，差 +0.013，bootstrap 95% CI 含 0，不能声称显著优于 BM25；3 个回答失败 = 3 个 top-5 miss。
 - 34 pytest（2026-12-20 v0.4：27 原有 + 7 tool-loop）；40 篇文档；468 chunks；233 includes/164 docs_src。
 - v0.4 tool loop（opt-in，2026-12-20 单次）：holdout **34/35 correct（+2）**、35/35 作答、15/15 拒答、引用支持 **34/35**、dev 35/35；主判 deepseek-chat 非人工、**不显著**；成本 answer tokens **+68.6%**；deepseek-reasoner 第二评审 correct/引用支持均 **35/35 一致（κ=1.0）**。不要把 34/35 写成主结果或稳定结论。
-- v0.5 embedding A/B（holdout，单次）：BGE-small-zh embedding-only Hit@5 35/35、MRR@10 .713 < hybrid_rerank .855；RRF(BM25,BGE) MRR .852（CI 含 0）、Hit@5 35/35、nDCG .864；不得声称显著优于现行；cross-encoder 未做。
+- v0.5 embedding A/B（holdout，单次）：BGE-small-zh embedding-only Hit@5 35/35、MRR@10 .713 < hybrid_rerank .855；RRF(BM25,BGE) MRR .852（CI 含 0）、Hit@5 35/35、nDCG .864；不得声称显著优于现行。
+- v0.6 cross-encoder（holdout，缩减 top-10）：bge-reranker-base 重排 RRF(BM25,BGE) top-10 → MRR .789（低于前值 .852 / 现行 .855）、Hit@1 .629、Hit@5 .971 → **未改善**；top-30 双池尝试无数字被终止。不得声称 cross-encoder 有提升。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

@@ -12,7 +12,9 @@
 >
 > v0.4（2026-12-20）：**opt-in 有界 `search_docs` tool loop 实验**（默认关闭）已实现并完成 dev→holdout 首轮真实 LLM 对比：holdout 32/35→34/35 correct（主判 deepseek-chat，第二评审 deepseek-reasoner 35/35 一致；单次、不显著），answer tokens +68.6%；主结果口径仍是默认单轮的 32/35。见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 >
-> v0.5（2026-12-20）：**真实预训练 embedding A/B（holdout）**：BGE-small-zh embedding-only Hit@5 1.000（35/35）但 MRR@10 0.713，低于现行 hybrid_rerank 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0，不显著）、Hit@5 1.000。未改默认检索，未做 cross-encoder。见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
+> v0.5（2026-12-20）：**真实预训练 embedding A/B（holdout）**：BGE-small-zh embedding-only Hit@5 1.000（35/35）但 MRR@10 0.713，低于现行 hybrid_rerank 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0，不显著）、Hit@5 1.000。未改默认检索（cross-encoder 另见 v0.6）。见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
+>
+> v0.6（2026-12-20）：**cross-encoder 重排 A/B（缩减 top-10 协议）**：`bge-reranker-base` 重排 v0.5 的 RRF(BM25,BGE) frozen top-10 后，MRR@10 0.852→0.789、Hit@1 0.743→0.629、Hit@5 1.000→0.971 → **本轮没有改善**；原 top-30 双池运行 CPU >11 分钟无结果，已终止。见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
 
 ## 现在有什么
 
@@ -127,8 +129,21 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 | RRF(BM25, BGE)（探索） | 0.743 | **1.000** | 0.962 | 0.852 | 0.864 |
 
 - embedding-only 把 3 个 top-5 miss 全拉回 top-5（Hit@5 35/35；h007/h017/h023 排第 3/2/3），但 Hit@1 18/35 vs 28/35、MRR@10 0.713 vs 0.855 → **不能声称胜过现行 hybrid_rerank**（配对 bootstrap CI [−0.248, −0.041] 全在 0 以下）。
-- 探索性 RRF(BM25, BGE) 的 MRR 0.852 与现行 0.855 持平（差 −0.0025，CI 含 0，不显著），Hit@5 35/35、nDCG@10 0.864 更高（+3 的 Hit@5 提升 exact McNemar p=0.25，也不显著）。**未做 cross-encoder、未接默认模式、未做回答层评测**。
+- 探索性 RRF(BM25, BGE) 的 MRR 0.852 与现行 0.855 持平（差 −0.0025，CI 含 0，不显著），Hit@5 35/35、nDCG@10 0.864 更高（+3 的 Hit@5 提升 exact McNemar p=0.25，也不显著）。**未接默认模式、未做回答层评测**（cross-encoder 另见 v0.6）。
 - 延迟粗测：query embedding 中位 9.6 ms（P95 12.7 ms）；468 chunks 编码 15.03 s。详见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
+
+### cross-encoder 重排 A/B · holdout（v0.6 实验，2026-12-20）
+
+`BAAI/bge-reranker-base`（CrossEncoder，CPU，max_length 512）只重排 v0.5 `RRF(BM25,BGE)` 的 frozen top-10（缩减协议；**top-30 双池运行在产出前被终止，无数字**）：
+
+| 模式 | Hit@1 | Hit@5 | Recall@5 | MRR@10 | nDCG@10 |
+|---|---:|---:|---:|---:|---:|
+| 混合 + 特征重排（现行主结果） | 0.800 | 0.914 | 0.862 | 0.855 | 0.841 |
+| RRF(BM25, BGE) top-10（重排前） | 0.743 | 1.000 | 0.962 | 0.852 | 0.864 |
+| + bge-reranker-base 重排 top-10 | 0.629 | 0.971 | 0.943 | 0.789 | 0.821 |
+
+- **本轮没有改善**：MRR 0.852→0.789，Hit@1 0.743→0.629，Hit@5 1.000→0.971（h007 从 rank 1 掉到 8）。vs hybrid_rerank 的 MRR 差 −0.0656，CI [−0.176, +0.053] 含 0（不显著，方向为负）。
+- 每 query CE 重排中位 2665 ms（P95 2983 ms）。未调参、未改默认检索、未跑回答层。详见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
 
 ### 开发集检索（用于找问题，不用来吹成绩）
 
@@ -196,6 +211,7 @@ evidence-agent/
   scripts/run_second_judge.py   # deepseek-reasoner 同 rubric 第二评审
   scripts/run_tool_loop_probe.py  # v0.4 oracle rewrite 上限探针（不是成绩）
   scripts/run_embedding_ab.py   # v0.5 BGE-small-zh 真实 embedding holdout A/B
+  scripts/run_cross_encoder_ab.py  # v0.6 bge-reranker-base 重排 top-10 A/B（缩减）
   docs/                         # 架构、Day1–4 记录、演示脚本、作品集、简历草稿
   tests/                        # 34 tests (27 + 7 tool-loop)
 ```
@@ -210,11 +226,11 @@ evidence-agent/
 
 **2026-12-20 已发布：** GitHub 公开仓库 <https://github.com/zhengzenglin51-commits/EvidenceAgent>；3 分钟演示视频；简历 v5 的 GitHub 链接；作品集 v2 + 第二评审（deepseek-reasoner，同 rubric）。
 
-**还能继续做：** 人工逐题复核 LLM judge；cross-encoder 重排 A/B（真实 embedding A/B 已于 v0.5 完成）；tool-loop 重复运行一致性；扩充 held-out 题量；真声重录演示。
+**还能继续做：** 人工逐题复核 LLM judge；换 reranker/池大小要在 dev 上选再回 holdout 验证；tool-loop 重复运行一致性；扩充 held-out 题量；真声重录演示。
 
 ## 局限
 
-- 默认检索的向量基线是字符 n-gram TF-IDF + SVD（不是预训练 embedding）。v0.5 在 holdout 上另测了 BAAI/bge-small-zh-v1.5：embedding-only Hit@5 1.000 / MRR@10 0.713，低于现行 hybrid_rerank 的 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0）。特征重排仍是透明规则，不是 cross-encoder；未做 cross-encoder A/B。
+- 默认检索的向量基线是字符 n-gram TF-IDF + SVD（不是预训练 embedding）。v0.5 在 holdout 上另测了 BAAI/bge-small-zh-v1.5：embedding-only Hit@5 1.000 / MRR@10 0.713，低于现行 hybrid_rerank 的 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0）。默认特征重排仍是透明规则，不是 cross-encoder；v0.6 用 `bge-reranker-base` 做过一次缩减协议（frozen RRF(BM25,BGE) top-10）的 cross-encoder 重排 A/B，**没有改善**（MRR 0.852→0.789），且 top-30 双池运行被终止、未测。
 - 检索延迟是单机、暖机后、每条问题 3 次进程内 `search` 的中位数；不含索引构建（约 1.5 s）、回答时间、网络或 UI。P50/P95 会随运行波动。
 - 两套各 50 题均由 AI 起草并程序校验 quote 可命中；holdout 未用于调参，但尚未经过人工复核。
 - 当前代表性数字是 **holdout**：检索 Hit@5 0.914、rerank MRR@10 0.855（CI 含 0）；回答正确 32/35（LLM-as-judge）。dev（Hit@5 1.000、回答 34/35）更乐观，不引用它作为泛化成绩。
