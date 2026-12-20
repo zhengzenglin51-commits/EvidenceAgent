@@ -66,6 +66,8 @@ def evaluate_answers(agent: EvidenceAgent, questions: list[dict], judge_client: 
                 "latency_ms": r.get("latency_ms", 0), "model_usage": r.get("model_usage", {}),
                 "trace_steps": len(r.get("trace", [])),
             })
+            if r.get("tool_loop"):
+                row["tool_loop"] = r["tool_loop"]
             if judge_client is not None and q.get("answerable") and r["answered"]:
                 j = judge_answer(judge_client, q["question"], q.get("reference_answer", ""), r["answer"], r.get("citations", []))
                 row["judge"] = j

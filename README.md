@@ -9,6 +9,8 @@
 ![EvidenceAgent 首页](docs/screenshots/home-v0.png)
 
 > 状态：v0.3 / Day 3 可运行增量。评测时配置了本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
+>
+> v0.4（2026-12-20）：新增 **opt-in 有界 `search_docs` tool loop 实验**（默认关闭，尚无真实 LLM 对比成绩）：`tool_loop=True` 时最多 2 轮检索，LLM 按证据缺口改写 query 再搜，trace 记录 `round` 与 `tool_loop_decision`。见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 
 ## 现在有什么
 
@@ -16,6 +18,7 @@
 - **四种可对比检索**：BM25、字符 n-gram TF-IDF → SVD 向量、RRF 混合、特征重排。
 - **真实评测**：两套各 50 题（dev + 独立 holdout，各 35 可回答 + 15 不可回答）；检索侧有 Hit@1/5、Recall@5、MRR@10、nDCG@10、P50/P95 延迟。
 - **回答编排**：`检索 → 证据 → 回答 → 引用校验 → 拒答`；产出答案、引用 JSON、证据列表与 trace。
+- **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。未跑真实 LLM 的 loop 对比，**不报新指标**，详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **两种回答模式**：`extractive` 离线抽取基线（无需 Key，可复现）；`deepseek` JSON 生成 + 引用编号校验（需要 Key）。
 - **可演示界面**：EvidenceAgent Console（默认 `serve` 端口 8000；本次运行截图临时用 8765），支持 SSE 阶段事件、证据卡片、引用点击、执行轨迹。
 
@@ -157,8 +160,9 @@ evidence-agent/
   eval/reports/                 # 检索 + 回答评测 JSON/Markdown（dev + holdout）
   scripts/run_answer_eval.py    # 回答层评测命令入口
   scripts/run_second_judge.py   # deepseek-reasoner 同 rubric 第二评审
+  scripts/run_tool_loop_probe.py  # v0.4 oracle rewrite 上限探针（不是成绩）
   docs/                         # 架构、Day1–4 记录、演示脚本、作品集、简历草稿
-  tests/                        # 27 tests
+  tests/                        # 34 tests (27 + 7 tool-loop)
 ```
 
 ## 已经做过 / 下一步
@@ -171,7 +175,7 @@ evidence-agent/
 
 **2026-12-20 已发布：** GitHub 公开仓库 <https://github.com/zhengzenglin51-commits/EvidenceAgent>；3 分钟演示视频；简历 v5 的 GitHub 链接；作品集 v2 + 第二评审（deepseek-reasoner，同 rubric）。
 
-**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；有界 tool loop；扩充 held-out 题量；真声重录演示。
+**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；有界 tool loop 的真实 LLM 对比（v0.4 实现 + 离线验证已完成，尚无 loop 成绩）；扩充 held-out 题量；真声重录演示。
 
 ## 局限
 

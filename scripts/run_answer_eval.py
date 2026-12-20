@@ -25,6 +25,7 @@ def main() -> int:
     ap.add_argument('--mode', choices=['deepseek', 'extractive'], default='deepseek')
     ap.add_argument('--limit', type=int, default=0, help='debug only: first N questions')
     ap.add_argument('--no-judge', action='store_true')
+    ap.add_argument('--tool-loop', action='store_true', help='opt-in v0.4 bounded search_docs loop (deepseek only, max 2 rounds)')
     args = ap.parse_args()
     if args.mode == 'deepseek' and not config.has_deepseek_key():
         print('DEEPSEEK_API_KEY is empty in .env. Set it locally and rerun.', file=sys.stderr)
@@ -32,7 +33,7 @@ def main() -> int:
     questions = load_questions(Path(args.questions))
     if args.limit: questions = questions[:args.limit]
     retriever = Retriever(load_chunks())
-    agent = EvidenceAgent(retriever, mode=args.mode, retrieval_mode='hybrid_rerank', top_k=5)
+    agent = EvidenceAgent(retriever, mode=args.mode, retrieval_mode='hybrid_rerank', top_k=5, tool_loop=args.tool_loop)
     judge_client = None if args.no_judge else DeepSeekClient()
     rows = evaluate_answers(agent, questions, judge_client=judge_client)
     report = build_answer_report(rows, Path(args.questions), mode=args.mode, judge=(judge_client is not None), judge_model=config.deepseek_settings()['model'] if judge_client else None)

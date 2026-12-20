@@ -26,6 +26,7 @@ class AskRequest(BaseModel):
     mode: Literal["auto", "extractive", "deepseek"] = "auto"
     retrieval_mode: Literal["bm25", "vector", "hybrid", "hybrid_rerank"] = "hybrid_rerank"
     top_k: int = Field(default=5, ge=1, le=8)
+    tool_loop: bool = False
 
 
 def _get_state() -> dict:
@@ -58,7 +59,10 @@ def _make_agent(req: AskRequest) -> EvidenceAgent:
     mode = _resolve_mode(req.mode)
     if mode == "deepseek" and not config.has_deepseek_key():
         raise HTTPException(status_code=400, detail="DeepSeek 模式需要先设置 DEEPSEEK_API_KEY（本机 .env），或改用 extractive 离线模式。")
-    return EvidenceAgent(state["retriever"], mode=mode, retrieval_mode=req.retrieval_mode, top_k=req.top_k)
+    if req.tool_loop and mode != "deepseek":
+        raise HTTPException(status_code=400, detail="tool_loop 仅支持 deepseek 模式。")
+    return EvidenceAgent(state["retriever"], mode=mode, retrieval_mode=req.retrieval_mode, top_k=req.top_k,
+                            tool_loop=req.tool_loop)
 
 
 @app.get("/api/health")
@@ -134,4 +138,3 @@ if config.WEB_DIR.exists():
     @app.get("/")
     def root():
         return FileResponse(str(config.WEB_DIR / "index.html"))
-

@@ -33,3 +33,9 @@ def test_ask_stream_events():
 def test_root_serves_ui():
     r = client.get("/")
     assert r.status_code == 200 and "EvidenceAgent" in r.text
+
+
+def test_tool_loop_requires_deepseek_mode():
+    r = client.post("/api/ask", json={"question": "怎么用 Field 给 Pydantic 模型字段添加校验和元数据？",
+                                      "mode": "extractive", "tool_loop": True})
+    assert r.status_code == 400

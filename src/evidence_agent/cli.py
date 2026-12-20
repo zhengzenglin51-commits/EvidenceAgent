@@ -44,7 +44,9 @@ def cmd_ask(args: argparse.Namespace) -> int:
     from .answer import EvidenceAgent
     chunks, retriever = _retriever()
     mode = args.mode if args.mode and args.mode != "auto" else config.default_answer_mode()
-    agent = EvidenceAgent(retriever, mode=mode, retrieval_mode=args.retrieval, top_k=args.top_k)
+    if args.tool_loop and mode != "deepseek":
+        raise SystemExit("--tool-loop 仅支持 deepseek 模式（需要本机 DEEPSEEK_API_KEY）")
+    agent = EvidenceAgent(retriever, mode=mode, retrieval_mode=args.retrieval, top_k=args.top_k, tool_loop=args.tool_loop)
     result = agent.answer(args.question)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -97,6 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--retrieval", choices=["bm25", "vector", "hybrid", "hybrid_rerank"], default="hybrid_rerank")
     a.add_argument("--top-k", type=int, default=5)
     a.add_argument("--json", action="store_true")
+    a.add_argument("--tool-loop", action="store_true", help="opt-in v0.4 bounded search_docs loop (deepseek only, max 2 rounds)")
     a.set_defaults(func=cmd_ask)
     e = sub.add_parser("eval", help="run retrieval eval and render report")
     e.add_argument("--questions", default=None, help="question JSONL (default: eval/questions.jsonl)")

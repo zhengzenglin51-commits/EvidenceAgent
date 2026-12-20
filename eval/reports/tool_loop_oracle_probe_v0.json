@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-20T07:33:24.310189+00:00",
+  "probe": "oracle query-rewrite ceiling probe for the v0.4 bounded tool loop",
+  "retrieval_mode": "hybrid_rerank",
+  "dataset": "test_questions.v0.jsonl",
+  "n_answerable": 35,
+  "n_baseline_top5_misses": 3,
+  "baseline_miss_ids": [
+    "h007",
+    "h017",
+    "h023"
+  ],
+  "n_oracle_rewrite_hit_at_5": 3,
+  "rows": [
+    {
+      "question_id": "h007",
+      "question": "SQLite 引擎的 `connect_args={\"check_same_thread\": False}` 是为了解决什么问题？",
+      "oracle_rewrite": "check_same_thread=False 不同线程 同一个 SQLite 数据库",
+      "baseline_first_gold_rank_top10": null,
+      "rewrite_first_gold_rank_top5": 1,
+      "rewrite_hit_at_5": true,
+      "gold_ids": [
+        "sql-databases::008"
+      ],
+      "rewrite_top5": [
+        "sql-databases::008",
+        "sql-databases::007",
+        "sql-databases::004",
+        "sql-databases::017",
+        "sql-databases::013"
+      ],
+      "rewrite_top5_headings": [
+        "创建引擎（Engine）",
+        "创建引擎（Engine）",
+        "创建模型",
+        "读取 Hero",
+        "在启动时创建数据库表"
+      ]
+    },
+    {
+      "question_id": "h017",
+      "question": "有一个旧接口暂时还不能删除，但我希望自动文档把它清楚地标为已弃用，应该在路径操作装饰器上传什么参数？",
+      "oracle_rewrite": "路径操作 弃用 deprecated 参数 API 文档",
+      "baseline_first_gold_rank_top10": 7,
+      "rewrite_first_gold_rank_top5": 1,
+      "rewrite_hit_at_5": true,
+      "gold_ids": [
+        "path-operation-configuration::008"
+      ],
+      "rewrite_top5": [
+        "path-operation-configuration::008",
+        "query-params-str-validations::019",
+        "path-params::005",
+        "path-operation-configuration::003",
+        "path-operation-configuration::009"
+      ],
+      "rewrite_top5_headings": [
+        "弃用*路径操作*",
+        "弃用参数",
+        "文档",
+        "标签",
+        "小结"
+      ]
+    },
+    {
+      "question_id": "h023",
+      "question": "路径参数 `item_id` 写成 `item_id: int | None`，或者给它加默认值，能让它变成可选吗？",
+      "oracle_rewrite": "路径参数 可选 None 默认值 Path 必需",
+      "baseline_first_gold_rank_top10": 9,
+      "rewrite_first_gold_rank_top5": 1,
+      "rewrite_hit_at_5": true,
+      "gold_ids": [
+        "path-params-numeric-validations::003"
+      ],
+      "rewrite_top5": [
+        "path-params-numeric-validations::003",
+        "query-params::003",
+        "query-param-models::006",
+        "path-params-numeric-validations::004",
+        "path-params-numeric-validations::005"
+      ],
+      "rewrite_top5_headings": [
+        "声明元数据",
+        "可选参数",
+        "可选查询参数模型",
+        "按需对参数排序",
+        "按需对参数排序的技巧"
+      ]
+    }
+  ],
+  "caveats": [
+    "NOT a benchmark result: the rewrites were hand-written after reading the miss and the reference answer.",
+    "No LLM was called in this round; this only shows a second search_docs round could recover the gold chunk if the rewrite were ideal.",
+    "This probe was not used to tune the retriever or the tool-loop prompt; holdout answer metrics are unchanged and unmeasured for the loop."
+  ]
+}

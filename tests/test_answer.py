@@ -87,3 +87,91 @@ def test_deepseek_malformed_or_inconsistent_payload_refuses(retriever, payload):
     assert r["answered"] is False
     assert r["citations"] == []
     assert r["citation_validation"]["valid"] is False
+
+
+class ScriptedLLM:
+    def __init__(self, payloads):
+        self.payloads = list(payloads)
+        self.calls = 0
+
+    def chat_json(self, system, user, timeout=60.0):
+        self.calls += 1
+        payload = self.payloads[min(self.calls - 1, len(self.payloads) - 1)]
+        return {"json": payload, "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}
+
+
+FIELD_QUESTION = "怎么用 Field 给 Pydantic 模型字段添加校验和元数据？"
+GOOD_FIELD_ANSWER = {"action": "answer", "sufficient": True, "answer": "使用 Field 声明校验与元数据。[E1]", "cited_evidence": [1], "confidence": 0.9}
+
+
+def test_default_deepseek_path_is_single_retrieval(retriever):
+    llm = ScriptedLLM([GOOD_FIELD_ANSWER])
+    agent = EvidenceAgent(retriever, mode="deepseek", llm=llm)
+    r = agent.answer(FIELD_QUESTION)
+    assert r["answered"] is True and llm.calls == 1
+    assert [t["step"] for t in r["trace"]] == ["retrieve", "generate", "validate"]
+    assert "round" not in r["trace"][0]
+    assert "tool_loop" not in r
+
+
+def test_tool_loop_rewrites_query_and_merges_evidence(retriever):
+    llm = ScriptedLLM([
+        {"action": "search", "query": "Field 校验 元数据 Pydantic", "reason": "还缺 Field 的用法"},
+        GOOD_FIELD_ANSWER,
+    ])
+    agent = EvidenceAgent(retriever, mode="deepseek", llm=llm, tool_loop=True)
+    r = agent.answer(FIELD_QUESTION)
+    assert r["answered"] is True and llm.calls == 2
+    assert r["tool_loop"] == {"enabled": True, "search_rounds": 2, "max_search_rounds": 2,
+                              "rewritten_queries": ["Field 校验 元数据 Pydantic"]}
+    assert r["model_usage"]["total_tokens"] == 30
+    retrieves = [t for t in r["trace"] if t.get("tool") == "search_docs"]
+    assert [t["round"] for t in retrieves] == [1, 2]
+    assert retrieves[1]["input"]["query"] == "Field 校验 元数据 Pydantic"
+    decisions = [t for t in r["trace"] if t["step"] == "tool_loop_decision"]
+    assert len(decisions) == 1 and decisions[0]["action"] == "search"
+    assert [t["step"] for t in r["trace"]] == ["retrieve", "tool_loop_decision", "retrieve", "generate", "validate"]
+    ids = [e["chunk_id"] for e in r["evidence"]]
+    assert len(ids) == len(set(ids)) and 5 <= len(ids) <= 10
+    assert r["citations"][0]["chunk_id"] == r["evidence"][0]["chunk_id"]
+
+
+def test_tool_loop_is_capped_at_two_retrieval_rounds(retriever):
+    llm = ScriptedLLM([
+        {"action": "search", "query": "Field 校验 元数据 Pydantic", "reason": "缺口"},
+        {"action": "search", "query": "Field validators", "reason": "还想再搜"},
+    ])
+    agent = EvidenceAgent(retriever, mode="deepseek", llm=llm, tool_loop=True)
+    r = agent.answer(FIELD_QUESTION)
+    assert r["answered"] is False and llm.calls == 2
+    assert r["tool_loop"]["search_rounds"] == 2
+    assert r["tool_loop"]["rewritten_queries"] == ["Field 校验 元数据 Pydantic"]
+    assert len([t for t in r["trace"] if t.get("tool") == "search_docs"]) == 2
+    assert "search_limit_reached" in r["citation_validation"]["reasons"]
+
+
+def test_tool_loop_rejects_bad_citation_after_rewrite(retriever):
+    llm = ScriptedLLM([
+        {"action": "search", "query": "Field 校验 元数据 Pydantic"},
+        {"action": "answer", "sufficient": True, "answer": "我编一个。[E99]", "cited_evidence": [99]},
+    ])
+    agent = EvidenceAgent(retriever, mode="deepseek", llm=llm, tool_loop=True)
+    r = agent.answer(FIELD_QUESTION)
+    assert r["answered"] is False and r["citations"] == []
+    assert r["citation_validation"]["valid"] is False
+
+
+def test_tool_loop_requires_deepseek_and_enforces_round_limit(retriever):
+    with pytest.raises(ValueError):
+        EvidenceAgent(retriever, mode="extractive", tool_loop=True)
+    with pytest.raises(ValueError):
+        EvidenceAgent(retriever, mode="deepseek", llm=ScriptedLLM([]), max_search_rounds=3)
+
+
+def test_tool_loop_max_rounds_one_never_rewrites(retriever):
+    llm = ScriptedLLM([{"action": "search", "query": "Field 校验 元数据 Pydantic"}])
+    agent = EvidenceAgent(retriever, mode="deepseek", llm=llm, tool_loop=True, max_search_rounds=1)
+    r = agent.answer(FIELD_QUESTION)
+    assert r["answered"] is False and llm.calls == 1
+    assert len([t for t in r["trace"] if t.get("tool") == "search_docs"]) == 1
+    assert "search_limit_reached" in r["citation_validation"]["reasons"]
