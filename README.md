@@ -95,7 +95,7 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 
 ### v0.4 有界 tool loop · opt-in 首轮实测（2026-12-20，主判 + 第二评审）
 
-`tool_loop=True`（默认关闭）允许最多 2 轮 `search_docs`：首轮证据不够时，模型按缺口改写 query 再搜。用同一 `deepseek-chat` rubric 判分、dev + holdout 各 50 题、**单次运行**（dev 跑完未改 prompt 即跑 holdout）：
+`tool_loop=True`（默认关闭）允许最多 2 轮 `search_docs`：首轮证据不够时，模型按缺口改写 query 再搜。用同一 `deepseek-chat` rubric 判分、dev + holdout 各 50 题、**首轮单次运行**（dev 跑完未改 prompt 即跑 holdout）：
 
 | 指标（holdout） | 默认单轮（主结果） | tool_loop=True |
 |---|---:|---:|
@@ -108,8 +108,9 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 
 - 改善来自 **h007、h017**：首轮证据不足 → 第 2 轮改写 query → 找回 gold → judged correct。**h023 仍 incorrect**，且 `citations_support` 由 true 变 false → 引用支持 33/33→34/35（不是全面变好）。
 - dev 同步 34/35→35/35 correct（只用于调试，不作泛化）；可回答题中只有 1/35（dev）、2/35（holdout）真的触发第 2 轮，15/15 不可回答题都走了第 2 轮并仍拒答。
-- **单次、同一 LLM judge、非人工金标**：正确数 32→34（2 得 0 失），exact McNemar p=0.5，**不显著**；成本 +68.6% answer tokens。**没有重复运行一致性**。32/35 的默认单轮口径不变，34/35 是 opt-in 变体的首轮观测。详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+- **单次、同一 LLM judge、非人工金标**：正确数 32→34（2 得 0 失），exact McNemar p=0.5，**不显著**；成本 +68.6% answer tokens。32/35 的默认单轮口径不变，34/35 是 opt-in 变体的首轮观测。详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **第二评审（16:30）**：`deepseek-reasoner` 同 rubric 复判 35 条已作答：correct 34/35、citations_support 34/35，均与主审 **35/35 一致**（Cohen's κ=1.0），分歧 id 空；h007/h017 二审 True/True，h023 二审 False/False；tokens 36,171。仍是同 provider 家族的 LLM judge，非人工金标。
+- **重复运行（20:30）**：同配置再跑一次 holdout，**逐题判决与第 1 次一致**（correct 35/35 一致，均 34/35；citations_support 35/35 一致；第 2 轮触发 h007/h017 相同）；answer tokens 110,283，P50/P95 1,099.2/2,562.5 ms。文本非逐字确定（22/50 answer 相同）；只有 2 次、n=35，不能声称稳定，也没重跑第二评审。见 [tool_loop_repeat_v0.md](eval/reports/tool_loop_repeat_v0.md)。
 
 ### 成本 / 延迟口径（2026-12-20，只报 token，不写价格）
 

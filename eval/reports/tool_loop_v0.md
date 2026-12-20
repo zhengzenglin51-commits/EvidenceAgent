@@ -128,8 +128,17 @@
 .\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\test_questions.v0.jsonl --stem answer_deepseek_tool_loop_holdout_v0 --tool-loop
 ```
 
+## 重复运行一致性（20:30）
+
+同配置重跑一次 holdout（`answer_deepseek_tool_loop_holdout_rep2_v0.json`，同一 `deepseek-chat` 主判，没有重跑第二评审）：
+
+- **逐题判决一致**：correct 35/35 一致（34/35）、citations_support 35/35 一致（34/35）、answered/refused 相同；第 2 轮触发仍是 h007、h017 + 15 个不可回答题（33 题 1 轮 / 17 题 2 轮）。
+- 文本不是确定的：50 条 answer 只有 22 条逐字相同、45/50 cited_chunk_ids 相同；17 条 rewrite query 中 6 条措辞不同，但 h007 两次都召回 gold。
+- 第 2 次 answer tokens 110,283（−0.8%）、judge 31,344；延迟 P50/P95 1,099.2/2,562.5 ms（P95 更高，延迟会波动）。
+- 只有 2 次运行、n=35，不能声称“稳定”；也不改变主口径。详见 `eval/reports/tool_loop_repeat_v0.md`。
+
 ## 还没做 / 下一步
 
-- 重复运行一致性仍未测（需要再跑一遍 dev/holdout）；第二评审已做（见上）。
+- 重复运行一致性已做 2 次（以上）；第二评审已做；都没有人工金标。
 - 研究是否收紧「按缺口触发第 2 轮」的判定（现在模型很少对可回答题主动再搜），以及 +68.6% token 的成本是否值得。
-- 即使第二评审一致，34/35 仍是一次运行、同一 provider 家族的结果；不把它写成新的主结论。
+- 34/35 仍是 opt-in、单次不显著（重复一致也不等于显著）的结果；不把它写成新的主结论。
