@@ -59,6 +59,7 @@
 14. [x] **cross-encoder hybrid_rerank top-30 池**：2026-12-20 23:30 轮次 —— `run_cross_encoder_hybridpool_top30_ab.py`（pool=`retriever.search(q,'hybrid_rerank',top_k=30)`，35×30=1050 对，bge-reranker-base CPU 287.96s/5.8min）：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1** → 比同 pool baseline .855 低，未改善；vs baseline MRR −.1025 CI [−.2175,+.0213]（5胜11负19平）含 0。**两个 top-30 池都测完，均 negative**。报告 `cross_encoder_hybridpool_top30_ab_holdout_v0.md`。
 15. [x] **全仓数据一致性回归**：2026-12-21 00:00 轮次 —— 新增 `tests/test_docs_consistency.py`（4 tests）：README 主 holdout 32/35、15/15、33/33、65,906、29,106、延迟；tool loop 34/35、111,125、延迟；holdout-B 14/15、20,067、5/5 拒答；检索 0.855/0.842/0.914、holdout-B .900/1.000、embedding .713 都与 `eval/reports/*.json` 对齐；README 39 个相对链接都存在。**pytest 39 passed**（35 + 4）。
 16. [x] **GitHub Actions 最新状态复核**：2026-12-21 00:30 轮次 —— main 最近 20 个 runs **20/20 success**；最新 run 50647519418（head `26103cd`，attempt 1）success，job `pytest` 各步骤 success（Checkout → Python 3.12 → install → Rebuild chunks → Run tests）。无 token 日志下载 403，未读 CI 日志；本地 pytest 39 passed。只在 README/状态里记录，无代码变更。
+17. [x] **作品集晚补：20:30 之后结果同步**：2026-12-21 01:00 轮次 —— 修 `docs/portfolio/README.md` 过时「还没做」（tool-loop 重复、top-30 双池已完成，删去）；`POST_V2_UPDATES.md` 标题时间扩至 12-21 00:30，修「其余项未重复」「top-30 未完成」，加 20:30–00:30 结果表（tool-loop 第二评审/重复、holdout-B 回答/二审/不可回答/重复、CE top-30 双池、docs consistency + CI 复核）；`INTERVIEW_QA.md`/`.html` 顶部加 00:30 补注。无新数字、未改 PDF/HTML 作品集 v2 快照；39 passed。
 
 ## 保护清单（任何轮次都不变）
 

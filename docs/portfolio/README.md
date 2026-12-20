@@ -28,13 +28,14 @@
 ## 当前就绪度
 
 - 已完成：作品集 v2、面试问答手册、GitHub 公开仓库（代码、评测、作品集）、EvidenceAgent v0.3 评测、[3 分钟演示视频](../../docs/demo/EvidenceAgent_3min_demo.mp4)、简历 GitHub 链接，以及 `deepseek-reasoner` 同 rubric 第二评审（correct 一致 33/33；引用支持 32/33）。
-- v2 之后（15:30–19:30）又完成 8 轮：opt-in 有界 tool loop v0.4、BGE embedding A/B v0.5、cross-encoder 重排 v0.6（缩减）、人工抽检表 v0.7（**待填 0/15**）、GitHub Actions CI v0.8、holdout-B 15 题 v0.9、token 口径 v1.0。**最新数字与 caveat 见 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 和根 README**。
-- 还没做：真人填 v0.7 抽检表（0/15 已填）；tool-loop 重复运行一致性；cross-encoder top-30 双池完整 A/B；真声重录。
+- v2 之后（2026-12-20 15:30–12-21 00:30）又完成 18 轮：v0.4 tool loop（+ 第二评审、重复）、v0.5 BGE embedding、v0.6 cross-encoder（top-10 缩减与 top-30 双池，均未改善）、v0.7 人工抽检表（**待填 0/15**）、v0.8 GitHub Actions CI、v0.9 holdout-B（检索、回答层、不可回答 5 题、第二评审、重复）、v1.0 token 口径、docs 一致性回归（39 passed）与 CI 状态复核。**最新数字与 caveat 见 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 和根 README**。
+- 还没做：真人填 v0.7 抽检表（0/15 已填）；真声重录；人工金标。
 - **v2 的两个 PDF 与 HTML 是 2026-12-20 白天快照，未重新生成**；后续更新只在本文件 + `POST_V2_UPDATES.md` + README。
 - 没有真实用户、没有生产监控；不要把项目说成“生产级自主 Agent”。
 
 ## 更新记录
 
+- `00:30`（2026-12-21）：把 20:30–00:30 的重复运行、holdout-B 回答层/不可回答/第二评审、cross-encoder top-30 双池、docs 一致性回归与 CI 复核同步进 POST_V2_UPDATES.md；本文件「还没做」删去已完成的 tool-loop 重复与 top-30 双池。
 - `晚`（2026-12-20 20:00）：v2 后口径同步 `POST_V2_UPDATES.md`（tool loop / embedding / cross-encoder / 抽检表 / CI / holdout-B / token）；未重生成 PDF。
 - `v2`（2026-12-20）：写入 GitHub 与演示链接、发布状态；加入第二评审（`eval/reports/answer_deepseek_holdout_judge2_v0.md`）与引用支持 32/33 的 caveat。
 - `v1`（2026-12-19）：首次随作品集和面试问答手册交付（已发送微信文件传输助手）。

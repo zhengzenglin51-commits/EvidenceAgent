@@ -4,7 +4,7 @@
 > 适用：AI Agent / LLM 应用开发工程师 · 郑增林
 > 用法：先背 Q1 的 90 秒版；其余按「要点 → 参考回答」过，只引用 holdout，主动交代 judge 边界。
 >
-> **2026-12-20 晚注（v2 后更新）**：本文是 v2 快照；之后新增 v0.4 有界 tool loop、v0.5 embedding A/B、v0.6 缩减 cross-encoder、v0.7 抽检表（人工栏 0/15 未填）、v0.8 Actions CI、v0.9 holdout-B、v1.0 token 口径。文中「没有 tool loop / 未做 embedding A/B / 下一步」等旧说法以 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 与根 README 为准。
+> **2026-12-20 晚注（v2 后更新）**：本文是 v2 快照；之后新增 v0.4 有界 tool loop、v0.5 embedding A/B、v0.6 缩减 cross-encoder、v0.7 抽检表（人工栏 0/15 未填）、v0.8 Actions CI、v0.9 holdout-B、v1.0 token 口径。文中「没有 tool loop / 未做 embedding A/B / 下一步」等旧说法以 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 与根 README 为准。**2026-12-21 00:30 补注**：之后还补了 tool-loop 重复、holdout-B 回答层/不可回答/第二评审/重复、cross-encoder top-30 双池、docs 一致性回归（39 passed）；见 POST_V2_UPDATES.md。
 
 ## 数字速记：先把口径说对
 
