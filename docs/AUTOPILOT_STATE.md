@@ -25,3 +25,5 @@ updated: 2026-12-20 15:36 +08:00
 
 - 2026-12-20 15:22 — 建立此自动推进状态并创建 30 分钟调度；第一次计划 15:30。自动推进尚未执行第一轮。
 - 2026-12-20 15:30–15:36 — 第 1 轮：实现 opt-in 有界 `search_docs` tool loop（v0.4，默认关闭）：最多 2 轮检索 → LLM 按缺口改写 query → 第 2 次 search_docs → 证据去重合并 ≤10 条 → 复用引用校验；trace 新增 `tool_loop_decision` 与 `round`；CLI `--tool-loop`、API `tool_loop`、eval `--tool-loop`。验证：pytest **34 passed**（27+7）；离线重算 holdout 4 模式检索 summary 一致；extractive holdout 50 行逐行一致；oracle rewrite 探针 3/3 gold→rank 1（仅上限，不是成绩）；`deepseek` 对比未跑（无付费调用，不造数）。commit `c5d476e` 已 push，`git ls-remote` == HEAD。微信“文件传输助手”已发并截图确认（15:35），窗口已切回原聊天。下一步：真实 LLM 的 loop dev→holdout 对比（需要 API 预算许可），或候选 #2。
+
+- 2026-12-20 15:40（主会话）— 补充授权口径：可使用现有 `.env` 的 DeepSeek key 做小规模本项目评测；不购买新服务、不进行大额支出。
