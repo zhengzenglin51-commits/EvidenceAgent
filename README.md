@@ -182,6 +182,7 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 - **回答层（21:00 补跑，默认单轮）**：**14/15 correct（93.3%）**、14/15 作答（93.3%）、among answered 14/14；引用支持 14/14（judged）；answer 20,067 / judge 11,387 tokens；P50/P95 681.7 / 1185.0 ms。唯一未作答 **b014**：gold 有 2 个 chunk，top-5 只命中 `query-params-str-validations::020` → 证据不足拒答。**同 deepseek-chat judge、单次、非盲测**；不能与原 holdout 的 32/35 并表，也不改主口径。
 - **第二评审（21:30）**：`deepseek-reasoner` 同 rubric 复判 14 条已作答：correct 与 citations_support 均 **14/14 一致（κ=1.0）**、tokens 12,240、errors=0；b014 未作答不进入二审。仍非人工金标。
 - **不可回答 5 题（22:30）**：新增 `test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005：Sentry、fastapi-pagination、i18n、TrustedHostMiddleware、Stripe webhook；语料 0 命中）。默认单轮 → **5/5 拒答（100%）**，errors=0，answer tokens 6,918，P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、无 judge；不改主 holdout 15/15。
+- **重复运行（23:00）**：同配置第 2 次仍 14/15 correct、14/15 作答；逐题判决 15/15 一致（b014 仍未作答），cited ids 15/15 相同，answer 文本仅 9/15 逐字相同。tokens 20,053 / judge 11,384；P50/P95 1,081.9/2,365.1ms。仅 2 次、n=15，不能称稳定；未重跑二审。见 [holdout_b_repeat_v0.md](eval/reports/holdout_b_repeat_v0.md)。
 
 详见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)、[retrieval_holdout_b_v0.md](eval/reports/retrieval_holdout_b_v0.md) 与 [answer_deepseek_holdout_b_v0.md](eval/reports/answer_deepseek_holdout_b_v0.md)。
 

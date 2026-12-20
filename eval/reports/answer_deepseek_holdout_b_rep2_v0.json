@@ -1,0 +1,682 @@
+{
+  "generated_at": "2026-12-20T15:00:50.355419+00:00",
+  "mode": "deepseek",
+  "judge": {
+    "enabled": true,
+    "model": "deepseek-chat",
+    "note": "LLM-as-judge, same DeepSeek chat endpoint; not human gold; spot-check before convincing claims."
+  },
+  "dataset": {
+    "path": "eval\\test_questions.holdout_b_v0.jsonl",
+    "sha256": "a9524296e27d5fff3ca6bca1cbfd2e9ab3074f90bcae6b146d56b342305658a5"
+  },
+  "metrics": {
+    "n_total": 15,
+    "n_answerable": 15,
+    "n_unanswerable": 0,
+    "answerable_answered": 14,
+    "answerable_answered_rate": 0.9333,
+    "unanswerable_refused": 0,
+    "unanswerable_refusal_rate": 0,
+    "answer_correct_count": 14,
+    "answer_accuracy_all_answerable": 0.9333,
+    "answer_accuracy_among_answered": 1.0,
+    "judged_count": 14,
+    "citation_support_count": 14,
+    "citation_support_rate_among_answered": 1.0,
+    "errors": 0,
+    "latency_p50_ms": 1081.9,
+    "latency_p95_ms": 2365.1,
+    "total_answer_tokens": 20053,
+    "total_judge_tokens": 11384
+  },
+  "rows": [
+    {
+      "id": "b001",
+      "question": "用 BackgroundTasks 添加的后台任务函数只能写成普通的 def 吗？如果写成 async def 会怎样？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "不是只支持普通的 def：任务函数可以是 async def，也可以是普通的 def；FastAPI 知道如何正确处理这两种函数。",
+      "answered": true,
+      "answer": "不是只能写成普通的 def。任务函数可以是 async def 或普通的 def 函数，FastAPI 知道如何正确处理 [E1]。教程示例中因为写文件操作不使用 async 和 await，所以用普通的 def 定义 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "background-tasks::003"
+      ],
+      "latency_ms": 1427.5,
+      "model_usage": {
+        "prompt_tokens": 1195,
+        "completion_tokens": 78,
+        "total_tokens": 1273,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 171
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，明确说明任务函数可以是 async def 或普通 def，FastAPI 能正确处理，且引用证据直接支持这些要点。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 574,
+          "completion_tokens": 65,
+          "total_tokens": 639,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 446
+        }
+      }
+    },
+    {
+      "id": "b002",
+      "question": "我在路径操作函数和它使用的一个依赖里都声明了 BackgroundTasks 参数，并各自 add_task。这些任务会用不同的实例执行两次，还是合并成一个任务队列？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "是同一个对象：FastAPI 知道如何复用同一个 BackgroundTasks 实例，所以在路径操作、依赖等不同级别添加的所有后台任务会合并在一起，随后在后台运行。",
+      "answered": true,
+      "answer": "会合并成一个任务队列，而不是用不同实例执行两次。FastAPI 在路径操作函数和依赖中声明 BackgroundTasks 时会复用同一对象，因此所有后台任务被合并在一起并随后在后台运行 [E2]。",
+      "citation_markers": [
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "background-tasks::005"
+      ],
+      "latency_ms": 2365.1,
+      "model_usage": {
+        "prompt_tokens": 1208,
+        "completion_tokens": 75,
+        "total_tokens": 1283,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 184
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，正确说明 FastAPI 会复用同一 BackgroundTasks 对象，使路径操作函数与依赖中添加的任务合并为一个队列并在后台运行；引用证据 [E2] 明确支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 726,
+          "completion_tokens": 80,
+          "total_tokens": 806,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 214
+        }
+      }
+    },
+    {
+      "id": "b003",
+      "question": "FastAPI 0.99.0+ 使用 OpenAPI 3.1.0 时，想在许可证信息里用 SPDX 标识符代替许可证 URL，license_info 中应该用哪个字段？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "可以在 license_info 中使用 identifier 而不是 url（自 OpenAPI 3.1.0 和 FastAPI 0.99.0 起）。",
+      "answered": true,
+      "answer": "应在 license_info 中使用 identifier 字段，填入 SPDX 许可证表达式；该字段与 url 互斥，自 OpenAPI 3.1.0、FastAPI 0.99.0 起可用 [E1]。示例：license_info={\"name\": \"Apache 2.0\", \"identifier\": \"Apache-2.0\"} [E2]。",
+      "citation_markers": [
+        "E1",
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "metadata::002",
+        "metadata::004"
+      ],
+      "latency_ms": 2357.2,
+      "model_usage": {
+        "prompt_tokens": 1740,
+        "completion_tokens": 110,
+        "total_tokens": 1850,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 204
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案正确指出 license_info 中应使用 identifier 字段（SPDX 表达式），与 url 互斥，且自 OpenAPI 3.1.0、FastAPI 0.99.0 起可用，示例也与引用证据一致。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1190,
+          "completion_tokens": 86,
+          "total_tokens": 1276,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 166
+        }
+      }
+    },
+    {
+      "id": "b004",
+      "question": "用 FastAPI 的 SSE 生成器时，如果我要给事件设置 event、id、retry 或 comment 这些 SSE 字段，可以 yield 什么？应该从哪里导入？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "yield fastapi.sse 中的 ServerSentEvent 对象（而不是直接返回数据）：如果不需要设置这些字段，可以直接 yield 数据；要设置 event、id、retry 或 comment 就 yield ServerSentEvent。",
+      "answered": true,
+      "answer": "可以 yield ServerSentEvent 对象来设置 event、id、retry 或 comment 等 SSE 字段，而不是直接返回数据 [E1]。从 fastapi.sse 导入 ServerSentEvent（例如 from fastapi.sse import EventSourceResponse, ServerSentEvent）[E1]。示例：yield ServerSentEvent(comment=\"stream of item updates\") 以及 yield ServerSentEvent(data=item, event=\"item_update\", id=str(i + 1), retry=5000) [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "server-sent-events::010"
+      ],
+      "latency_ms": 1841.1,
+      "model_usage": {
+        "prompt_tokens": 1483,
+        "completion_tokens": 137,
+        "total_tokens": 1620,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 203
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案一致：设置 event、id、retry、comment 时 yield ServerSentEvent，并从 fastapi.sse 导入；示例与引用证据完全对应。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 737,
+          "completion_tokens": 65,
+          "total_tokens": 802,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 225
+        }
+      }
+    },
+    {
+      "id": "b005",
+      "question": "ServerSentEvent 的 data 和 raw_data 分别适合放什么？它们能同时设置吗？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "data 始终会被编码为 JSON，可传入任何可 JSON 序列化的值（包括 Pydantic 模型）；如果要发送不进行 JSON 编码的原始数据，使用 raw_data。两者互斥，每个 ServerSentEvent 只能设置其中一个。",
+      "answered": true,
+      "answer": "data 适合放可被序列化为 JSON 的值（包括 Pydantic 模型），因为 data 字段始终会被编码为 JSON [E3]。raw_data 适合放不进行 JSON 编码的数据，例如预格式化文本、日志行或特殊的“哨兵”值（如 [DONE]）[E1]。两者不能同时设置：data 和 raw_data 是互斥的，每个 ServerSentEvent 上只能设置其中一个 [E1]。",
+      "citation_markers": [
+        "E1",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "server-sent-events::011",
+        "server-sent-events::010"
+      ],
+      "latency_ms": 1227.3,
+      "model_usage": {
+        "prompt_tokens": 1389,
+        "completion_tokens": 128,
+        "total_tokens": 1517,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 237
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，覆盖了 data 始终 JSON 编码（含 Pydantic 模型）、raw_data 用于不编码的原始数据、两者互斥只能设置其一等要点，且各关键事实均有引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 947,
+          "completion_tokens": 83,
+          "total_tokens": 1030,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 819
+        }
+      }
+    },
+    {
+      "id": "b006",
+      "question": "FastAPI 自带的 SSE 响应在 15 秒内没有任何消息时会自动做什么？它还会默认设置哪两个响应头来防止缓存和代理缓冲？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "15 秒没有消息时会发送一个保活 ping 注释，防止代理关闭连接；同时设置 Cache-Control: no-cache 防止缓存，以及 X-Accel-Buffering: no 防止部分代理（如 Nginx）缓冲；这些开箱即用。",
+      "answered": true,
+      "answer": "当 15 秒内没有任何消息时，FastAPI 会发送一个保活 ping 注释，以防某些代理关闭连接 [E1]。它默认设置的两个响应头是 Cache-Control: no-cache（防止缓存流）和 X-Accel-Buffering: no（防止某些代理如 Nginx 缓冲）[E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "server-sent-events::014"
+      ],
+      "latency_ms": 1430.6,
+      "model_usage": {
+        "prompt_tokens": 941,
+        "completion_tokens": 100,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 173
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了 15 秒保活 ping 注释、Cache-Control: no-cache 和 X-Accel-Buffering: no 两个响应头及其作用，且均与引用证据 [E1] 一致。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 537,
+          "completion_tokens": 83,
+          "total_tokens": 620,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 409
+        }
+      }
+    },
+    {
+      "id": "b007",
+      "question": "允许跨域的来源很多但都符合同一个模式，例如 https://*.example.org 的子域。CORSMiddleware 有哪个参数可以直接用正则匹配来源？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "用 allow_origin_regex：它接受一个正则表达式字符串，匹配的源允许跨域请求（例如 'https://.*\\.example\\.org'）。",
+      "answered": true,
+      "answer": "可以使用 allow_origin_regex 参数，它是一个正则表达式字符串，匹配的源允许跨域请求，例如 'https://.*\\.example\\.org' [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "cors::005"
+      ],
+      "latency_ms": 611.6,
+      "model_usage": {
+        "prompt_tokens": 1148,
+        "completion_tokens": 65,
+        "total_tokens": 1213,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 252
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确指出 allow_origin_regex 参数及其正则匹配语义和示例，与参考答案一致，且引用证据 [E1] 明确支持该参数定义与示例。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 844,
+          "completion_tokens": 70,
+          "total_tokens": 914,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 204
+        }
+      }
+    },
+    {
+      "id": "b008",
+      "question": "CORSMiddleware 的 max_age 参数是做什么的？单位是什么、默认值是多少？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "max_age 设定浏览器缓存 CORS 响应的最长时间，单位是秒，默认为 600。",
+      "answered": true,
+      "answer": "max_age 用于设定浏览器缓存 CORS 响应的最长时间，单位是秒，默认值为 600 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "cors::006"
+      ],
+      "latency_ms": 874.4,
+      "model_usage": {
+        "prompt_tokens": 1133,
+        "completion_tokens": 54,
+        "total_tokens": 1187,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 237
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，完整覆盖了 max_age 的作用、单位（秒）和默认值（600），且引用证据 [E1] 明确支持这些事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 535,
+          "completion_tokens": 70,
+          "total_tokens": 605,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 151
+        }
+      }
+    },
+    {
+      "id": "b009",
+      "question": "用 TestClient 之前要先安装哪个包？fastapi.testclient 和 starlette.testclient 是什么关系？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "要先安装 httpx；fastapi.testclient 提供的东西和 starlette.testclient 一样，只是为了开发者方便，它直接来自 Starlette。",
+      "answered": true,
+      "answer": "使用 TestClient 前需要先安装 httpx [E1]。fastapi.testclient 提供的 TestClient 与 starlette.testclient 的 TestClient 是一样的，FastAPI 只是为了方便开发者而提供了 fastapi.testclient，它直接来自 Starlette [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "testing::002"
+      ],
+      "latency_ms": 821.8,
+      "model_usage": {
+        "prompt_tokens": 1373,
+        "completion_tokens": 84,
+        "total_tokens": 1457,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 221
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了需先安装 httpx、fastapi.testclient 与 starlette.testclient 相同且直接来自 Starlette 的要点，引用证据 [E1] 明确支持这些事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 710,
+          "completion_tokens": 76,
+          "total_tokens": 786,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 582
+        }
+      }
+    },
+    {
+      "id": "b010",
+      "question": "我在路径操作装饰器上用 response_model_include 只保留一个字段，自动文档里的响应模型 JSON Schema 也会只剩这个字段吗？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "不会。即使使用了 response_model_include 或 response_model_exclude 省略属性，应用在 OpenAPI（和文档）里生成的 JSON Schema 仍然是完整模型。",
+      "answered": true,
+      "answer": "不会。即使使用 response_model_include 省略了一些属性，应用在 OpenAPI（和文档）中生成的 JSON Schema 仍然会是完整模型 [E2]。",
+      "citation_markers": [
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "response-model::022"
+      ],
+      "latency_ms": 562.5,
+      "model_usage": {
+        "prompt_tokens": 1165,
+        "completion_tokens": 61,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 141
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，明确回答“不会”，并说明 OpenAPI/文档中的 JSON Schema 仍为完整模型；引用证据 [E2] 直接支持该关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 771,
+          "completion_tokens": 72,
+          "total_tokens": 843,
+          "prompt_tokens_details": {
+            "cached_tokens": 637
+          },
+          "prompt_cache_hit_tokens": 637,
+          "prompt_cache_miss_tokens": 134
+        }
+      }
+    },
+    {
+      "id": "b011",
+      "question": "用 app.frontend() 托管前端应用时，如果我不想为缺失的前端路径回退到 fallback 文件，fallback 应该设成什么？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "如果不想为缺失的前端路径提供 fallback 文件，使用 fallback=None。",
+      "answered": true,
+      "answer": "将 fallback 设为 None，即 app.frontend(\"/\", directory=\"dist\", fallback=None)。这样缺失的前端路径会返回普通的 404，而不会回退到 fallback 文件。[E1]",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "frontend::006"
+      ],
+      "latency_ms": 678.8,
+      "model_usage": {
+        "prompt_tokens": 992,
+        "completion_tokens": 72,
+        "total_tokens": 1064,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 224
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案一致，正确指出 fallback=None，且引用证据明确支持该用法及缺失路径返回普通 404 的行为。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 420,
+          "completion_tokens": 61,
+          "total_tokens": 481,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 164
+        }
+      }
+    },
+    {
+      "id": "b012",
+      "question": "用 app.frontend() 托管前端，但构建目录要到应用对象创建之后才会生成。check_dir 应设成什么？如果处理请求时目录仍然缺失，会发生什么？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "设置 check_dir=False：FastAPI 不会在创建应用时检查目录；如果在处理请求时配置的目录仍然缺失，FastAPI 会在那时抛出错误。",
+      "answered": true,
+      "answer": "应设置 check_dir=False，因为前端文件会在应用对象创建之后由单独的构建步骤生成 [E1]。使用 check_dir=False 时，FastAPI 不会在应用创建时检查目录；如果在处理请求时配置的目录仍然缺失，FastAPI 会在那时抛出错误 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "frontend::007"
+      ],
+      "latency_ms": 684.8,
+      "model_usage": {
+        "prompt_tokens": 945,
+        "completion_tokens": 89,
+        "total_tokens": 1034,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 177
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，正确指出应设置 check_dir=False，并说明请求处理时目录仍缺失会抛出错误，且引用证据 [E1] 直接支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 619,
+          "completion_tokens": 73,
+          "total_tokens": 692,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 235
+        }
+      }
+    },
+    {
+      "id": "b013",
+      "question": "我想让 URL 里的查询参数叫 item-query（带连字符），但 Python 变量名写不了这个写法。应该用 Query 的哪个参数，让 FastAPI 按 item-query 在 URL 里查找参数值？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "可以用 alias 参数声明别名（例如查询参数别名 item-query，Python 变量叫 item_query）：FastAPI 会用该别名在 URL 中查找参数值。",
+      "answered": true,
+      "answer": "应使用 Query 的 alias 参数，写成 Query(alias=\"item-query\")，FastAPI 会用该别名在 URL 中查找参数值 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "query-params-str-validations::018"
+      ],
+      "latency_ms": 1081.9,
+      "model_usage": {
+        "prompt_tokens": 1456,
+        "completion_tokens": 64,
+        "total_tokens": 1520,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 176
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确指出应使用 Query 的 alias 参数并给出 Query(alias=\"item-query\")，与参考答案语义一致，且引用证据 [E1] 明确支持该用法及 FastAPI 按别名查找参数值的说法。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 598,
+          "completion_tokens": 84,
+          "total_tokens": 682,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 470
+        }
+      }
+    },
+    {
+      "id": "b014",
+      "question": "想保留一个老查询参数但让文档显示它已弃用，应该给 Query 传什么参数？如果只是不想让它出现在 OpenAPI 模式和自动文档里，又该传什么？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "给 Query 传 deprecated=True，可让文档把它显示为已弃用；把 Query 的参数 include_in_schema 设为 False，则把该查询参数从生成的 OpenAPI 模式中排除（自动文档也不会显示）。",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 634.9,
+      "model_usage": {
+        "prompt_tokens": 1326,
+        "completion_tokens": 37,
+        "total_tokens": 1363,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 174
+      },
+      "trace_steps": 3
+    },
+    {
+      "id": "b015",
+      "question": "路径参数是 float，且要求它必须严格大于 0（0.5 有效、0.0 无效）。应该用 Path 的哪个数值校验参数？它和 ge 的区别是什么？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "用 gt（greater than，严格大于）；ge 是大于等于。对于要求大于 0、即使值小于 1 的情况，gt 很重要：0.5 有效，0.0 或 0 不是。",
+      "answered": true,
+      "answer": "应使用 Path 的 gt 参数（gt=0）。证据说明：数值校验同样适用于 float 值，且声明 gt 而不仅仅是 ge 在这里很重要，因为可以要求值必须大于 0 即使它小于 1，因此 0.5 有效而 0.0 或 0 无效 [E1]。gt 表示“大于（greater than）”，ge 表示“大于等于（greater than or equal）” [E4]；使用 ge=1 时值需大于等于 1 [E2]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "cited_chunk_ids": [
+        "path-params-numeric-validations::009",
+        "path-params-numeric-validations::007",
+        "path-params-numeric-validations::010"
+      ],
+      "latency_ms": 1764.2,
+      "model_usage": {
+        "prompt_tokens": 1257,
+        "completion_tokens": 148,
+        "total_tokens": 1405,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 233
+      },
+      "trace_steps": 3,
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案正确指出应使用 Path 的 gt=0，并说明 gt 为严格大于、ge 为大于等于，且 0.5 有效、0.0/0 无效，与参考答案一致；所引证据 E1、E2、E4 均支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1111,
+          "completion_tokens": 97,
+          "total_tokens": 1208,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 983
+        }
+      }
+    }
+  ]
+}
