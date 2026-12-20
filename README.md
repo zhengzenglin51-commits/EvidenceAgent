@@ -84,6 +84,7 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 - **第二评审一致性（2026-12-20）**：`deepseek-reasoner` 用同一 rubric 重判 33 条已作答样本：correct 判定 **33/33 一致**（均 32/33，Cohen's κ=1.0）；citations_support **32/33 一致**——唯一分歧 h023（主审 true、二审 false；两审仍均判 correct=false）。主审 33/33 引用支持不能当作稳定结论。
 - 同 judge 的离线抽取基线（holdout）：回答正确 **11/35 = 31.4%**（among answered 11/31 = 35.5%），拒答 9/15 = 60%，引用支持 24/31 = 77.4%。
 - **LLM-as-judge caveats**：答题和主判都用 `deepseek-chat` 同一 endpoint、temperature 0、每问单次；已加同 rubric 的 `deepseek-reasoner` 第二评审（correct 一致 33/33，引用支持 32/33），但仍是同一 provider、同一作者/AI reference；没有人工逐题复核、第三方独立金标或重复运行一致性指标；`citations_support` 只看被引 excerpt 是否支持关键事实，不评引用是否最优或完整，且只覆盖 33 条作答，不覆盖拒答。
+- **人工抽检表（待填，0/15）**：从 33 条 judged 取 15（h023、h033 强制 + 13 条固定种子随机；含 question / reference / answer / 引用 / 主审+二审决定），人工栏留空。见 [llm_judge_spotcheck_v0.md](docs/reviews/llm_judge_spotcheck_v0.md) / [CSV](docs/reviews/llm_judge_spotcheck_v0.csv)。**尚未人工复核，不能称人工金标**。
 
 完整结果：[answer_deepseek_holdout_v0.md](eval/reports/answer_deepseek_holdout_v0.md) · [第二评审报告](eval/reports/answer_deepseek_holdout_judge2_v0.md) · [answer_extractive_holdout_v0.md](eval/reports/answer_extractive_holdout_v0.md)（同 judge 基线）。**dev 回答层**：34/35 正确（97.1%）、15/15 拒答、35/35 引用支持（[answer_deepseek_v0.md](eval/reports/answer_deepseek_v0.md)）——只用于调试，泛化引用只取 holdout。
 
