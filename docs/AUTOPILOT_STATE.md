@@ -1,14 +1,15 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-20 22:18 +08:00
+updated: 2026-12-20 22:34 +08:00
 
 ## 当前状态
 
-- HEAD: 7af1d1f（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: 6c83cbb（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：cross-encoder top-30 单池重试（22:00）—— 仅 RRF(BM25,BGE) top-30 池（1050 对，`bge-reranker-base`，CE 741.5s / 12.4 min）：**MRR .757、Hit@1 .571、Hit@5 .971、nDCG .787、misses 1** → 比 top-10 CE (.789) 更差、未改善。vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] 含 0。**hybrid_rerank top-30 池仍未做**（不再尝试全双池）。
-- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B：回答层 14/15、二审 14/14 一致。
-- 候选队列 1–11 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、holdout-B 不可回答题/重复、真声重录；人工金标仍没有。
+- 最新：holdout-B 不可回答 5 题（22:30）—— `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005：Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook；40 篇语料词检索 0 命中）；`validate_questions` failures 0；默认单轮 `run_answer_eval --no-judge` → **5/5 拒答**、errors 0、answer tokens 6,918、P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、非盲测、无 judge → 不改主 holdout 15/15。
+- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B 回答层 14/15、二审 14/14 一致；holdout-B 不可回答 5/5 拒答。
+- 上一轮：cross-encoder top-30 单池重试 MRR .757（未改善）；hybrid_rerank top-30 池未做。
+- 候选队列 1–12 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、holdout-B 重复运行、真声重录；人工金标仍没有。
 - Tests: 35 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
@@ -25,7 +26,8 @@ updated: 2026-12-20 22:18 +08:00
 - [x] holdout-B 回答层复评 — 14/15 correct，b014 未作答
 - [x] holdout-B 第二评审 — 14/14 一致（κ=1.0），tokens 12,240
 - [x] cross-encoder top-30 单池重试 — MRR .757，未改善；hybrid_rerank top-30 池未做
-- 建议下一步：真人填 v0.7 抽检表（0/15）；holdout-B 不可回答题/重复运行；真声重录。
+- [x] holdout-B 不可回答 5 题 — 5/5 拒答（errors 0，tokens 6,918）
+- 建议下一步：真人填 v0.7 抽检表（0/15）；holdout-B 重复运行；真声重录。
 
 ## 自动推进日志
 
@@ -43,4 +45,5 @@ updated: 2026-12-20 22:18 +08:00
 - 20:30–20:35 — 第 11 轮：tool-loop 重复运行一致性；commit 2753c78；微信 20:33。
 - 21:00–21:05 — 第 12 轮：holdout-B 回答层 14/15 correct；commit c9260b9；微信 21:02。
 - 21:30–21:34 — 第 13 轮：holdout-B 第二评审 14/14 一致；commit 01d0e3f；微信 21:31。
-- 22:00–22:18 — 第 14 轮：cross-encoder top-30 单池重试。只跑 RRF(BM25,BGE) top-30 池（35×30=1050 对，bge-reranker-base，max_length 512，batch 32）。embedding/池重建 37.96s、CE load 8.24s、CE predict 741.53s（12.4 min），每 query 中位 21232ms。结果：MRR .757、Hit@1 .571、Hit@5 .971、Recall@5 .924、nDCG .787、misses 1 → 比 top-10 CE (.789) 更差，未改善；vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] (5/11/19)，vs RRF before −.0952 CI [−.2095,+.0190]；CI 含 0。hybrid_rerank top-30 池仍未做。报告 `cross_encoder_top30_ab_holdout_v0.md` + 脚本 `run_cross_encoder_top30_ab.py`；更新 README 与旧 cross_encoder_ab 报告；35 pytest passed。commit `7af1d1f` 已 push，`git ls-remote` == HEAD。窗口最小化 → `window.show()` 后台恢复 → 22:15 发微信截图确认 → 切回小瓜瓜 → UIA 最小化。
+- 22:00–22:18 — 第 14 轮：cross-encoder top-30 单池重试（MRR .757，未改善）；commit 7af1d1f；微信 22:15。
+- 22:30–22:34 — 第 15 轮：holdout-B 不可回答 5 题。新文件 `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005）；语料 0 命中；validator failures 0；`run_answer_eval --no-judge` → **5/5 拒答**、errors 0、tokens 6,918、P50/P95 424.4/1203.2ms。无 judge。更新 README/holdout_b_v0.md/AUTOPILOT。35 pytest passed。commit `6c83cbb` 已 push，`git ls-remote` == HEAD。窗口从最小化由 show() 后台恢复 → 22:31 微信已发并截图确认 → 切回小瓜瓜 → UIA 最小化。
