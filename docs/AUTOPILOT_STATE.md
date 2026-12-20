@@ -1,15 +1,15 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-20 23:40 +08:00
+updated: 2026-12-21 00:05 +08:00
 
 ## 当前状态
 
-- HEAD: 02ce46a（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: a8c4b6d（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：cross-encoder hybrid_rerank top-30 池（23:30）—— 补完 top-30 双池的另一半：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1**（vs 同 pool baseline .855，−.1025 CI [−.2175,+.0213]，5/11/19）。**未改善；两个 top-30 池都测完，都 negative**（RRF 池 .757 / hybrid 池 .752）。
-- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答。
-- 候选队列 1–14 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
-- Tests: 35 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
+- 最新：全仓数据一致性回归（00:00，12月21日）—— 新增 `tests/test_docs_consistency.py`（4 tests）：README 的主 holdout 32/35、15/15、33/33、65,906、29,106、延迟；tool loop 34/35、111,125、延迟；holdout-B 14/15、20,067、5/5 拒答；检索 0.855 / 0.842 / 0.914、holdout-B .900 / 1.000、embedding .713 都与 `eval/reports/*.json` 一致；README 39 个相对链接都存在。**pytest 39 passed**（35+4）。
+- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
+- 候选队列 1–15 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
+- Tests: 39 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
 ## 候选队列状态
@@ -24,11 +24,11 @@ updated: 2026-12-20 23:40 +08:00
 - [x] tool-loop 重复运行一致性 — 第 2 次 34/35 与逐题判决 35/35 一致
 - [x] holdout-B 回答层复评 — 14/15 correct，b014 未作答
 - [x] holdout-B 第二评审 — 14/14 一致（κ=1.0），tokens 12,240
-- [x] cross-encoder top-30 单池重试 — RRF 池 MRR .757 未改善；hybrid_rerank 池 23:30 也测完（.752，未改善）
+- [x] cross-encoder top-30 双池 — RRF .757、hybrid .752，均未改善
 - [x] holdout-B 不可回答 5 题 — 5/5 拒答（errors 0，tokens 6,918）
 - [x] holdout-B 回答层重复运行 — 14/15 一致，逐题判决 15/15 一致
-- [x] cross-encoder hybrid_rerank top-30 池 — MRR .752，未改善；双池均 negative
-- 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；或做一次全仓数据一致性回归。
+- [x] 全仓数据一致性回归 — docs consistency 4 tests → 39 passed
+- 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；或做一次 GitHub Actions 最新状态复核。
 
 ## 自动推进日志
 
@@ -49,4 +49,5 @@ updated: 2026-12-20 23:40 +08:00
 - 22:00–22:18 — 第 14 轮：cross-encoder top-30 RRF 池重试（MRR .757，未改善）；commit 7af1d1f；微信 22:15。
 - 22:30–22:34 — 第 15 轮：holdout-B 不可回答 5 题（5/5 拒答）；commit 6c83cbb；微信 22:31。
 - 23:00–23:04 — 第 16 轮：holdout-B 回答层重复运行（14/15 一致，逐题 15/15）；commit 8c93bba；微信 23:01。
-- 23:30–23:40 — 第 17 轮：cross-encoder hybrid_rerank top-30 池。pool=`retriever.search(q,'hybrid_rerank',top_k=30)`（35×30=1050 对，bge-reranker-base，CPU）：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1**；vs 同 pool baseline .855，−.1025 CI [−.2175,+.0213]，5/11/19. 时间：pool build 0.27s、CE load 6.42s、CE predict 287.96s、每 query 中位 8.38s。补完 top-30 双池（RRF 池 .757 + hybrid 池 .752），都 negative。更新 README/两旧报告/AUTOPILOT；35 pytest passed。commit `02ce46a` 已 push，`git ls-remote` == HEAD。窗口从最小化 `show()` → 23:37 微信已发截图确认 → 切回小瓜瓜 → UIA 最小化。
+- 23:30–23:40 — 第 17 轮：cross-encoder hybrid_rerank top-30 池（MRR .752，未改善；双池完结）；commit 02ce46a；微信 23:37。
+- 2026-12-21 00:00–00:05 — 第 18 轮：全仓数据一致性回归。新增 `tests/test_docs_consistency.py`（4 tests：默认 holdout、tool loop + holdout-B 回答/不可回答、检索/embedding 数字、README 39 个相对链接）；pytest **39 passed**。更新 README 的测试计数（35→39）和 AUTOPILOT 保护清单 39 pytest。commit `a8c4b6d` 已 push，`git ls-remote` == HEAD。窗口最小化→show()→00:01 微信已发并截图确认→切回小瓜瓜→UIA 最小化。
