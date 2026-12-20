@@ -1,12 +1,12 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-21 02:35 +08:00
+updated: 2026-12-21 03:05 +08:00
 
 ## 当前状态
 
-- HEAD: 6282ad2（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: fec05f1（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：轻量验证轮（02:30）—— 候选队列 1–19 全部完成，**没有新的可验证候选，本轮未改代码**。重跑 pytest **42 passed**；最新 CI run **50660355144**（head `6282ad2`）success，上一轮 run 50660273079（`e8ff8e3`）也 success。
+- 最新：连续第 2 轮无新候选（03:00）—— 候选队列 1–19 全部完成，**没有新的可验证候选，本轮未改代码**；建议：可暂停该 30 分钟调度或给新方向。轻量验证 pytest **42 passed**；最新 CI run **50663548630**（head `fec05f1`）success。需人工：真人填 v0.7 抽检表（0/15）、真声重录。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
 - 候选队列 1–19 全部 [x]。仍未做/待人工：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
 - Tests: 42 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
@@ -61,3 +61,4 @@ updated: 2026-12-21 02:35 +08:00
 - 2026-12-21 01:30–01:35 — 第 21 轮：修 `summarize_answer_rows` 零分母 rate 0→None；3 报告 metrics 同步；新增测试 → 40 passed；commit 7cd5634 / 28cf950；微信 01:31。
 - 2026-12-21 02:00–02:04 — 第 22 轮：仓库卫生回归；42 passed；commit e8ff8e3 / 6282ad2；微信 02:01。
 - 2026-12-21 02:30–02:35 — 第 23 轮：轻量验证。候选队列 1–19 全部完成、无新可验证候选；未改代码。重跑 pytest 42 passed；CI 最新 run 50660355144（6282ad2）success。只写 state；微信 02:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-21 03:00–03:05 — 第 24 轮：连续第 2 轮无新候选（非技术故障）。未改代码；pytest 42 passed；CI 最新 run 50663548630（fec05f1）success。汇报中建议可暂停 30 分钟调度或给新方向，仍需人工填抽检表 0/15 / 真声重录。只写 state；微信 03:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
