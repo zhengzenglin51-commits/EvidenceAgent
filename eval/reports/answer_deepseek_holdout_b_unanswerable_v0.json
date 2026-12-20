@@ -11,7 +11,7 @@
     "n_answerable": 0,
     "n_unanswerable": 5,
     "answerable_answered": 0,
-    "answerable_answered_rate": 0,
+    "answerable_answered_rate": null,
     "unanswerable_refused": 5,
     "unanswerable_refusal_rate": 1.0,
     "answer_correct_count": null,

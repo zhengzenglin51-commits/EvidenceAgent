@@ -44,3 +44,18 @@ def test_summarize_answer_rows():
     assert m["unanswerable_refused"] == 1
     assert m["total_answer_tokens"] == 300
     assert m["total_judge_tokens"] == 40
+
+
+def test_summarize_answer_rows_zero_denominator_rates_are_none():
+    unans_only = [{"answerable": False, "answered": False, "latency_ms": 5, "model_usage": {}}]
+    m = summarize_answer_rows(unans_only)
+    assert m["answerable_answered_rate"] is None
+    assert m["unanswerable_refusal_rate"] == 1.0
+
+    ans_only = [{
+        "answerable": True, "answered": True, "latency_ms": 5, "model_usage": {},
+        "judge": {"correct": True, "citations_support": True, "usage": {"total_tokens": 2}},
+    }]
+    m2 = summarize_answer_rows(ans_only)
+    assert m2["answerable_answered_rate"] == 1.0
+    assert m2["unanswerable_refusal_rate"] is None

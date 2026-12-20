@@ -94,9 +94,9 @@ def summarize_answer_rows(rows: list[dict]) -> dict:
     metrics = {
         "n_total": len(rows), "n_answerable": len(ans), "n_unanswerable": len(unans),
         "answerable_answered": len(answered_ans),
-        "answerable_answered_rate": round(len(answered_ans) / len(ans), 4) if ans else 0,
+        "answerable_answered_rate": round(len(answered_ans) / len(ans), 4) if ans else None,
         "unanswerable_refused": sum(1 for r in unans if r.get("answered") is False),
-        "unanswerable_refusal_rate": round(sum(1 for r in unans if r.get("answered") is False) / len(unans), 4) if unans else 0,
+        "unanswerable_refusal_rate": round(sum(1 for r in unans if r.get("answered") is False) / len(unans), 4) if unans else None,
         "answer_correct_count": correct if judged else None,
         "answer_accuracy_all_answerable": round(correct / len(ans), 4) if judged and ans else None,
         "answer_accuracy_among_answered": round(correct / len(answered_ans), 4) if judged and answered_ans else None,

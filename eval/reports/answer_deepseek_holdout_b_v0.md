@@ -10,7 +10,7 @@ generated_at: 2026-12-20T13:00:54.348734+00:00
 | answerable_answered | 14 |
 | answerable_answered_rate | 0.9333 |
 | unanswerable_refused | 0 |
-| unanswerable_refusal_rate | 0 |
+| unanswerable_refusal_rate | None |
 | answer_correct_count | 14 |
 | answer_accuracy_all_answerable | 0.9333 |
 | answer_accuracy_among_answered | 1.0 |

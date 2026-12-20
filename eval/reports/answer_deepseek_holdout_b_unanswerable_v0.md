@@ -8,7 +8,7 @@ generated_at: 2026-12-20T14:30:38.815063+00:00
 | n_answerable | 0 |
 | n_unanswerable | 5 |
 | answerable_answered | 0 |
-| answerable_answered_rate | 0 |
+| answerable_answered_rate | None |
 | unanswerable_refused | 5 |
 | unanswerable_refusal_rate | 1.0 |
 | answer_correct_count | None |
