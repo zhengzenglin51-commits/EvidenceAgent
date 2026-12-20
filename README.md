@@ -1,5 +1,7 @@
 # EvidenceAgent
 
+[![tests](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/workflows/tests.yml/badge.svg)](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/workflows/tests.yml)
+
 > **GitHub 仓库**：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
 > **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v2.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v2.pdf)
 > **3 分钟演示**：[观看 EvidenceAgent 演示视频](docs/demo/EvidenceAgent_3min_demo.mp4)（1280×720 · 约 3:05 · 中文合成旁白与字幕）
@@ -25,7 +27,7 @@
  - **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。首次实测（holdout 32/35→34/35 correct，引用支持 33/33→34/35，answer tokens +68.6%；第二评审 35/35 一致；单次、不显著）见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **两种回答模式**：`extractive` 离线抽取基线（无需 Key，可复现）；`deepseek` JSON 生成 + 引用编号校验（需要 Key）。
 - **可演示界面**：EvidenceAgent Console（默认 `serve` 端口 8000；本次运行截图临时用 8765），支持 SSE 阶段事件、证据卡片、引用点击、执行轨迹。
-- **GitHub Actions 测试（2026-12-20）**：`.github/workflows/tests.yml` 在 push / PR 时跑 Python 3.12 → `pip install -e ".[dev]"` → `python -m evidence_agent.cli build`（`chunks.jsonl` 不入库，从 pinned 语料重建 468 chunks）→ `python -m pytest -q`。本地已按同步骤模拟（重建 hash 一致、34 passed）。
+- **GitHub Actions 测试（2026-12-20）**：`.github/workflows/tests.yml` 在 push / PR 时跑 Python 3.12 → `pip install -e ".[dev]"` → `python -m evidence_agent.cli build`（`chunks.jsonl` 不入库，从 pinned 语料重建 468 chunks）→ `python -m pytest -q`。本地已按同步骤模拟（重建 hash 一致、34 passed）；首次 GitHub Actions 运行 **success**（[run 50613687245](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/runs/50613687245)，2026-12-20，commit `9d028bd`，install / rebuild / pytest 步骤都 success）。
 
 ![EvidenceAgent 回答页](docs/screenshots/answer-deepseek-v0.png)
 

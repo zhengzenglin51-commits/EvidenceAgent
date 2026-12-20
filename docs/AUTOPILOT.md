@@ -47,7 +47,7 @@
 2. [x] **真实 embedding / cross-encoder A/B**：17:00 embedding（BAAI/bge-small-zh-v1.5）：embedding-only Hit@5 1.000 / MRR .713 < hybrid_rerank .855；探索性 RRF(BM25,BGE) Hit@5 1.000 / MRR .852 / nDCG .864（CI 含 0）。17:30 cross-encoder（bge-reranker-base，**缩减协议：只重排 RRF top-10**）：MRR .789、Hit@1 .629、Hit@5 .971 → **无改善**；top-30 双池尝试 CPU >11 分钟无数字已终止。报告 `embedding_ab_holdout_v0.md` / `cross_encoder_ab_holdout_v0.md`。未调参、未改默认。
 3. [x] **LLM judge 复核**：2026-12-20 18:00 轮次 —— 可人工填抽检表已生成：`docs/reviews/llm_judge_spotcheck_v0.{md,csv}`。15/33 judged（强制 h023、h033 + `random.Random(20261220).sample(31,13)` → h001,h003,h004,h009,h011,h013,h014,h020,h021,h022,h030,h032,h035），含 question / reference / answer / 引用 excerpt / 主审+二审决定；**人工栏 0/15 已填，未做人工复核，不能称人工金标**；h023、h033 分歧已记录。生成脚本 `scripts/build_llm_judge_spotcheck.py`。
 4. [ ] **扩 holdout**：新写一批独立题（不要用已有 dev/holdout 调参），程序校验 quote 可映射 gold，落盘并复评。
-5. [ ] **GitHub CI / 工程卫生**：尽量加一个真实可跑的测试 workflow 或可复现检查；不能验证的不要添加假徽章。
+5. [x] **GitHub CI / 工程卫生**：2026-12-20 18:30 轮次 —— 新增 `.github/workflows/tests.yml`（push/PR：Python 3.12 → pip install -e ".[dev]" → python -m evidence_agent.cli build → python -m pytest -q）。**首次 Actions 运行 success**（run 50613687245，commit 9d028bd；install / rebuild chunks / pytest 步骤都 success）。本地先模拟：删除 chunks.jsonl 后 build 哈希一致 + 34 passed。README 已加 badge（有真实 run 支撑）。
 6. [ ] **作品集/手册小修**：把最新第二评审、v2 链接、失败归因同步到任何仍有过时说法的地方；每改 PDF 都核对页数与文本。
 7. [ ] **成本/延迟记录**：报告回答层 token 均值/成本口径；不编价格，只写 token。
 
@@ -60,4 +60,5 @@
 - v0.5 embedding A/B（holdout，单次）：BGE-small-zh embedding-only Hit@5 35/35、MRR@10 .713 < hybrid_rerank .855；RRF(BM25,BGE) MRR .852（CI 含 0）、Hit@5 35/35、nDCG .864；不得声称显著优于现行。
 - v0.6 cross-encoder（holdout，缩减 top-10）：bge-reranker-base 重排 RRF(BM25,BGE) top-10 → MRR .789（低于前值 .852 / 现行 .855）、Hit@1 .629、Hit@5 .971 → **未改善**；top-30 双池尝试无数字被终止。不得声称 cross-encoder 有提升。
 - v0.7 人工抽检表（2026-12-20）：`docs/reviews/llm_judge_spotcheck_v0.{md,csv}`，15/33 judged（h023、h033 + 13 random seed 20261220）；**人工栏 0/15，未人工复核，不得称人工金标**；填完并 commit 前不报人工结论。
+- v0.8 CI（2026-12-20）：GitHub Actions `tests` 首次运行 success（run 50613687245，commit 9d028bd）；workflow 先重建 chunks 再 pytest；本地模拟 34 passed。badge 有真实 run 支撑。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。
