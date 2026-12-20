@@ -146,7 +146,7 @@ tr.best td{background:#eaf4d8;font-weight:700;color:#153d2c}
       <div><b>100</b><span>道 dev + holdout 题</span></div>
       <div><b>27</b><span>项自动测试</span></div>
     </div>
-    <div class="cover-meta"><div><span class="who">郑增林</span><br><span class="muted">AI Agent 开发工程师 · 大模型应用开发</span></div><div style="text-align:right"><span class="muted">作品集 · 项目复盘 · 面试展示</span><br><span class="muted">zhengzenglin51@gmail.com</span></div></div>
+    <div class="cover-meta"><div><span class="who">郑增林</span><br><span class="muted">AI Agent 开发工程师 · 大模型应用开发</span></div><div style="text-align:right"><span class="muted">作品集 · 项目复盘 · 面试展示</span><br><span class="muted">zhengzenglin51@gmail.com<br><span style="font-size:7.6pt">github.com/zhengzenglin51-commits/EvidenceAgent</span></span></div></div>
   </div>
   <div class="footer dark"><span>EVIDENCEAGENT · v0.3</span><span>01 / 11</span></div>
 </section>
@@ -160,7 +160,7 @@ tr.best td{background:#eaf4d8;font-weight:700;color:#153d2c}
     <div class="stat"><b>468</b><div class="label">个证据块</div><small>来自 40 篇固定版本教程；展开 233 处 docs_src include。</small></div>
     <div class="stat"><b>91.4%</b><div class="label">LLM judge 判为正确</div><small>holdout 32/35 可回答题；2 条拒答计错，不是人工金标。</small></div>
     <div class="stat"><b>15/15</b><div class="label">不可回答题全部拒答</div><small>holdout 的 15 道不可回答题，answered=false。</small></div>
-    <div class="stat"><b>33/33</b><div class="label">作答引用支持</div><small>33 条作答的被引 excerpt 均获 judge 支持；是 LLM 判读，不是人工核验。</small></div>
+    <div class="stat"><b>33/33</b><div class="label">作答引用支持</div><small>主 judge 33/33；deepseek-reasoner 二审 32/33（h023 分歧）。不是人工金标。</small></div>
   </div>
   <div class="eyeline"><span class="strong">三个真实发现</span><span>不是“我的方法最好”，而是把测量结果留下</span></div>
   <div class="split3" style="margin-top:3.5mm">
@@ -338,7 +338,7 @@ Field 可以为模型属性声明更多校验和元数据……
     <div class="metric"><b>91.4%</b><span>回答正确 · all answerable</span><small>32/35；2 条拒答计错</small></div>
     <div class="metric"><b>97.0%</b><span>回答正确 · among answered</span><small>32/33；judge 的 33 条作答</small></div>
     <div class="metric"><b>15/15</b><span>不可回答题拒答</span><small>100%；answered=false</small></div>
-    <div class="metric"><b>33/33</b><span>被引证据支持</span><small>100%；仅 33 条作答样本</small></div>
+    <div class="metric"><b>33/33</b><span>被引证据支持</span><small>主 judge 100%；二审 32/33</small></div>
   </div>
   <div class="split" style="gap:9mm">
     <div>
@@ -348,6 +348,7 @@ Field 可以为模型属性声明更多校验和元数据……
         <li>DeepSeek 逐题作答 → 同一个 <span class="codeinline">deepseek-chat</span> 按固定 rubric 对照 <span class="codeinline">reference_answer</span> + 被引 excerpt 判 <b>correct / citations_support</b>。</li>
         <li>“正确答案”是作者/AI 写的参考，不是客观真值；这是 <b>LLM-as-judge</b>，不是人工金标。</li>
         <li>Wilson 95% CI：32/35 ≈ <b>77.6–97.0%</b>；15/15 拒答 ≈ <b>79.6–100%</b>；n 很小。</li>
+        <li><b>第二评审：</b>deepseek-reasoner 同 rubric 重判 33 条：correct 一致 33/33（均 32/33，κ=1.0）；引用支持 32/33 一致 — 唯一分歧 h023（主 judge true，二审 false；两审均判 correct=false）。</li>
         <li>延迟 P50/P95 = <b>786.6 / 1549.0 ms</b>；answer tokens 65,906，judge tokens 29,106。</li>
       </ul>
     </div>
@@ -371,7 +372,7 @@ Field 可以为模型属性声明更多校验和元数据……
     <div class="card" style="border-top:2.5mm solid #d9a84a;padding:3.5mm"><div class="tiny">h023 · top-5 未命中</div><h3 style="font-size:10.1pt;margin-top:1.5mm">路径参数可选？</h3><p class="small">参考：路径参数总是必需。模型先说“不能”又说“无法确认”，judge 判为不完整/错误。</p></div>
   </div>
   <div class="callout" style="margin-top:4mm"><strong>关键事实：</strong>检索 top-5 命中的 32 道可回答题，<b>32/32 judged correct</b>。所以当前瓶颈首先是检索，不是生成。这个归因直接决定下一步投资方向。</div>
-  <div class="footer"><span>05 / 回答层评测</span><span>caveat：同模型 judge、单次、无人工逐题复核</span></div>
+  <div class="footer"><span>05 / 回答层评测</span><span>caveat：同模型主 judge + 同 rubric 二审；仍无人工金标</span></div>
 </section>
 
 <section class="page">
@@ -427,7 +428,7 @@ scripts/run_answer_eval.py --questions ... \
       <h3>还不够（已知边界）</h3>
       <ul class="list compact">
         <li>holdout 只有 35 道可回答题；Wilson 95% CI 约 77.6–97.0%，点估计不稳定。</li>
-        <li>答题与判题都是同一个 deepseek-chat，temperature 0、每问单次；没有人工逐题复核、第二评委或一致性指标。</li>
+        <li>主 judge 与作答同一 deepseek-chat；只有同 rubric 的 deepseek-reasoner 二审（correct 一致 33/33；引用支持 32/33）。仍无人工逐题复核或独立第三方金标。</li>
         <li>reference_answer 是作者/AI 初稿；citation_support 只看 excerpt，不评引用最优/完整。</li>
         <li>只覆盖 40 篇中文 tutorial；没有真实用户，也不是生产系统。</li>
         <li>没有真正的 Agent 自主规划 / 动态 tool-use 循环；当前是固定 RAG 工作流。</li>
@@ -441,7 +442,7 @@ scripts/run_answer_eval.py --questions ... \
     <div class="card"><h3>不先换更大模型</h3><p class="small">3 个失败都是检索没找到 gold。先修检索与证据，再谈模型。</p></div>
     <div class="card"><h3>不先加长期记忆</h3><p class="small">单轮问答的价值还没被证明；记忆会引入新的写错、隐私与评测问题。</p></div>
   </div>
-  <div class="callout" style="margin-top:5mm"><strong>下一步（按优先级）：</strong>① 人工抽检 20 条 judge + 补第二评委；② 换真实 embedding / cross-encoder 做 A/B；③ 做一个有界 tool loop（搜索 / 读证据 / 再搜，max steps）；④ 扩 holdout 题量；⑤ 3 分钟演示视频 + 公开发布。每一项都要有 before/after 评测。</div>
+  <div class="callout" style="margin-top:5mm"><strong>已完成：</strong>github 公开仓库、3 分钟演示、简历链接、同 rubric 的 deepseek-reasoner 二审（correct 一致 33/33；引用支持 32/33）。<strong>下一步：</strong>① 人工抽检 20 条 judge；② 换真实 embedding / cross-encoder 做 A/B；③ 有界 tool loop；④ 扩 holdout；⑤ 真声重录。每一项都要有 before/after 评测。</div>
   <div class="footer"><span>07 / 复盘</span><span>先保留负面证据，再谈“优化”</span></div>
 </section>
 
@@ -457,7 +458,7 @@ scripts/run_answer_eval.py --questions ... \
       <tbody>
         <tr><td>LLM API / Prompt / 结构化输出</td><td>DeepSeek JSON、sufficient、citation 编号校验、错误 JSON 负例测试</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
         <tr><td>RAG / 检索工程</td><td>chunk 策略、BM25 / 向量 / RRF / 重排、gold 映射、四路 A/B</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
-        <tr><td>评测 / 数据分析</td><td>dev / holdout、bootstrap CI、失败归因、LLM-judge caveat</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
+        <tr><td>评测 / 数据分析</td><td>dev / holdout、bootstrap CI、失败归因、LLM-judge caveat、第二评审</td><td class="numcell"><span class="dotlvl">●●●</span></td></tr>
         <tr><td>后端 / 交付可复现</td><td>FastAPI、SSE 阶段事件、trace、27 tests、CLI、报告 JSON</td><td class="numcell"><span class="dotlvl">●●</span><span class="dotlvl off">○</span></td></tr>
         <tr><td>Agent 工作流 / 工具治理</td><td>EvidenceAgent 是固定流程；工具调用与拦截主要在企业经历，不在本级作品集</td><td class="numcell"><span class="dotlvl">●●</span><span class="dotlvl off">○</span></td></tr>
         <tr><td>自主规划 / 动态工具循环</td><td>未实现：没有 ReAct / plan-execute loop</td><td class="numcell"><span class="dotlvl off">○○○</span></td></tr>
@@ -465,10 +466,10 @@ scripts/run_answer_eval.py --questions ... \
       </tbody>
     </table>
   </div>
-  <div class="eyeline" style="margin-top:4mm"><span class="strong">接下来 30 天 — 只做能把证据变强的事</span><span>每天约 2 小时</span></div>
+  <div class="eyeline" style="margin-top:4mm"><span class="strong">Week 1 已上线 — 接下来只做能把证据变强的事</span><span>每天约 2 小时</span></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.8mm;margin-top:3mm">
-    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 1</div><h3 style="font-size:10.3pt;margin-top:1mm">发布</h3><p class="small">GitHub 公开 repo；确认 .env/.venv 未入库；README 首屏放 one-pager；简历补链接。</p></div>
-    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 2</div><h3 style="font-size:10.3pt;margin-top:1mm">补证据</h3><p class="small">人工抽检 20 条 judge；记录改判率；可加第二 judge；重跑 holdout，更新报告。</p></div>
+    <div class="card" style="padding:3.5mm;border-top:2.5mm solid #b9e15d"><div class="tiny">DONE · 2026-12-20</div><h3 style="font-size:10.3pt;margin-top:1mm">已公开</h3><p class="small">GitHub 公开 repo、README、3 分钟演示、简历 GitHub 链接；.env/.venv 未入库。</p></div>
+    <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 2</div><h3 style="font-size:10.3pt;margin-top:1mm">补证据</h3><p class="small">人工抽检 20 条 judge；记录改判率；重跑 holdout，更新报告。</p></div>
     <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 3</div><h3 style="font-size:10.3pt;margin-top:1mm">补 Agent loop</h3><p class="small">把 search_docs 等做成有限工具循环：max steps、超时、trace、失败兜底，再评。</p></div>
     <div class="card" style="padding:3.5mm"><div class="tiny">WEEK 4</div><h3 style="font-size:10.3pt;margin-top:1mm">呈现</h3><p class="small">录 3 分钟 demo；按面试 30 问做 2 次口述；拿作品集做模拟面。</p></div>
   </div>
@@ -488,7 +489,7 @@ scripts/run_answer_eval.py --questions ... \
         <li><b>L1 · 项目 dossier：</b>本 PDF 3–9 页。讲清楚问题、架构、评测、工程与边界。</li>
         <li><b>L2 · 可验证：</b>GitHub 仓库 + README + 原始评测 JSON + 3 分钟视频。</li>
       </ul>
-      <div class="callout" style="margin-top:3mm"><strong>现在就差三件：</strong>① 把本地 Git 推到 GitHub（现在只有本地 commit）；② 录 3 分钟 demo；③ 简历里放上链接。没有链接，作品集就还是“听你说”。</div>
+      <div class="callout" style="margin-top:3mm"><strong>已上线（2026-12-20）：</strong>GitHub 公开仓库、3 分钟演示、简历 GitHub 链接。<strong>下一步：</strong>人工抽检；真嵌入/重排 A/B；有界 tool loop；真声重录。第二评审已完成（correct 一致 33/33）。</div>
     </div>
     <div>
       <h3>作品集主页 / README 首屏</h3>
@@ -512,7 +513,7 @@ scripts/run_answer_eval.py --questions ... \
     <div><h3>必须说</h3><div class="ticks"><div>• “91.4% 是 LLM-as-judge 判为正确，32/35 的分母；2 条拒答计错。”</div><div>• “97.0% 是 among answered 32/33，不能当总体准确率。”</div><div>• “BM25 很强；重排只高 0.013，CI 包含 0，不称显著更好。”</div><div>• “我的主项目是固定 RAG 工作流，不是自主规划 Agent。”</div></div></div>
     <div><h3>不要这样说</h3><div class="ticks"><div>× “准确率 97%。” —— 分母不对。</div><div>× “多 Agent / 自适应规划。” —— 没做。</div><div>× “RAG 解决了幻觉。” —— 不能保证。</div><div>× “生产级系统。” —— 没有用户、监控、权限。</div></div></div>
   </div>
-  <div class="callout" style="margin-top:4mm"><strong>给招聘方的 3 行信息：</strong>郑增林 · AI Agent 开发工程师（深圳）｜EvidenceAgent：FastAPI 中文文档 RAG 问答；holdout 32/35 LLM judge 正确、15/15 拒答｜[GitHub 链接] · [3 分钟演示]</div>
+  <div class="callout" style="margin-top:4mm"><strong>给招聘方的 3 行信息：</strong>郑增林 · AI Agent 开发工程师（深圳）｜EvidenceAgent：FastAPI 中文文档 RAG 问答；holdout 32/35 LLM judge 正确、15/15 拒答｜<a href="https://github.com/zhengzenglin51-commits/EvidenceAgent">GitHub ↗</a> · <a href="https://github.com/zhengzenglin51-commits/EvidenceAgent/blob/main/docs/demo/EvidenceAgent_3min_demo.mp4">3 分钟演示 ↗</a></div>
   <div class="footer"><span>09 / 如何展示</span><span>材料：本 PDF + 面试问答手册 + README</span></div>
 </section>
 </body>

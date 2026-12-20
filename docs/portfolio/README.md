@@ -7,8 +7,8 @@
 
 ## 文件
 
-- `EvidenceAgent_作品集_郑增林_v1.pdf` — 11 页作品集：一页 brief、问题定义、架构、检索、回答与引用、回答层评测、工程化、复盘、能力对照、30 天计划、展示方式。
-- `Agent开发工程师_面试问答手册_郑增林_v1.pdf` — 10 页（封面 + 9 页正文）：数字速记、28 道问题（项目深挖 / LLM / RAG / Tool Calling / 工程 / 评测 / 系统设计 / 行为面）、7 天练习清单、最容易被追问的 10 个点。
+- `EvidenceAgent_作品集_郑增林_v2.pdf` — 11 页作品集（2026-12-20 更新）：一页 brief、问题定义、架构、检索、回答与引用、回答层评测、工程化、复盘、能力对照、30 天计划、展示方式。v2 加入真实 GitHub / 视频链接、发布完成状态与第二评审 caveat。v1 仅留在 Git 历史。
+- `Agent开发工程师_面试问答手册_郑增林_v2.pdf` — 10 页（封面 + 9 页正文）：数字速记、28 道问题（项目深挖 / LLM / RAG / Tool Calling / 工程 / 评测 / 系统设计 / 行为面）、7 天练习清单、最容易被追问的 10 个点。v2 加入第二评审结果（correct 一致 33/33；引用支持 32/33）并更新旧 caveat。
 - `portfolio.html` — 作品集的可编辑 HTML 源。
 - `INTERVIEW_QA.md` / `INTERVIEW_QA.html` — 面试问答手册的 Markdown 源 / 排版 HTML。
 
@@ -27,6 +27,11 @@
 
 ## 当前就绪度
 
-- 已完成：作品集 PDF、面试问答手册、GitHub 公开仓库（代码、评测、作品集）、EvidenceAgent v0.3 评测，以及 [3 分钟演示视频](../../docs/demo/EvidenceAgent_3min_demo.mp4)。
-- 还没完成（最重要）：按第 10 页的 30 天计划补人工抽检与 tool loop；视频 v1 用系统中文 TTS 旁白，可后续用真声重录。
+- 已完成：作品集 v2、面试问答手册、GitHub 公开仓库（代码、评测、作品集）、EvidenceAgent v0.3 评测、[3 分钟演示视频](../../docs/demo/EvidenceAgent_3min_demo.mp4)、简历 GitHub 链接，以及 `deepseek-reasoner` 同 rubric 第二评审（correct 一致 33/33；引用支持 32/33）。
+- 还没做：按第 10 页计划补人工抽检、真实 embedding / cross-encoder 的 A/B、有界 tool loop、扩 holdout 题量。视频 v1 用系统中文 TTS 旁白，可后续用真声重录。
 - 没有真实用户、没有生产监控；不要把项目说成“生产级自主 Agent”。
+
+## 更新记录
+
+- `v2`（2026-12-20）：写入 GitHub 与演示链接、发布状态；加入第二评审（`eval/reports/answer_deepseek_holdout_judge2_v0.md`）与引用支持 32/33 的 caveat。
+- `v1`（2026-12-19）：首次随作品集和面试问答手册交付（已发送微信文件传输助手）。

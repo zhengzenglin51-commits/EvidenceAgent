@@ -1,7 +1,7 @@
 # EvidenceAgent
 
 > **GitHub 仓库**：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
-> **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v1.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v1.pdf)
+> **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v2.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v2.pdf)
 > **3 分钟演示**：[观看 EvidenceAgent 演示视频](docs/demo/EvidenceAgent_3min_demo.mp4)（1280×720 · 约 3:05 · 中文合成旁白与字幕）
 
 **每个答案，都有证据。** 一个面向 FastAPI 官方中文教程的可验证 RAG 知识库 Agent：先检索证据，再组织回答；引用可点回原文，证据不足就拒答。
@@ -59,7 +59,7 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 
 ### 回答层 · DeepSeek holdout（LLM-as-judge，非人工金标）
 
-配置本地 Key 后，`deepseek-chat` 对 holdout 逐题作答，再由同一个 `deepseek-chat` 按固定 rubric 判分（对照作者参考答案 + 被引 excerpt）。
+配置本地 Key 后，`deepseek-chat` 对 holdout 逐题作答，再由同一个 `deepseek-chat` 按固定 rubric 判分（对照作者参考答案 + 被引 excerpt）。另用 `deepseek-reasoner` 按同一 rubric 复判 33 条已作答样本，作为第二评审。
 
 | 指标 | 结果 |
 |---|---:|
@@ -67,17 +67,18 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 | 回答正确（按 35 道可回答题；2 条拒答计错） | **32/35 = 91.4%** |
 | 回答正确（已作答的 33 条中） | 32/33 = 97.0% |
 | 不可回答题拒答 | **15/15 = 100%** |
-| 被引证据支持率（33 条已作答） | **33/33 = 100%** |
+| 被引证据支持率（33 条已作答） | **33/33 = 100%**（主 judge；第二评审 32/33） |
 | 回答延迟 P50 / P95（含检索与模型请求） | 786.6 / 1549.0 ms |
 | answer tokens / judge tokens | 65,906 / 29,106 |
 
 - **失败全部与检索有关**：3 道 top-5 未命中 gold 的可回答题正是全部失败（h007、h017 被模型拒答；h023 被 judge 判为不完整/错误）。检索 top-5 命中的 32 道可回答题：**32/32 judged correct**。
 - Wilson 95% CI：32/35 ≈ 77.6–97.0%；33/33 引用支持 ≈ 89.6–100%；15/15 拒答 ≈ 79.6–100%。n 很小，点估计不能当稳定能力。
 - 独立只读复核通读 33 条 judged：31 条无争议；边界偏宽的 h033（漏 SSE 事件内部格式）严格可降为 31/33 ≈ 88.6%；未发现明确错判。
+- **第二评审一致性（2026-12-20）**：`deepseek-reasoner` 用同一 rubric 重判 33 条已作答样本：correct 判定 **33/33 一致**（均 32/33，Cohen's κ=1.0）；citations_support **32/33 一致**——唯一分歧 h023（主审 true、二审 false；两审仍均判 correct=false）。主审 33/33 引用支持不能当作稳定结论。
 - 同 judge 的离线抽取基线（holdout）：回答正确 **11/35 = 31.4%**（among answered 11/31 = 35.5%），拒答 9/15 = 60%，引用支持 24/31 = 77.4%。
-- **LLM-as-judge caveats**：答题和判题都用 `deepseek-chat` 同一 endpoint、temperature 0、每问单次；没有人工逐题复核/第二评委/一致性指标；reference_answer 是作者/AI 初稿；`citations_support` 只看被引 excerpt 是否支持关键事实，不评引用是否最优或完整，且只覆盖 33 条作答，不覆盖拒答。
+- **LLM-as-judge caveats**：答题和主判都用 `deepseek-chat` 同一 endpoint、temperature 0、每问单次；已加同 rubric 的 `deepseek-reasoner` 第二评审（correct 一致 33/33，引用支持 32/33），但仍是同一 provider、同一作者/AI reference；没有人工逐题复核、第三方独立金标或重复运行一致性指标；`citations_support` 只看被引 excerpt 是否支持关键事实，不评引用是否最优或完整，且只覆盖 33 条作答，不覆盖拒答。
 
-完整结果：[answer_deepseek_holdout_v0.md](eval/reports/answer_deepseek_holdout_v0.md) · [answer_extractive_holdout_v0.md](eval/reports/answer_extractive_holdout_v0.md)（同 judge 基线）。**dev 回答层**：34/35 正确（97.1%）、15/15 拒答、35/35 引用支持（[answer_deepseek_v0.md](eval/reports/answer_deepseek_v0.md)）——只用于调试，泛化引用只取 holdout。
+完整结果：[answer_deepseek_holdout_v0.md](eval/reports/answer_deepseek_holdout_v0.md) · [第二评审报告](eval/reports/answer_deepseek_holdout_judge2_v0.md) · [answer_extractive_holdout_v0.md](eval/reports/answer_extractive_holdout_v0.md)（同 judge 基线）。**dev 回答层**：34/35 正确（97.1%）、15/15 拒答、35/35 引用支持（[answer_deepseek_v0.md](eval/reports/answer_deepseek_v0.md)）——只用于调试，泛化引用只取 holdout。
 
 ### 检索层 · holdout 主结果（35 道可回答题）
 
@@ -155,7 +156,8 @@ evidence-agent/
   eval/test_questions.v0.jsonl  # 独立 holdout 50 题（未用于调参）
   eval/reports/                 # 检索 + 回答评测 JSON/Markdown（dev + holdout）
   scripts/run_answer_eval.py    # 回答层评测命令入口
-  docs/                         # 架构、Day1/2/3 记录、演示脚本、简历草稿
+  scripts/run_second_judge.py   # deepseek-reasoner 同 rubric 第二评审
+  docs/                         # 架构、Day1–4 记录、演示脚本、作品集、简历草稿
   tests/                        # 27 tests
 ```
 
@@ -167,7 +169,9 @@ evidence-agent/
 
 **Day 3 已完成：** 配置本地 Key → 真实 `deepseek-chat` 跑完 dev + holdout 回答层评测 → 同 judge 离线基线对比 → Wilson CI / 失败归因 → 独立只读复核 33 条 judged → 把真实回答层指标写进简历 v5（仍 1 页）。
 
-**还能继续做（非本 goal 阻塞）：** 人工逐题复核 LLM judge；补第二评委/一致性；录制 3 分钟演示视频；扩充 held-out 测试集。
+**2026-12-20 已发布：** GitHub 公开仓库 <https://github.com/zhengzenglin51-commits/EvidenceAgent>；3 分钟演示视频；简历 v5 的 GitHub 链接；作品集 v2 + 第二评审（deepseek-reasoner，同 rubric）。
+
+**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；有界 tool loop；扩充 held-out 题量；真声重录演示。
 
 ## 局限
 
@@ -175,10 +179,10 @@ evidence-agent/
 - 检索延迟是单机、暖机后、每条问题 3 次进程内 `search` 的中位数；不含索引构建（约 1.5 s）、回答时间、网络或 UI。P50/P95 会随运行波动。
 - 两套各 50 题均由 AI 起草并程序校验 quote 可命中；holdout 未用于调参，但尚未经过人工复核。
 - 当前代表性数字是 **holdout**：检索 Hit@5 0.914、rerank MRR@10 0.855（CI 含 0）；回答正确 32/35（LLM-as-judge）。dev（Hit@5 1.000、回答 34/35）更乐观，不引用它作为泛化成绩。
-- 回答层数字来自同模型 LLM-as-judge，没有人工逐题复核、第二评委或多次运行一致性检验；h033 是边界偏宽，严格可降为 31/33（88.6%）。
+- 回答层主判为同模型 LLM-as-judge；已做同 rubric 的 `deepseek-reasoner` 第二评审（correct 一致 33/33；引用支持 32/33 一致）。但仍无人工逐题复核、第三方金标或重复运行一致性检验；h033 是边界偏宽，严格可降为 31/33（88.6%）。
 - 语料只覆盖 FastAPI 中文 tutorial 的 40 篇，不含 advanced/reference/dependencies 子目录，不能回答这些范围外的问题。
 - 回答评测的 3 个失败全部对应 3 个 retrieval top-5 miss；改善方向首先是检索。
-- LLM-as-judge 的 `citations_support` 只看被引 excerpt 能否支持关键事实，不评引用是否最优或完整；33/33 只覆盖已作答样本。
+- LLM-as-judge 的 `citations_support` 只看被引 excerpt 能否支持关键事实，不评引用是否最优或完整；主 judge 33/33、第二 judge 32/33，只覆盖已作答样本。
 
 ## 语料与许可
 
@@ -187,6 +191,6 @@ FastAPI 文档来自 <https://github.com/fastapi/fastapi>，固定 commit `be154
 
 ## 作品集与面试材料
 
-- [EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v1.pdf)
-- [Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v1.pdf)
+- [EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v2.pdf)
+- [Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v2.pdf)
 - [作品集包的说明与设计逻辑](docs/portfolio/README.md)
