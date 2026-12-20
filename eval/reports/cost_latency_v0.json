@@ -1,0 +1,170 @@
+{
+  "note": "Token accounting only; no monetary price conversion. Derived from stored answer_eval reports.",
+  "reports": {
+    "deepseek_default_holdout": {
+      "file": "eval/reports/answer_deepseek_holdout_v0.json",
+      "n_total": 50,
+      "n_answerable": 35,
+      "n_judged": 33,
+      "answer_tokens": {
+        "total": 65906,
+        "prompt": 61308,
+        "completion": 4598,
+        "cache_hit": 0,
+        "cache_miss": 61308,
+        "per_question_mean": 1318.1,
+        "per_question_median": 1358.0,
+        "per_question_max": 1942,
+        "per_answered_mean": 1997.2
+      },
+      "judge_tokens": {
+        "total": 29106,
+        "per_judged": 882.0
+      },
+      "latency_ms": {
+        "p50": 786.6,
+        "p95": 1549.0,
+        "mean": 830.7,
+        "max": 1586.3
+      }
+    },
+    "deepseek_default_dev": {
+      "file": "eval/reports/answer_deepseek_v0.json",
+      "n_total": 50,
+      "n_answerable": 35,
+      "n_judged": 35,
+      "answer_tokens": {
+        "total": 65311,
+        "prompt": 60134,
+        "completion": 5177,
+        "cache_hit": 0,
+        "cache_miss": 60134,
+        "per_question_mean": 1306.2,
+        "per_question_median": 1288.5,
+        "per_question_max": 1998,
+        "per_answered_mean": 1866.0
+      },
+      "judge_tokens": {
+        "total": 33206,
+        "per_judged": 948.7
+      },
+      "latency_ms": {
+        "p50": 846.8,
+        "p95": 1850.5,
+        "mean": 929.1,
+        "max": 2858.6
+      }
+    },
+    "deepseek_tool_loop_holdout": {
+      "file": "eval/reports/answer_deepseek_tool_loop_holdout_v0.json",
+      "n_total": 50,
+      "n_answerable": 35,
+      "n_judged": 35,
+      "answer_tokens": {
+        "total": 111125,
+        "prompt": 104882,
+        "completion": 6243,
+        "cache_hit": 17152,
+        "cache_miss": 87730,
+        "per_question_mean": 2222.5,
+        "per_question_median": 1772.5,
+        "per_question_max": 5756,
+        "per_answered_mean": 3175.0
+      },
+      "judge_tokens": {
+        "total": 31816,
+        "per_judged": 909.0
+      },
+      "latency_ms": {
+        "p50": 1080.4,
+        "p95": 1691.6,
+        "mean": 1100.6,
+        "max": 1784.3
+      }
+    },
+    "deepseek_tool_loop_dev": {
+      "file": "eval/reports/answer_deepseek_tool_loop_dev_v0.json",
+      "n_total": 50,
+      "n_answerable": 35,
+      "n_judged": 35,
+      "answer_tokens": {
+        "total": 109524,
+        "prompt": 102761,
+        "completion": 6763,
+        "cache_hit": 22144,
+        "cache_miss": 80617,
+        "per_question_mean": 2190.5,
+        "per_question_median": 1709.5,
+        "per_question_max": 4972,
+        "per_answered_mean": 3129.3
+      },
+      "judge_tokens": {
+        "total": 34648,
+        "per_judged": 989.9
+      },
+      "latency_ms": {
+        "p50": 1042.5,
+        "p95": 2421.9,
+        "mean": 1168.5,
+        "max": 2662.6
+      }
+    },
+    "extractive_baseline_holdout": {
+      "file": "eval/reports/answer_extractive_holdout_v0.json",
+      "n_total": 50,
+      "n_answerable": 35,
+      "n_judged": 31,
+      "answer_tokens": {
+        "total": 0,
+        "prompt": 0,
+        "completion": 0,
+        "cache_hit": 0,
+        "cache_miss": 0,
+        "per_question_mean": 0,
+        "per_question_median": 0.0,
+        "per_question_max": 0,
+        "per_answered_mean": 0.0
+      },
+      "judge_tokens": {
+        "total": 22985,
+        "per_judged": 741.5
+      },
+      "latency_ms": {
+        "p50": 27.8,
+        "p95": 43.5,
+        "mean": 28.0,
+        "max": 57.4
+      }
+    },
+    "deepseek_default_holdout_judge2": {
+      "file": "eval/reports/answer_deepseek_holdout_judge2_v0.json",
+      "n_judged": 33,
+      "second_judge_tokens": 33385,
+      "per_judged": 1011.7
+    },
+    "deepseek_tool_loop_holdout_judge2": {
+      "file": "eval/reports/answer_deepseek_tool_loop_holdout_judge2_v0.json",
+      "n_judged": 35,
+      "second_judge_tokens": 36171,
+      "per_judged": 1033.5
+    }
+  },
+  "retrieval_latency_from_report": {
+    "bm25": {
+      "p50": 1.167,
+      "p95": 2.042
+    },
+    "vector": {
+      "p50": 4.205,
+      "p95": 4.505
+    },
+    "hybrid": {
+      "p50": 5.899,
+      "p95": 6.625
+    },
+    "hybrid_rerank": {
+      "p50": 5.98,
+      "p95": 6.598
+    }
+  }
+}

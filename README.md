@@ -111,6 +111,12 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 - **单次、同一 LLM judge、非人工金标**：正确数 32→34（2 得 0 失），exact McNemar p=0.5，**不显著**；成本 +68.6% answer tokens。**没有重复运行一致性**。32/35 的默认单轮口径不变，34/35 是 opt-in 变体的首轮观测。详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **第二评审（16:30）**：`deepseek-reasoner` 同 rubric 复判 35 条已作答：correct 34/35、citations_support 34/35，均与主审 **35/35 一致**（Cohen's κ=1.0），分歧 id 空；h007/h017 二审 True/True，h023 二审 False/False；tokens 36,171。仍是同 provider 家族的 LLM judge，非人工金标。
 
+### 成本 / 延迟口径（2026-12-20，只报 token，不写价格）
+
+- Holdout 默认单轮：answer **65,906** tokens（题均 1,318.1；已作答题均 1,997.2）+ 主 judge 29,106 + 第二评审 33,385；端到端延迟 P50/P95 **786.6 / 1,549.0 ms**。
+- Holdout tool loop：answer **111,125** tokens（+68.6%，题均 2,222.5）+ 主 judge 31,816 + 第二评审 36,171；延迟 **1,080.4 / 1,691.6 ms**。
+- 完整定义、prompt/completion 拆分、cache hit、dev 与检索层延迟见 [cost_latency_v0.md](eval/reports/cost_latency_v0.md) / [JSON](eval/reports/cost_latency_v0.json)。**不折算货币价格**。
+
 ### 检索层 · holdout 主结果（35 道可回答题）
 
 | 模式 | Hit@1 | Hit@5 | Recall@5 | MRR@10 | nDCG@10 | P50 / P95 延迟 |
