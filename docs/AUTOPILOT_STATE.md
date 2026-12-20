@@ -1,14 +1,14 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-20 23:04 +08:00
+updated: 2026-12-20 23:40 +08:00
 
 ## 当前状态
 
-- HEAD: 8c93bba（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: 02ce46a（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：holdout-B 回答层重复运行（23:00，同配置）—— 仍 **14/15 correct**、14/15 作答、引用支持 14/14；逐题判决 **15/15 一致**（仍 b014 未作答）；cited ids 15/15 同，answer 文本 9/15 逐字同；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms。仅 2 次、n=15，不能称稳定；未重跑二审。
-- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B 回答层 14/15、二审 14/14 一致；不可回答 5/5 拒答。
-- 候选队列 1–13 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、真声重录；人工金标仍没有。
+- 最新：cross-encoder hybrid_rerank top-30 池（23:30）—— 补完 top-30 双池的另一半：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1**（vs 同 pool baseline .855，−.1025 CI [−.2175,+.0213]，5/11/19）。**未改善；两个 top-30 池都测完，都 negative**（RRF 池 .757 / hybrid 池 .752）。
+- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答。
+- 候选队列 1–14 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
 - Tests: 35 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
@@ -24,10 +24,11 @@ updated: 2026-12-20 23:04 +08:00
 - [x] tool-loop 重复运行一致性 — 第 2 次 34/35 与逐题判决 35/35 一致
 - [x] holdout-B 回答层复评 — 14/15 correct，b014 未作答
 - [x] holdout-B 第二评审 — 14/14 一致（κ=1.0），tokens 12,240
-- [x] cross-encoder top-30 单池重试 — MRR .757，未改善；hybrid_rerank top-30 池未做
+- [x] cross-encoder top-30 单池重试 — RRF 池 MRR .757 未改善；hybrid_rerank 池 23:30 也测完（.752，未改善）
 - [x] holdout-B 不可回答 5 题 — 5/5 拒答（errors 0，tokens 6,918）
 - [x] holdout-B 回答层重复运行 — 14/15 一致，逐题判决 15/15 一致
-- 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；hybrid_rerank top-30 池 CE（低优先）。
+- [x] cross-encoder hybrid_rerank top-30 池 — MRR .752，未改善；双池均 negative
+- 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；或做一次全仓数据一致性回归。
 
 ## 自动推进日志
 
@@ -45,6 +46,7 @@ updated: 2026-12-20 23:04 +08:00
 - 20:30–20:35 — 第 11 轮：tool-loop 重复运行一致性；commit 2753c78；微信 20:33。
 - 21:00–21:05 — 第 12 轮：holdout-B 回答层 14/15 correct；commit c9260b9；微信 21:02。
 - 21:30–21:34 — 第 13 轮：holdout-B 第二评审 14/14 一致；commit 01d0e3f；微信 21:31。
-- 22:00–22:18 — 第 14 轮：cross-encoder top-30 单池重试（MRR .757，未改善）；commit 7af1d1f；微信 22:15。
+- 22:00–22:18 — 第 14 轮：cross-encoder top-30 RRF 池重试（MRR .757，未改善）；commit 7af1d1f；微信 22:15。
 - 22:30–22:34 — 第 15 轮：holdout-B 不可回答 5 题（5/5 拒答）；commit 6c83cbb；微信 22:31。
-- 23:00–23:04 — 第 16 轮：holdout-B 回答层重复运行。`run_answer_eval --questions eval/test_questions.holdout_b_v0.jsonl --stem answer_deepseek_holdout_b_rep2_v0`：仍 14/15 correct、14/15 作答、citations_support 14/14；逐题判决 15/15 一致，b014 仍未作答；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms；answer 文本 9/15 逐字同、cited ids 15/15 同。仅 2 次、n=15，不能称稳定；未重跑二审。报告 `answer_deepseek_holdout_b_rep2_v0.*` + `holdout_b_repeat_v0.md`；更新 README/holdout_b_v0/AUTOPILOT。35 pytest passed。commit `8c93bba` 已 push，`git ls-remote` == HEAD。窗口从最小化 `show()` → 23:01 微信已发并截图确认 → 切回小瓜瓜 → UIA 最小化。
+- 23:00–23:04 — 第 16 轮：holdout-B 回答层重复运行（14/15 一致，逐题 15/15）；commit 8c93bba；微信 23:01。
+- 23:30–23:40 — 第 17 轮：cross-encoder hybrid_rerank top-30 池。pool=`retriever.search(q,'hybrid_rerank',top_k=30)`（35×30=1050 对，bge-reranker-base，CPU）：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1**；vs 同 pool baseline .855，−.1025 CI [−.2175,+.0213]，5/11/19. 时间：pool build 0.27s、CE load 6.42s、CE predict 287.96s、每 query 中位 8.38s。补完 top-30 双池（RRF 池 .757 + hybrid 池 .752），都 negative。更新 README/两旧报告/AUTOPILOT；35 pytest passed。commit `02ce46a` 已 push，`git ls-remote` == HEAD。窗口从最小化 `show()` → 23:37 微信已发截图确认 → 切回小瓜瓜 → UIA 最小化。
