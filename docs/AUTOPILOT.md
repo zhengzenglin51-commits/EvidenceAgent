@@ -1,0 +1,58 @@
+# EvidenceAgent · 30 分钟自主推进协议
+
+> 2026-12-20，郑增林明确授权：每 30 分钟自主思考、执行下一步、把改动 push 到 GitHub，并把简短汇报发到电脑微信的“文件传输助手”。
+> 本文件给每次定时触发的 agent 读；当前状态看 `AUTOPILOT_STATE.md`。
+
+## 固定边界
+
+- 仓库：`D:\edgu\evidence-agent`；公开仓库：https://github.com/zhengzenglin51-commits/EvidenceAgent （main）。
+- 可修改仓库内的代码/文档/评测/作品集；可运行测试、git commit、git push origin main。
+- **不做**：不读/打印/提交 `.env` 和 Key；不给其他人发消息；不删仓库、不改 private；不重写 git 历史；不编造指标；不把 LLM judge 称人工金标。
+- 每个 30 分钟轮次尽量在 10–20 分钟内完成一个「小而完整、可验证」的改进。做不完的记入 state，不要留半坏状态。
+- 不确定、需要用户决定的事写进汇报；不要反问用户。没有可做的新工作，就做一次轻量验证并如实汇报。
+
+## 每轮流程（按顺序）
+
+1. 读 `docs/AUTOPILOT_STATE.md`、`git status --short`、`git log --oneline -5`、`git ls-remote origin main`。先确认上轮改动与全绿测试真的成立。
+2. 从 state 的「候选队列」挑最高优先级、未完成、可在一轮内验证的一项。先读相关 README/报告原文，保护真实数字与 caveat。
+3. 执行：小步修改 → 跑相关测试/脚本 → 有指标就写入 report/README → 更新 `AUTOPILOT_STATE.md` 的日志（做了什么、commit、验证、下一步）。
+4. 若有文件变更：`git add -A` 前确认 `.env`、`.venv`、Key 未入库；`git commit` → `git push origin main` → 用 `git ls-remote origin main` 与 `git rev-parse HEAD` 确认一致。没有改动就不做空提交，但要更新 state 或说明。
+5. 向郑增林发微信汇报（见下）。
+6. 写回 state：本轮结果、下一步候选。若某条新发现需要改现有结论（口径变化），同步 README/作品集相关 caveat 与测试，并在汇报中说明。
+
+## 微信汇报（必须做）
+
+- 先完整读取 `computer-use` skill，再调用 CUA。只操作本机微信 `D:\微信\Weixin\Weixin.exe` 的**文件传输助手**。不要点其他联系人/群。
+- 当前电脑微信可能最小化；先 `getCapabilities()`、`listApps()`、`getApp(...)`、`getWindows()`。需要时用 `window.show()` 在后台恢复；若用户正在其他聊天/其他窗口，不要碰其他内容。
+- 找到左侧列表里的「文件传输助手」（常显示截断为「文件传...」；确认顶部标题为 文件传输助手）。若不在该聊天，点它的列表项切换。
+- 把「汇报文本」用 cua 的窗口 `paste` 或 `typeText` 放进输入框，然后按 Enter / 点绿色 发送。**不要发文件附件，除非本轮特别要发新 PDF；发前确认路径**。
+- 发送后截图确认消息出现在“文件传输助手”里。发送/确认后，如窗口是本次从最小化恢复的，用 UIA `Window.SetWindowVisualState('Minimized')` 恢复最小化；若用户本来开着就留着。
+- 若发送失败：最多重试一次；把失败原因写入 state 和会话回复，不空称“已发”。可以在下一次继续尝试。
+
+### 汇报文本模板（≤300 中文字符，1–4 行）
+
+```text
+【EvidenceAgent 半小时推进 · 12月20日 15:30】
+本轮：<做了什么，可验证的结果>
+验证：<测试/数字/远端 commit SHA>
+下一步：<下一项>
+```
+
+第一行方括号里要用当前真实时间（北京时间）。不要写 API Key、不要贴敏感信息。
+
+## 候选队列（每轮更新 done 状态）
+
+1. [ ] **有界 tool loop（v0.4）**：把 `search_docs` 做成有限工具循环的试验：最多 2 轮检索 → 根据缺口 rewrite query 再搜 → trace；默认行为不变，旧评测不退化；新增对比报告。
+2. [ ] **真实 embedding / cross-encoder A/B**：若环境允许（可下载/可安装），在锁定 holdout 上对比当前 TF-IDF→SVD + 特征重排；同集、配对、明确披露。先查联网与模型可用性，失败记录 blocker。
+3. [ ] **LLM judge 复核**：做一份可人工填的 10–20 条抽检表（含 question / reference / answer / 引用 / judge 决定），不要冒充人工已完成；继续记录 h023、h033 与第二评审分歧。
+4. [ ] **扩 holdout**：新写一批独立题（不要用已有 dev/holdout 调参），程序校验 quote 可映射 gold，落盘并复评。
+5. [ ] **GitHub CI / 工程卫生**：尽量加一个真实可跑的测试 workflow 或可复现检查；不能验证的不要添加假徽章。
+6. [ ] **作品集/手册小修**：把最新第二评审、v2 链接、失败归因同步到任何仍有过时说法的地方；每改 PDF 都核对页数与文本。
+7. [ ] **成本/延迟记录**：报告回答层 token 均值/成本口径；不编价格，只写 token。
+
+## 保护清单（任何轮次都不变）
+
+- 命中 holdout：32/35 = 91.4%（LLM judge correct）；32/33 = 97.0%（among answered）；15/15 拒答；主 judge 33/33 引用支持、第二评审 32/33；h023 是主审 correct=false 且引用支持分歧；h033 边界偏宽。
+- BM25 MRR@10 0.842，rerank 0.855，差 +0.013，bootstrap 95% CI 含 0，不能声称显著优于 BM25；3 个回答失败 = 3 个 top-5 miss。
+- 27 pytest；40 篇文档；468 chunks；233 includes/164 docs_src。
+- 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。
