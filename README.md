@@ -161,7 +161,8 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 
 - **本轮没有改善**：MRR 0.852→0.789，Hit@1 0.743→0.629，Hit@5 1.000→0.971（h007 从 rank 1 掉到 8）。vs hybrid_rerank 的 MRR 差 −0.0656，CI [−0.176, +0.053] 含 0（不显著，方向为负）。
 - 每 query CE 重排中位 2665 ms（P95 2983 ms）。未调参、未改默认检索、未跑回答层。详见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
-- **top-30 单池重试（22:00）**：只补跑 RRF(BM25,BGE) top-30 池（1050 对，CE 12.4 min），MRR@10 **0.757**、Hit@1 0.571、Hit@5 0.971 → 比 top-10 CE 还低，未改善（vs hybrid_rerank MRR −0.0977，CI [−0.2095, +0.0243]，含 0）。`hybrid_rerank` top-30 池仍未做。详见 [cross_encoder_top30_ab_holdout_v0.md](eval/reports/cross_encoder_top30_ab_holdout_v0.md)。
+- **top-30 单池重试（22:00）**：只补跑 RRF(BM25,BGE) top-30 池（1050 对，CE 12.4 min），MRR@10 **0.757**、Hit@1 0.571、Hit@5 0.971 → 比 top-10 CE 还低，未改善（vs hybrid_rerank MRR −0.0977，CI [−0.2095, +0.0243]，含 0）。详见 [cross_encoder_top30_ab_holdout_v0.md](eval/reports/cross_encoder_top30_ab_holdout_v0.md)。
+- **hybrid_rerank top-30 池（23:30）**：补完双池的另一半，同法 CE → MRR **0.752**、Hit@1 0.571、Hit@5 0.971（vs 同 pool baseline −0.1025，CI [−0.2175, +0.0213]，含 0）→ 未改善。**两个 top-30 池都测完、都 negative**。详见 [cross_encoder_hybridpool_top30_ab_holdout_v0.md](eval/reports/cross_encoder_hybridpool_top30_ab_holdout_v0.md)。
 
 ### 开发集检索（用于找问题，不用来吹成绩）
 
@@ -260,7 +261,7 @@ evidence-agent/
 
 ## 局限
 
-- 默认检索的向量基线是字符 n-gram TF-IDF + SVD（不是预训练 embedding）。v0.5 在 holdout 上另测了 BAAI/bge-small-zh-v1.5：embedding-only Hit@5 1.000 / MRR@10 0.713，低于现行 hybrid_rerank 的 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0）。默认特征重排仍是透明规则，不是 cross-encoder；v0.6 用 `bge-reranker-base` 做过一次缩减协议（frozen RRF(BM25,BGE) top-10）的 cross-encoder 重排 A/B，**没有改善**（MRR 0.852→0.789），且 top-30 双池运行被终止、未测。
+- 默认检索的向量基线是字符 n-gram TF-IDF + SVD（不是预训练 embedding）。v0.5 在 holdout 上另测了 BAAI/bge-small-zh-v1.5：embedding-only Hit@5 1.000 / MRR@10 0.713，低于现行 hybrid_rerank 的 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0）。默认特征重排仍是透明规则，不是 cross-encoder；v0.6 用 `bge-reranker-base` 做过一次缩减协议（frozen RRF(BM25,BGE) top-10）的 cross-encoder 重排 A/B，**没有改善**（MRR 0.852→0.789）；后来补测 top-30 的两个池（RRF 池 MRR .757、hybrid_rerank 池 .752），**也都未改善**。
 - 检索延迟是单机、暖机后、每条问题 3 次进程内 `search` 的中位数；不含索引构建（约 1.5 s）、回答时间、网络或 UI。P50/P95 会随运行波动。
 - 两套各 50 题均由 AI 起草并程序校验 quote 可命中；holdout 未用于调参，但尚未经过人工复核。
 - 当前代表性数字是 **holdout**：检索 Hit@5 0.914、rerank MRR@10 0.855（CI 含 0）；回答正确 32/35（LLM-as-judge）。dev（Hit@5 1.000、回答 34/35）更乐观，不引用它作为泛化成绩。

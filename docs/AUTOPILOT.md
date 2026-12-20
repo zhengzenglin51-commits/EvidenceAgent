@@ -56,6 +56,7 @@
 11. [x] **cross-encoder top-30 单池重试**：2026-12-20 22:00 轮次 —— 只跑 RRF(BM25,BGE) top-30 池（`run_cross_encoder_top30_ab.py`；35×30=1050 对，bge-reranker-base CPU 12.4 min）：**MRR .757、Hit@1 .571、Hit@5 .971、nDCG .787、misses 1** → 比 top-10 CE (.789) 更差、未改善；vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] 含 0（不显著，方向负）。**hybrid_rerank top-30 池仍未做**（不再尝试全双池）。报告 `cross_encoder_top30_ab_holdout_v0.md`。
 12. [x] **holdout-B 不可回答 5 题**：2026-12-20 22:30 轮次 —— `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005，Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook；40 篇语料从词检索 0 命中）；`validate_questions` failures 0。默认单轮 `run_answer_eval --no-judge` → **5/5 拒答**、errors 0、answer tokens 6,918、P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、非盲测、无 judge → 不改变主 holdout 15/15。报告 `answer_deepseek_holdout_b_unanswerable_v0.*`。
 13. [x] **holdout-B 回答层重复运行**：2026-12-20 23:00 轮次 —— 同配置第 2 次 `answer_deepseek_holdout_b_rep2_v0`：仍 **14/15 correct**、14/15 作答、引用支持 14/14；逐题判决 **15/15 一致**（仍 b014 未作答）；answer 文本 9/15 逐字同、cited ids 15/15 同；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms。仅 2 次、n=15，不能称稳定；未重跑二审。报告 `holdout_b_repeat_v0.md`。
+14. [x] **cross-encoder hybrid_rerank top-30 池**：2026-12-20 23:30 轮次 —— `run_cross_encoder_hybridpool_top30_ab.py`（pool=`retriever.search(q,'hybrid_rerank',top_k=30)`，35×30=1050 对，bge-reranker-base CPU 287.96s/5.8min）：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1** → 比同 pool baseline .855 低，未改善；vs baseline MRR −.1025 CI [−.2175,+.0213]（5胜11负19平）含 0。**两个 top-30 池都测完，均 negative**。报告 `cross_encoder_hybridpool_top30_ab_holdout_v0.md`。
 
 ## 保护清单（任何轮次都不变）
 
@@ -76,4 +77,5 @@
 - v0.7 CE top-30 单池重试（2026-12-20 22:00，仅 RRF 池）：MRR .757、Hit@1 .571、Hit@5 .971 → 未改善，比 top-10 CE 更差；vs hybrid_rerank −.0977 CI [−.2095,+.0243] 含 0。hybrid_rerank top-30 池未做。
 - v0.9b holdout-B 不可回答 5 题（2026-12-20 22:30）：5/5 拒答，errors 0，tokens 6,918；仅 5 题、AI 起草、未人工复核、非盲测、无 judge，不改主 holdout 15/15。
 - holdout-B 回答层重复（2026-12-20 23:00）：第 2 次仍 14/15 correct、14/15 作答、引用支持 14/14；逐题判决 15/15 一致，b014 仍未作答；仅 2 次、n=15，不能称稳定；未重跑二审。
+- v0.8 CE hybrid_rerank top-30 pool（2026-12-20 23:30）：MRR .752、Hit@1 .571、Hit@5 .971 → 未改善；vs baseline .855 −.1025 CI [−.2175,+.0213] 含 0；两个 top-30 池都 negative，不得声称 CE 提升。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

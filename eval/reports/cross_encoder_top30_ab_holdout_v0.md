@@ -5,7 +5,7 @@
 - 脚本：`scripts/run_cross_encoder_top30_ab.py` · 原始 JSON：`eval/reports/cross_encoder_top30_ab_holdout_v0.json`
 - 对照：`baseline_hybrid_rerank`（现行主结果）、`RRF(BM25,BGE) top-10` 重排前、v0.6 top-10 CE。
 
-> 只是 **top-30 单池**重试（RRF 池）；`hybrid_rerank` top-30 池仍未重试。17:31 的 top-30 双池运行已被终止、没有产生数字。
+> 本文件是 22:00 的 top-30 单池重试（RRF 池）；23:30 已补 hybrid_rerank top-30 池（见 `cross_encoder_hybridpool_top30_ab_holdout_v0.md`）。17:31 的 top-30 双池运行已被终止、没有产生数字。
 
 ## 结果（holdout 35 可回答题）
 
@@ -22,7 +22,7 @@
 
 ## Caveats
 
-- 只测了 RRF(BM25,BGE) 的 top-30 单池；没有 hybrid_rerank top-30 池结果，也没有再做完整双池。
+- 本文件只测了 RRF(BM25,BGE) 的 top-30 单池；23:30 已补 hybrid_rerank top-30 池（`cross_encoder_hybridpool_top30_ab_holdout_v0.md`，MRR .752，也未改善）。
 - 同一 35 题 locked holdout、同一 quote-derived gold；未调参；只测检索，未跑回答层。
 - n=35；CI 含 0，不能称显著变差或显著更好的结论——但没有任何改善的证据。
 - 复现：`.venv\Scripts\python.exe scripts\run_cross_encoder_top30_ab.py`（CPU 约 13 min）。
