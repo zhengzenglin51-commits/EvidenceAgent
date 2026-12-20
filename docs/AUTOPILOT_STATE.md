@@ -54,4 +54,4 @@ updated: 2026-12-21 01:05 +08:00
 - 23:30–23:40 — 第 17 轮：cross-encoder hybrid_rerank top-30 池（MRR .752，未改善；双池完结）；commit 02ce46a；微信 23:37。
 - 2026-12-21 00:00–00:05 — 第 18 轮：全仓数据一致性回归；39 passed；commit a8c4b6d；微信 00:01。
 - 2026-12-21 00:30–00:36 — 第 19 轮：GitHub Actions 最新状态复核；20/20 success，最新 run 50647519418；commit db95136；微信 00:31。
-- 2026-12-21 01:00–01:05 — 第 20 轮：作品集文档晚补。修 `docs/portfolio/README.md` 过时「还没做」；`POST_V2_UPDATES.md` 标题/时间扩至 00:30、修「其余项未重复」「top-30 未完成」并加 20:30–00:30 结果表；`INTERVIEW_QA.md`/`.html` 顶部加 00:30 补注。无新数字、38?× 不改 v2 PDF 快照；pytest 39 passed。commit `bfedf62` 已 push，`git ls-remote` == HEAD。窗口最小化→show()→01:01 微信已发截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-21 01:00–01:05 — 第 20 轮：作品集文档晚补。修 `docs/portfolio/README.md` 过时「还没做」；`POST_V2_UPDATES.md` 标题/时间扩至 00:30、修「其余项未重复」「top-30 未完成」并加 20:30–00:30 结果表；`INTERVIEW_QA.md`/`.html` 顶部加 00:30 补注。无新数字，不改 v2 PDF 快照；pytest 39 passed。commit `bfedf62` 已 push，`git ls-remote` == HEAD。窗口最小化→show()→01:01 微信已发截图确认→切回小瓜瓜→UIA 最小化。
