@@ -1,15 +1,14 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-20 22:34 +08:00
+updated: 2026-12-20 23:04 +08:00
 
 ## 当前状态
 
-- HEAD: 6c83cbb（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: 8c93bba（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：holdout-B 不可回答 5 题（22:30）—— `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005：Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook；40 篇语料词检索 0 命中）；`validate_questions` failures 0；默认单轮 `run_answer_eval --no-judge` → **5/5 拒答**、errors 0、answer tokens 6,918、P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、非盲测、无 judge → 不改主 holdout 15/15。
-- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B 回答层 14/15、二审 14/14 一致；holdout-B 不可回答 5/5 拒答。
-- 上一轮：cross-encoder top-30 单池重试 MRR .757（未改善）；hybrid_rerank top-30 池未做。
-- 候选队列 1–12 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、holdout-B 重复运行、真声重录；人工金标仍没有。
+- 最新：holdout-B 回答层重复运行（23:00，同配置）—— 仍 **14/15 correct**、14/15 作答、引用支持 14/14；逐题判决 **15/15 一致**（仍 b014 未作答）；cited ids 15/15 同，answer 文本 9/15 逐字同；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms。仅 2 次、n=15，不能称稳定；未重跑二审。
+- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B 回答层 14/15、二审 14/14 一致；不可回答 5/5 拒答。
+- 候选队列 1–13 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、真声重录；人工金标仍没有。
 - Tests: 35 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
@@ -27,7 +26,8 @@ updated: 2026-12-20 22:34 +08:00
 - [x] holdout-B 第二评审 — 14/14 一致（κ=1.0），tokens 12,240
 - [x] cross-encoder top-30 单池重试 — MRR .757，未改善；hybrid_rerank top-30 池未做
 - [x] holdout-B 不可回答 5 题 — 5/5 拒答（errors 0，tokens 6,918）
-- 建议下一步：真人填 v0.7 抽检表（0/15）；holdout-B 重复运行；真声重录。
+- [x] holdout-B 回答层重复运行 — 14/15 一致，逐题判决 15/15 一致
+- 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；hybrid_rerank top-30 池 CE（低优先）。
 
 ## 自动推进日志
 
@@ -46,4 +46,5 @@ updated: 2026-12-20 22:34 +08:00
 - 21:00–21:05 — 第 12 轮：holdout-B 回答层 14/15 correct；commit c9260b9；微信 21:02。
 - 21:30–21:34 — 第 13 轮：holdout-B 第二评审 14/14 一致；commit 01d0e3f；微信 21:31。
 - 22:00–22:18 — 第 14 轮：cross-encoder top-30 单池重试（MRR .757，未改善）；commit 7af1d1f；微信 22:15。
-- 22:30–22:34 — 第 15 轮：holdout-B 不可回答 5 题。新文件 `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005）；语料 0 命中；validator failures 0；`run_answer_eval --no-judge` → **5/5 拒答**、errors 0、tokens 6,918、P50/P95 424.4/1203.2ms。无 judge。更新 README/holdout_b_v0.md/AUTOPILOT。35 pytest passed。commit `6c83cbb` 已 push，`git ls-remote` == HEAD。窗口从最小化由 show() 后台恢复 → 22:31 微信已发并截图确认 → 切回小瓜瓜 → UIA 最小化。
+- 22:30–22:34 — 第 15 轮：holdout-B 不可回答 5 题（5/5 拒答）；commit 6c83cbb；微信 22:31。
+- 23:00–23:04 — 第 16 轮：holdout-B 回答层重复运行。`run_answer_eval --questions eval/test_questions.holdout_b_v0.jsonl --stem answer_deepseek_holdout_b_rep2_v0`：仍 14/15 correct、14/15 作答、citations_support 14/14；逐题判决 15/15 一致，b014 仍未作答；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms；answer 文本 9/15 逐字同、cited ids 15/15 同。仅 2 次、n=15，不能称稳定；未重跑二审。报告 `answer_deepseek_holdout_b_rep2_v0.*` + `holdout_b_repeat_v0.md`；更新 README/holdout_b_v0/AUTOPILOT。35 pytest passed。commit `8c93bba` 已 push，`git ls-remote` == HEAD。窗口从最小化 `show()` → 23:01 微信已发并截图确认 → 切回小瓜瓜 → UIA 最小化。
