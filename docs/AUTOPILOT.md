@@ -53,6 +53,7 @@
 8. [x] **tool-loop 重复运行一致性**：2026-12-20 20:30 轮次 —— 同配置重跑 `answer_deepseek_tool_loop_holdout_rep2_v0`：correct 34/35、35/35 作答、15/15 拒答、citations_support 34/35，逐题判决与第 1 次 **35/35 一致**；第 2 轮触发同 h007/h017；answer tokens 110,283；P50/P95 1099.2/2562.5ms；文本非确定（22/50 answer 逐字同）。**仅 2 次运行，不能声称稳定；没重跑第二评审；不改主口径**。报告 `eval/reports/tool_loop_repeat_v0.md`。
 9. [x] **holdout-B 回答层复评**：2026-12-20 21:00 轮次 —— `answer_deepseek_holdout_b_v0`（默认单轮，deepseek-chat judge）：14/15 correct（93.3%）、14/15 作答、among answered 14/14、citations_support 14/14；answer 20,067 / judge 11,387 tokens；P50/P95 681.7/1185.0ms。唯一未作答 b014（gold 2 个 chunk，top5 只命中 020）。同 judge、单次、无第二评审/重复、非盲测、未人工复核 → 不改主口径。
 10. [x] **holdout-B 第二评审**：2026-12-20 21:30 轮次 —— `run_second_judge.py --report eval/reports/answer_deepseek_holdout_b_v0.json --stem answer_deepseek_holdout_b_judge2_v0`：14 条已作答，correct 14 vs 14、citations_support 14 vs 14，**均 14/14 一致（κ=1.0）**，无分歧 id，errors=0，tokens 12,240；b014 未作答不进二审。非人工金标。
+11. [x] **cross-encoder top-30 单池重试**：2026-12-20 22:00 轮次 —— 只跑 RRF(BM25,BGE) top-30 池（`run_cross_encoder_top30_ab.py`；35×30=1050 对，bge-reranker-base CPU 12.4 min）：**MRR .757、Hit@1 .571、Hit@5 .971、nDCG .787、misses 1** → 比 top-10 CE (.789) 更差、未改善；vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] 含 0（不显著，方向负）。**hybrid_rerank top-30 池仍未做**（不再尝试全双池）。报告 `cross_encoder_top30_ab_holdout_v0.md`。
 
 ## 保护清单（任何轮次都不变）
 
@@ -70,4 +71,5 @@
 - v0.4 重复运行（2026-12-20 20:30）：第 2 次 holdout 逐题 correct/citations_support 与第 1 次 35/35 一致（均 34/35）、15/15 拒答、35/35 作答；tokens 110,283；延迟 1099.2/2562.5ms。只有 2 次、n=35，不得称“稳定”；未重跑第二评审。
 - v0.9b holdout-B 回答层（2026-12-20 21:00，默认单轮，n=15）：**14/15 correct**、14/15 作答、citations_support 14/14；b014 未作答（gold 2 个 chunk、top5 只 1 个）。同 judge、单次、非盲测、未人工复核；不得与原 holdout 32/35 并表当主结果。
 - v0.9b holdout-B 第二评审（2026-12-20 21:30）：14 条已作答，correct 与 citations_support 均 14/14 一致（κ=1.0），tokens 12,240；仍非人工金标；b014 未作答未审。
+- v0.7 CE top-30 单池重试（2026-12-20 22:00，仅 RRF 池）：MRR .757、Hit@1 .571、Hit@5 .971 → 未改善，比 top-10 CE 更差；vs hybrid_rerank −.0977 CI [−.2095,+.0243] 含 0。hybrid_rerank top-30 池未做。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

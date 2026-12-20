@@ -45,7 +45,7 @@
 ## Caveats
 
 - 同一个 35 题 locked holdout；quote-derived gold，不是人工金标。
-- CE 只能重排 top-10 内的候选，不能召回 top-10 外的证据；top-30 的 rerank 未测。
+- CE 只能重排 top-10 内的候选，不能召回 top-10 外的证据；top-30 单池重试见 `cross_encoder_top30_ab_holdout_v0.md`（MRR .757，未改善）；hybrid_rerank top-30 池未测。
 - `bge-reranker-base` 是公开预训练 cross-encoder（Hugging Face，CPU fp32，512 截断）；未做其他 reranker 或超参搜索。
 - 只测检索，未跑回答层，未改默认 `hybrid_rerank`。
 - 本轮有一次超时终止（top-30 双池）；该尝试不产生数字、不写成成功或失败结果。
@@ -59,4 +59,5 @@
 ## 下一步
 
 - 不再在这 35 题上继续调 cross-encoder；换 reranker/池大小要在 dev 上选，再回到 holdout 验证。
+- top-30 单池重试（22:00）也**未改善**：`cross_encoder_top30_ab_holdout_v0.md`。hybrid_rerank top-30 池仍未做。
 - 或回到 tool-loop 重复运行一致性 / 其他候选。

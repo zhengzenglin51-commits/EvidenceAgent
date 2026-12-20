@@ -159,6 +159,7 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 
 - **本轮没有改善**：MRR 0.852→0.789，Hit@1 0.743→0.629，Hit@5 1.000→0.971（h007 从 rank 1 掉到 8）。vs hybrid_rerank 的 MRR 差 −0.0656，CI [−0.176, +0.053] 含 0（不显著，方向为负）。
 - 每 query CE 重排中位 2665 ms（P95 2983 ms）。未调参、未改默认检索、未跑回答层。详见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
+- **top-30 单池重试（22:00）**：只补跑 RRF(BM25,BGE) top-30 池（1050 对，CE 12.4 min），MRR@10 **0.757**、Hit@1 0.571、Hit@5 0.971 → 比 top-10 CE 还低，未改善（vs hybrid_rerank MRR −0.0977，CI [−0.2095, +0.0243]，含 0）。`hybrid_rerank` top-30 池仍未做。详见 [cross_encoder_top30_ab_holdout_v0.md](eval/reports/cross_encoder_top30_ab_holdout_v0.md)。
 
 ### 开发集检索（用于找问题，不用来吹成绩）
 
