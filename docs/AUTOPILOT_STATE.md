@@ -1,15 +1,14 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-20 21:34 +08:00
+updated: 2026-12-20 22:18 +08:00
 
 ## 当前状态
 
-- HEAD: 01d0e3f（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: 7af1d1f（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：holdout-B 第二评审（21:30）—— `deepseek-reasoner` 同 rubric 复判 holdout-B 的 14 条已作答：correct 14 vs 14、citations_support 14 vs 14，均 **14/14 一致（Cohen's κ=1.0）**，无分歧 id，errors=0，tokens 12,240；b014 未作答不进二审。仍非人工金标，不改主口径。
-- holdout-B 回答层（21:00，默认单轮 deepseek-chat judge）：14/15 correct（93.3%）、14/15 作答、among answered 14/14、citations_support 14/14；answer 20,067 / judge 11,387 tokens；b014 未作答（gold 2 chunk、top5 只有 ::020）。
-- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，仍不显著/非主口径。
-- 候选队列 1–10 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、cross-encoder top-30 双池完整 A/B、holdout-B 不可回答题/重复、真声重录；人工金标仍没有。
+- 最新：cross-encoder top-30 单池重试（22:00）—— 仅 RRF(BM25,BGE) top-30 池（1050 对，`bge-reranker-base`，CE 741.5s / 12.4 min）：**MRR .757、Hit@1 .571、Hit@5 .971、nDCG .787、misses 1** → 比 top-10 CE (.789) 更差、未改善。vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] 含 0。**hybrid_rerank top-30 池仍未做**（不再尝试全双池）。
+- 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35、重复逐题一致、第二评审一致，不显著/非主口径。holdout-B：回答层 14/15、二审 14/14 一致。
+- 候选队列 1–11 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、hybrid_rerank top-30 池 CE、holdout-B 不可回答题/重复、真声重录；人工金标仍没有。
 - Tests: 35 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
@@ -25,22 +24,23 @@ updated: 2026-12-20 21:34 +08:00
 - [x] tool-loop 重复运行一致性 — 第 2 次 34/35 与逐题判决 35/35 一致
 - [x] holdout-B 回答层复评 — 14/15 correct，b014 未作答
 - [x] holdout-B 第二评审 — 14/14 一致（κ=1.0），tokens 12,240
-- 建议下一步：真人填 v0.7 抽检表（0/15）；cross-encoder top-30 双池重试；holdout-B 不可回答题/重复运行；真声重录。
+- [x] cross-encoder top-30 单池重试 — MRR .757，未改善；hybrid_rerank top-30 池未做
+- 建议下一步：真人填 v0.7 抽检表（0/15）；holdout-B 不可回答题/重复运行；真声重录。
 
 ## 自动推进日志
 
 - 2026-12-20 15:22 — 建立此自动推进状态并创建 30 分钟调度；第一次计划 15:30。
-- 15:30–15:36 — 第 1 轮：opt-in 有界 search_docs tool loop v0.4；34 pytest；离线旧指标一致；oracle rewrite 3/3。commit c5d476e；微信 15:35。
-- 15:40（主会话）— 补充授权：可用现有 .env 的 DeepSeek key 小规模评测。
-- 16:00–16:08 — 第 2 轮：tool loop 真实对比：dev 35/35；holdout 32→34/35 correct、35/35 answered、15/15 refusal、citation support 34/35、answer tokens +68.6%、McNemar p=0.5 不显著。commit 79a84d1；微信 16:06。
-- 16:30–16:35 — 第 3 轮：tool loop holdout 第二评审 deepseek-reasoner 35/35 一致（κ=1.0），tokens 36,171。commit 9a756bd；微信 16:32。
-- 17:00–17:08 — 第 4 轮：v0.5 embedding A/B：embedding-only Hit@5 1.000、MRR .713；RRF(BM25,BGE) MRR .852、nDCG .864。commit 2d7860d；微信 17:07。
-- 17:30–17:47 — 第 5 轮：v0.6 cross-encoder 缩减 A/B：无改善；top-30 双池尝试被终止。commit 4673585；微信 17:44。
-- 18:00–18:03 — 第 6 轮：v0.7 人工抽检表（15/33 judged），人工栏 0/15。commit c4c07b3；微信 18:01。
-- 18:30–18:35 — 第 7 轮：v0.8 GitHub CI；首次 Actions run success。commit 9d028bd,f9bca87；微信 18:33。
-- 19:00–19:04 — 第 8 轮：v0.9 扩 holdout（15 题）；检索复评；修 render 模板 → 35 passed。commit 3304a6e；微信 19:03。
-- 19:30–19:33 — 第 9 轮：v1.0 成本/延迟口径。commit c56e5be；微信 19:31。
-- 20:00–20:04 — 第 10 轮：v2 后口径清理。commit d90a068；微信 20:02。
-- 20:30–20:35 — 第 11 轮：tool-loop 重复运行一致性（第 2 次 34/35，逐题 35/35 一致）。commit 2753c78；微信 20:33。
-- 21:00–21:05 — 第 12 轮：holdout-B 回答层 14/15 correct；b014 未作答。commit c9260b9；微信 21:02；窗口最小化→show()→发送→UIA 最小化。
-- 21:30–21:34 — 第 13 轮：holdout-B 第二评审。`run_second_judge.py --report eval/reports/answer_deepseek_holdout_b_v0.json --stem answer_deepseek_holdout_b_judge2_v0` → 14 条已作答，correct 14 vs 14、citations_support 14 vs 14，均 14/14 一致（κ=1.0），无分歧 id，errors=0，tokens 12,240。报告 `answer_deepseek_holdout_b_judge2_v0.{json,md}`；更新 README/holdout_b_v0/AUTOPILOT。35 pytest passed。commit `01d0e3f` 已 push，`git ls-remote` == HEAD。窗口从最小化由 show() 后台恢复 → 发完 → 切回小瓜瓜 → UIA 最小化。微信 21:31 已发并截图确认。
+- 15:30–15:36 — 第 1 轮：opt-in 有界 search_docs tool loop v0.4；commit c5d476e；微信 15:35。
+- 16:00–16:08 — 第 2 轮：tool loop 真实对比：holdout 32→34/35 correct；commit 79a84d1；微信 16:06。
+- 16:30–16:35 — 第 3 轮：tool loop holdout 第二评审 35/35 一致；commit 9a756bd；微信 16:32。
+- 17:00–17:08 — 第 4 轮：v0.5 embedding A/B（Hit@5 1.000 / MRR .713）；commit 2d7860d；微信 17:07。
+- 17:30–17:47 — 第 5 轮：v0.6 cross-encoder 缩减 top-10 A/B（无改善）；commit 4673585；微信 17:44。
+- 18:00–18:03 — 第 6 轮：v0.7 人工抽检表（15/33 judged，0/15 已填）；commit c4c07b3；微信 18:01。
+- 18:30–18:35 — 第 7 轮：v0.8 GitHub CI success（run 50613687245）；commit 9d028bd,f9bca87；微信 18:33。
+- 19:00–19:04 — 第 8 轮：v0.9 holdout-B 15 题 + 检索复评；修 render 模板；commit 3304a6e；微信 19:03。
+- 19:30–19:33 — 第 9 轮：v1.0 成本/延迟口径；commit c56e5be；微信 19:31。
+- 20:00–20:04 — 第 10 轮：v2 后口径清理；commit d90a068；微信 20:02。
+- 20:30–20:35 — 第 11 轮：tool-loop 重复运行一致性；commit 2753c78；微信 20:33。
+- 21:00–21:05 — 第 12 轮：holdout-B 回答层 14/15 correct；commit c9260b9；微信 21:02。
+- 21:30–21:34 — 第 13 轮：holdout-B 第二评审 14/14 一致；commit 01d0e3f；微信 21:31。
+- 22:00–22:18 — 第 14 轮：cross-encoder top-30 单池重试。只跑 RRF(BM25,BGE) top-30 池（35×30=1050 对，bge-reranker-base，max_length 512，batch 32）。embedding/池重建 37.96s、CE load 8.24s、CE predict 741.53s（12.4 min），每 query 中位 21232ms。结果：MRR .757、Hit@1 .571、Hit@5 .971、Recall@5 .924、nDCG .787、misses 1 → 比 top-10 CE (.789) 更差，未改善；vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] (5/11/19)，vs RRF before −.0952 CI [−.2095,+.0190]；CI 含 0。hybrid_rerank top-30 池仍未做。报告 `cross_encoder_top30_ab_holdout_v0.md` + 脚本 `run_cross_encoder_top30_ab.py`；更新 README 与旧 cross_encoder_ab 报告；35 pytest passed。commit `7af1d1f` 已 push，`git ls-remote` == HEAD。窗口最小化 → `window.show()` 后台恢复 → 22:15 发微信截图确认 → 切回小瓜瓜 → UIA 最小化。
