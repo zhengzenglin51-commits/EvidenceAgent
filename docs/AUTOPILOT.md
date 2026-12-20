@@ -61,12 +61,13 @@
 16. [x] **GitHub Actions 最新状态复核**：2026-12-21 00:30 轮次 —— main 最近 20 个 runs **20/20 success**；最新 run 50647519418（head `26103cd`，attempt 1）success，job `pytest` 各步骤 success（Checkout → Python 3.12 → install → Rebuild chunks → Run tests）。无 token 日志下载 403，未读 CI 日志；本地 pytest 39 passed。只在 README/状态里记录，无代码变更。
 17. [x] **作品集晚补：20:30 之后结果同步**：2026-12-21 01:00 轮次 —— 修 `docs/portfolio/README.md` 过时「还没做」（tool-loop 重复、top-30 双池已完成，删去）；`POST_V2_UPDATES.md` 标题时间扩至 12-21 00:30，修「其余项未重复」「top-30 未完成」，加 20:30–00:30 结果表（tool-loop 第二评审/重复、holdout-B 回答/二审/不可回答/重复、CE top-30 双池、docs consistency + CI 复核）；`INTERVIEW_QA.md`/`.html` 顶部加 00:30 补注。无新数字、未改 PDF/HTML 作品集 v2 快照；39 passed。
 18. [x] **零分母 rate 返回 null（小 bug）**：2026-12-21 01:30 轮次 —— `src/evidence_agent/answer_eval.py` 的 `summarize_answer_rows` 原来在 `n_answerable==0` 或 `n_unanswerable==0` 时把对应 rate 写成 `0`（像真的 0%）；改回 `None`。更新 3 份已存 holdout-B 报告的 metrics（`answer_deepseek_holdout_b_v0` / `_rep2` 的 unanswerable_refusal_rate；`holdout_b_unanswerable_v0` 的 answerable_answered_rate），无关数字未动。新增 `tests/test_answer_eval.py::test_summarize_answer_rows_zero_denominator_rates_are_none` → pytest **40 passed**。
+19. [x] **仓库卫生回归**：2026-12-21 02:00 轮次 —— 新增 `tests/test_repo_hygiene.py`（2 tests）：`.env` 不在 `git ls-files`，`.venv/` 无 tracked 文件，且 `.env`/`.venv/x` 被 git check-ignore；tracked 文本（327 files ≤2MB、跳过二进制）无 `sk-…`/`ghp_…`/PRIVATE KEY 常见模式 → pytest **42 passed**。
 
 ## 保护清单（任何轮次都不变）
 
 - 命中 holdout：32/35 = 91.4%（LLM judge correct）；32/33 = 97.0%（among answered）；15/15 拒答；主 judge 33/33 引用支持、第二评审 32/33；h023 是主审 correct=false 且引用支持分歧；h033 边界偏宽。
 - BM25 MRR@10 0.842，rerank 0.855，差 +0.013，bootstrap 95% CI 含 0，不能声称显著优于 BM25；3 个回答失败 = 3 个 top-5 miss。
-- 40 pytest（2026-12-21：27 原有 + 7 tool-loop + 1 render 测试 + 4 docs 一致性测试 + 1 零分母 rate 测试）；40 篇文档；468 chunks；233 includes/164 docs_src。
+- 42 pytest（2026-12-21：27 原有 + 7 tool-loop + 1 render 测试 + 4 docs 一致性测试 + 1 零分母 rate 测试 + 2 repo hygiene 测试）；40 篇文档；468 chunks；233 includes/164 docs_src。
 - v0.4 tool loop（opt-in，2026-12-20 单次）：holdout **34/35 correct（+2）**、35/35 作答、15/15 拒答、引用支持 **34/35**、dev 35/35；主判 deepseek-chat 非人工、**不显著**；成本 answer tokens **+68.6%**；deepseek-reasoner 第二评审 correct/引用支持均 **35/35 一致（κ=1.0）**。不要把 34/35 写成主结果或稳定结论。
 - v0.5 embedding A/B（holdout，单次）：BGE-small-zh embedding-only Hit@5 35/35、MRR@10 .713 < hybrid_rerank .855；RRF(BM25,BGE) MRR .852（CI 含 0）、Hit@5 35/35、nDCG .864；不得声称显著优于现行。
 - v0.6 cross-encoder（holdout，缩减 top-10）：bge-reranker-base 重排 RRF(BM25,BGE) top-10 → MRR .789（低于前值 .852 / 现行 .855）、Hit@1 .629、Hit@5 .971 → **未改善**；top-30 双池尝试无数字被终止。不得声称 cross-encoder 有提升。
