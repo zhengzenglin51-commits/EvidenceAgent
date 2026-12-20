@@ -174,7 +174,10 @@ def build_retrieval_report(questions: list[dict], chunks: list[Chunk], retriever
 
 def render_report_md(report: dict) -> str:
     lines = []
-    lines.append("# EvidenceAgent — Retrieval Evaluation v0 (2026-12-19)")
+    n_total = report['dataset']['n_total']
+    n_answerable = report['dataset']['n_answerable']
+    n_unanswerable = report['dataset']['n_unanswerable']
+    lines.append("# EvidenceAgent — Retrieval Evaluation")
     lines.append("")
     lines.append(f"Dataset file: `{Path(report['dataset']['path']).name}`")
     lines.append(f"Dataset: {report['dataset']['n_total']} questions, {report['dataset']['n_answerable']} answerable, {report['dataset']['n_unanswerable']} unanswerable.")
@@ -209,13 +212,13 @@ def render_report_md(report: dict) -> str:
         u = report.get('uncertainty_vs_bm25', {}).get(m, {})
         lines.append(f"| {m} | {u.get('mean_diff', 0):+.4f} | [{u.get('ci95_low', 0):+.4f}, {u.get('ci95_high', 0):+.4f}] | {u.get('wins',0)} / {u.get('losses',0)} / {u.get('ties',0)} |")
     lines.append("")
-    lines.append("CI includes 0 for the hybrid_rerank–BM25 MRR difference: on this 35-question evaluation set, we cannot claim a reliable improvement over BM25.")
+    lines.append(f"CI includes 0 for the hybrid_rerank–BM25 MRR difference: on this {n_answerable}-question evaluation set, we cannot claim a reliable improvement over BM25.")
     lines.append("")
     lines.append("## Notes / limitations")
     for c in report.get('caveats', []):
         lines.append("- " + c)
-    lines.append("- 15 unanswerable questions are excluded from retrieval recall because they have no gold chunk; they feed the answer-level abstention evaluation in a later step.")
-    lines.append("- Numbers above are measured on this 50-question evaluation set (retrieval only) and must not be presented as answer accuracy.")
+    lines.append(f"- {n_unanswerable} unanswerable questions are excluded from retrieval recall because they have no gold chunk; they feed the answer-level abstention evaluation in a later step.")
+    lines.append(f"- Numbers above are measured on this {n_total}-question evaluation set (retrieval only) and must not be presented as answer accuracy.")
     lines.append("" )
     return "\n".join(lines)
 

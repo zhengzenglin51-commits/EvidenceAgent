@@ -22,3 +22,15 @@ def test_quote_gold_mapping():
 
 def test_ndcg_perfect():
     assert ndcg_at_k(["a", "b"], {"a", "b"}, 10) == 1.0
+
+
+def test_render_report_md_uses_dataset_counts():
+    import json
+    from pathlib import Path
+    from evidence_agent.evaluation import render_report_md
+
+    report = json.loads(Path("eval/reports/retrieval_holdout_b_v0.json").read_text(encoding="utf-8"))
+    md = render_report_md(report)
+    assert "15 questions, 15 answerable, 0 unanswerable" in md
+    assert "15-question evaluation set" in md
+    assert "50-question" not in md and "35-question" not in md

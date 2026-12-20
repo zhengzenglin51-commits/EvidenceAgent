@@ -17,6 +17,8 @@
 > v0.5（2026-12-20）：**真实预训练 embedding A/B（holdout）**：BGE-small-zh embedding-only Hit@5 1.000（35/35）但 MRR@10 0.713，低于现行 hybrid_rerank 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0，不显著）、Hit@5 1.000。未改默认检索（cross-encoder 另见 v0.6）。见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
 >
 > v0.6（2026-12-20）：**cross-encoder 重排 A/B（缩减 top-10 协议）**：`bge-reranker-base` 重排 v0.5 的 RRF(BM25,BGE) frozen top-10 后，MRR@10 0.852→0.789、Hit@1 0.743→0.629、Hit@5 1.000→0.971 → **本轮没有改善**；原 top-30 双池运行 CPU >11 分钟无结果，已终止。见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
+>
+> v0.9（2026-12-20）：**扩 holdout**：新增 15 道可回答的 holdout-B 题（quote 程序校验 15/15 映射 gold，题面无重复），4 模式复评 **hybrid_rerank Hit@5 1.000 / MRR@10 0.900**、BM25 1.000 / 0.850（差 +0.050，CI 含 0，不显著）；**非盲测、未人工复核、不替换主结果**。见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)。
 
 ## 现在有什么
 
@@ -159,6 +161,14 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 | 混合 + 特征重排 | 1.000 | 0.855 |
 
 开发集比 holdout 乐观（例如 Hit@5 从 1.000 掉到 0.914），所以**不引用 dev 当泛化成绩**。完整报告：[eval/reports/retrieval_v0.md](eval/reports/retrieval_v0.md)。
+
+### Holdout B · 新增 15 道可回答题（2026-12-20，补充集）
+
+- 新题文件：[test_questions.holdout_b_v0.jsonl](eval/test_questions.holdout_b_v0.jsonl)（`b001`–`b015`，15 条全部 answerable）；`validate_questions.py` → 15/15 quote 可映射 gold、0 failures；dev+holdout 100 题 + 这 15 题题面共 115 条全部不重复。
+- 用现成 4 模式复评（未调参）：BM25 Hit@5 1.000 / MRR@10 0.850；TF-IDF 向量 0.867 / 0.602；混合 RRF 1.000 / 0.889；**混合+特征重排 1.000 / 0.900**。hybrid_rerank−BM25 的 MRR 差 +0.0500，95% CI [+0.0000, +0.1333]，2 胜 0 负 13 平 → CI 含 0，**仍不能声称显著改善**。
+- **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题，无回答层 LLM 判分）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试，35 passed）。
+
+详见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md) 与 [retrieval_holdout_b_v0.md](eval/reports/retrieval_holdout_b_v0.md)。
 
 ### 离线抽取基线的门控（holdout 诊断，不是回答准确率）
 

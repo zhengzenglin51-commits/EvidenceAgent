@@ -1,0 +1,44 @@
+# Holdout B — 新增 15 道可回答题（2026-12-20，补充集）
+
+- 题面文件：`eval/test_questions.holdout_b_v0.jsonl`（15 条，全部 answerable，id `b001`–`b015`）
+- 复评报告：`eval/reports/retrieval_holdout_b_v0.{json,md}`
+- 校验：`python scripts/validate_questions.py eval/test_questions.holdout_b_v0.jsonl` → `questions: 15 failures: 0`, `quotes without a chunk match: 0`, `answerable: 15 unanswerable: 0`
+- 去重：和 dev + holdout 的 100 条题面合起来 total 115 / unique 115（无完全相同题面）。
+
+> **这不是盲测，也不是新的人工金标**：15 题由本轮 agent 看过教程原文后新写，quote 来自 pinned FastAPI 中文教程原文，gold 由同一套 `gold_chunks_by_question` quote 映射得到。未人工复核；只作为「扩 holdout」的补充诊断，**不替换**原 locked holdout（35 可回答 + 15 不可回答，主结果 32/35）。
+
+## 新题覆盖（question_type）
+
+fact 5 · how_to 6 · behavior 4。来源文档：background-tasks、metadata、server-sent-events、cors、testing、response-model、frontend、query-params-str-validations、path-params-numeric-validations。
+
+## 检索复评（同一 4 个现成模式，未调参）
+
+`python -m evidence_agent.cli eval --questions eval/test_questions.holdout_b_v0.jsonl --stem retrieval_holdout_b_v0`
+
+| 模式 | Hit@1 | Hit@5 | Recall@5 | MRR@10 | nDCG@10 | Misses |
+|---|---:|---:|---:|---:|---:|---:|
+| bm25 | 0.733 | 1.000 | 1.000 | 0.850 | 0.882 | 0 |
+| vector | 0.400 | 0.867 | 0.833 | 0.602 | 0.678 | 0 |
+| hybrid | 0.800 | 1.000 | 0.967 | 0.889 | 0.886 | 0 |
+| hybrid_rerank | 0.800 | 1.000 | 0.967 | 0.900 | 0.910 | 0 |
+
+- hybrid_rerank − BM25 的 MRR@10 差：+0.0500，95% CI [+0.0000, +0.1333]，2 胜 / 0 负 / 13 平 → CI 下界为 0（含 0），按保守口径**仍不能声称显著改善**；n=15 很小。
+- 这和原 holdout 的结论方向一致：BM25 是强 baseline，hybrid_rerank 的点估计略高但不足以声称显著。
+- 本集只含可回答题，无拒答评估；只做检索复评，未跑回答层（LLM 判分）。
+
+## 顺带修复
+
+`render_report_md` 原来把「35-question」「50-question」「15 unanswerable」写死在模板里，套到新集上会生成错误说明。已改为按 `report["dataset"]` 的 n_answerable / n_total / n_unanswerable 动态输出，并加 `tests/test_evaluation.py::test_render_report_md_uses_dataset_counts`；pytest **35 passed**（原 34 + 1）。旧报告未重新生成（保留生成当时原文）。
+
+## 复现
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_questions.py eval\test_questions.holdout_b_v0.jsonl
+.\.venv\Scripts\python.exe -m evidence_agent.cli eval --questions eval\test_questions.holdout_b_v0.jsonl --stem retrieval_holdout_b_v0
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+## 下一步
+
+- 若要把它当正式第二套 holdout，需先冻结并做人工复核/回答层评测；当前只能算 15 道补充题。
+- 未做新题的回答层（LLM judge）与不可回答题。
