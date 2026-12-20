@@ -43,6 +43,7 @@ fact 5 · how_to 6 · behavior 4。来源文档：background-tasks、metadata、
 - 唯一未作答 **b014**（问 Query 的 deprecated 与 include_in_schema）：它的 gold 有 2 个 chunk（`query-params-str-validations::019`、`::020`）；hybrid_rerank top-5 只命中 `::020`（first gold rank 1），缺 `::019` → 模型说证据不足。可能是 top-5 证据覆盖不全（**未调**）。
 - 同一 `deepseek-chat` 主判、单次运行；**无第二评审、无重复运行、未人工复核、非盲测**。不能与原 locked holdout 的 32/35 并表当主结果。
 - 原始报告：`eval/reports/answer_deepseek_holdout_b_v0.{json,md}`。
+- **第二评审（21:30）**：`deepseek-reasoner` 同 rubric 复判 14 条已作答样本：correct 14 vs 14、citations_support 14 vs 14，**均 14/14 一致（Cohen's κ=1.0）**，无分歧 id，errors=0，tokens 12,240。仍是同 provider 家族 LLM judge，不是人工金标；b014 未作答，未进入二审。原件 `eval/reports/answer_deepseek_holdout_b_judge2_v0.{json,md}`。
 
 ## 顺带修复
 
