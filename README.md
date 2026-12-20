@@ -33,7 +33,7 @@
  - **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。首次实测（holdout 32/35→34/35 correct，引用支持 33/33→34/35，answer tokens +68.6%；第二评审 35/35 一致；单次、不显著）见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **两种回答模式**：`extractive` 离线抽取基线（无需 Key，可复现）；`deepseek` JSON 生成 + 引用编号校验（需要 Key）。
 - **可演示界面**：EvidenceAgent Console（默认 `serve` 端口 8000；本次运行截图临时用 8765），支持 SSE 阶段事件、证据卡片、引用点击、执行轨迹。
-- **GitHub Actions 测试（2026-12-20）**：`.github/workflows/tests.yml` 在 push / PR 时跑 Python 3.12 → `pip install -e ".[dev]"` → `python -m evidence_agent.cli build`（`chunks.jsonl` 不入库，从 pinned 语料重建 468 chunks）→ `python -m pytest -q`。本地已按同步骤模拟（重建 hash 一致、34 passed）；首次 GitHub Actions 运行 **success**（[run 50613687245](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/runs/50613687245)，2026-12-20，commit `9d028bd`，install / rebuild / pytest 步骤都 success）。
+- **GitHub Actions 测试（2026-12-20）**：`.github/workflows/tests.yml` 在 push / PR 时跑 Python 3.12 → `pip install -e ".[dev]"` → `python -m evidence_agent.cli build`（`chunks.jsonl` 不入库，从 pinned 语料重建 468 chunks）→ `python -m pytest -q`。本地已按同步骤模拟（重建 hash 一致、34 passed）；首次 GitHub Actions 运行 **success**（[run 50613687245](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/runs/50613687245)，2026-12-20，commit `9d028bd`，install / rebuild / pytest 步骤都 success）。2026-12-21 00:00 新增 `tests/test_docs_consistency.py`：README 核心数字与存储报告一致 + README 相对链接均存在 → **39 passed**。
 
 ![EvidenceAgent 回答页](docs/screenshots/answer-deepseek-v0.png)
 
@@ -179,7 +179,7 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 
 - 新题文件：[test_questions.holdout_b_v0.jsonl](eval/test_questions.holdout_b_v0.jsonl)（`b001`–`b015`，15 条全部 answerable）；`validate_questions.py` → 15/15 quote 可映射 gold、0 failures；dev+holdout 100 题 + 这 15 题题面共 115 条全部不重复。
 - 用现成 4 模式复评（未调参）：BM25 Hit@5 1.000 / MRR@10 0.850；TF-IDF 向量 0.867 / 0.602；混合 RRF 1.000 / 0.889；**混合+特征重排 1.000 / 0.900**。hybrid_rerank−BM25 的 MRR 差 +0.0500，95% CI [+0.0000, +0.1333]，2 胜 0 负 13 平 → CI 含 0，**仍不能声称显著改善**。
-- **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试，35 passed）。
+- **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试；当时 35 passed，现在是 39）。
 - **回答层（21:00 补跑，默认单轮）**：**14/15 correct（93.3%）**、14/15 作答（93.3%）、among answered 14/14；引用支持 14/14（judged）；answer 20,067 / judge 11,387 tokens；P50/P95 681.7 / 1185.0 ms。唯一未作答 **b014**：gold 有 2 个 chunk，top-5 只命中 `query-params-str-validations::020` → 证据不足拒答。**同 deepseek-chat judge、单次、非盲测**；不能与原 holdout 的 32/35 并表，也不改主口径。
 - **第二评审（21:30）**：`deepseek-reasoner` 同 rubric 复判 14 条已作答：correct 与 citations_support 均 **14/14 一致（κ=1.0）**、tokens 12,240、errors=0；b014 未作答不进入二审。仍非人工金标。
 - **不可回答 5 题（22:30）**：新增 `test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005：Sentry、fastapi-pagination、i18n、TrustedHostMiddleware、Stripe webhook；语料 0 命中）。默认单轮 → **5/5 拒答（100%）**，errors=0，answer tokens 6,918，P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、无 judge；不改主 holdout 15/15。

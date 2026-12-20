@@ -57,12 +57,13 @@
 12. [x] **holdout-B 不可回答 5 题**：2026-12-20 22:30 轮次 —— `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005，Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook；40 篇语料从词检索 0 命中）；`validate_questions` failures 0。默认单轮 `run_answer_eval --no-judge` → **5/5 拒答**、errors 0、answer tokens 6,918、P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、非盲测、无 judge → 不改变主 holdout 15/15。报告 `answer_deepseek_holdout_b_unanswerable_v0.*`。
 13. [x] **holdout-B 回答层重复运行**：2026-12-20 23:00 轮次 —— 同配置第 2 次 `answer_deepseek_holdout_b_rep2_v0`：仍 **14/15 correct**、14/15 作答、引用支持 14/14；逐题判决 **15/15 一致**（仍 b014 未作答）；answer 文本 9/15 逐字同、cited ids 15/15 同；tokens 20,053 / judge 11,384；P50/P95 1081.9/2365.1ms。仅 2 次、n=15，不能称稳定；未重跑二审。报告 `holdout_b_repeat_v0.md`。
 14. [x] **cross-encoder hybrid_rerank top-30 池**：2026-12-20 23:30 轮次 —— `run_cross_encoder_hybridpool_top30_ab.py`（pool=`retriever.search(q,'hybrid_rerank',top_k=30)`，35×30=1050 对，bge-reranker-base CPU 287.96s/5.8min）：**MRR .752、Hit@1 .571、Hit@5 .971、nDCG .784、misses 1** → 比同 pool baseline .855 低，未改善；vs baseline MRR −.1025 CI [−.2175,+.0213]（5胜11负19平）含 0。**两个 top-30 池都测完，均 negative**。报告 `cross_encoder_hybridpool_top30_ab_holdout_v0.md`。
+15. [x] **全仓数据一致性回归**：2026-12-21 00:00 轮次 —— 新增 `tests/test_docs_consistency.py`（4 tests）：README 主 holdout 32/35、15/15、33/33、65,906、29,106、延迟；tool loop 34/35、111,125、延迟；holdout-B 14/15、20,067、5/5 拒答；检索 0.855/0.842/0.914、holdout-B .900/1.000、embedding .713 都与 `eval/reports/*.json` 对齐；README 39 个相对链接都存在。**pytest 39 passed**（35 + 4）。
 
 ## 保护清单（任何轮次都不变）
 
 - 命中 holdout：32/35 = 91.4%（LLM judge correct）；32/33 = 97.0%（among answered）；15/15 拒答；主 judge 33/33 引用支持、第二评审 32/33；h023 是主审 correct=false 且引用支持分歧；h033 边界偏宽。
 - BM25 MRR@10 0.842，rerank 0.855，差 +0.013，bootstrap 95% CI 含 0，不能声称显著优于 BM25；3 个回答失败 = 3 个 top-5 miss。
-- 34 pytest（2026-12-20 v0.4：27 原有 + 7 tool-loop）；40 篇文档；468 chunks；233 includes/164 docs_src。
+- 39 pytest（2026-12-21：27 原有 + 7 tool-loop + 1 render 测试 + 4 docs 一致性测试）；40 篇文档；468 chunks；233 includes/164 docs_src。
 - v0.4 tool loop（opt-in，2026-12-20 单次）：holdout **34/35 correct（+2）**、35/35 作答、15/15 拒答、引用支持 **34/35**、dev 35/35；主判 deepseek-chat 非人工、**不显著**；成本 answer tokens **+68.6%**；deepseek-reasoner 第二评审 correct/引用支持均 **35/35 一致（κ=1.0）**。不要把 34/35 写成主结果或稳定结论。
 - v0.5 embedding A/B（holdout，单次）：BGE-small-zh embedding-only Hit@5 35/35、MRR@10 .713 < hybrid_rerank .855；RRF(BM25,BGE) MRR .852（CI 含 0）、Hit@5 35/35、nDCG .864；不得声称显著优于现行。
 - v0.6 cross-encoder（holdout，缩减 top-10）：bge-reranker-base 重排 RRF(BM25,BGE) top-10 → MRR .789（低于前值 .852 / 现行 .855）、Hit@1 .629、Hit@5 .971 → **未改善**；top-30 双池尝试无数字被终止。不得声称 cross-encoder 有提升。
