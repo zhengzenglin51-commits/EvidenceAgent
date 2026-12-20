@@ -60,4 +60,14 @@ fact 5 · how_to 6 · behavior 4。来源文档：background-tasks、metadata、
 ## 下一步
 
 - 若要把它当正式第二套 holdout，需先冻结并做人工复核；当前只能算 15 道补充题。
-- 回答层已在 21:00 补跑（14/15 correct）；**未做不可回答题，也没有第二评审/重复/人工复核**。
+- 回答层已在 21:00 补跑（14/15 correct）；不可回答 5 题在 22:30 补跑（5/5 拒答）；仍没有重复/人工复核。
+
+## 不可回答 5 题（22:30 补）
+
+- 新文件：`eval/test_questions.holdout_b_unanswerable_v0.jsonl`（`bu001`–`bu005`，全部 `answerable=false`，`source_files=[]`、`evidence_quotes=[]`、`reference_answer=""`）。`validate_questions.py` → questions 5, failures 0, answerable 0 / unanswerable 5。
+- 主题：Sentry 接入、fastapi-pagination 分页依赖、i18n 多语言错误、TrustedHostMiddleware、Stripe webhook 签名校验。用 `Select-String -SimpleMatch` 在 40 篇语料检索：Sentry / fastapi-pagination / 国际化 / i18n / TrustedHostMiddleware / Stripe / webhook 都是 0 命中（Celery 有 1 次只是提到可换用，不采用该题）。
+- 跑：`python scripts/run_answer_eval.py --questions eval/test_questions.holdout_b_unanswerable_v0.jsonl --stem answer_deepseek_holdout_b_unanswerable_v0 --no-judge`
+- 结果：**5/5 拒答（unanswerable_refusal_rate = 1.0）**，errors=0，answer tokens 6,918，延迟 P50/P95 424.4 / 1203.2 ms。每条回答都是「当前已收录的教程中没有足够证据回答该问题。」
+- Caveats：只 5 题、AI 起草、未人工复核、非盲测；没有 judge（全是拒答，无需 judge，也没有 judge 判分）；不能据此给出统计显著的拒答率，也不改变主 holdout 的 15/15。
+- 原始报告：`eval/reports/answer_deepseek_holdout_b_unanswerable_v0.{json,md}`。
+

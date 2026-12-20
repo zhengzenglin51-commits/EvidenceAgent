@@ -21,6 +21,8 @@
 > v0.9（2026-12-20）：**扩 holdout**：新增 15 道可回答的 holdout-B 题（quote 程序校验 15/15 映射 gold，题面无重复），4 模式复评 **hybrid_rerank Hit@5 1.000 / MRR@10 0.900**、BM25 1.000 / 0.850（差 +0.050，CI 含 0，不显著）；**非盲测、未人工复核、不替换主结果**。见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)。
 >
 > v0.9 回答层（21:00）：holdout-B 默认单轮 **14/15 correct**（93.3%）、14/15 作答、引用支持 14/14；b014 因 top-5 只覆盖 2 个 gold 中的 1 个而拒答。主判 deepseek-chat + 第二评审 deepseek-reasoner 14/14 一致（κ=1.0）；单次、非盲测、未人工复核。
+>
+> v0.9 不可回答（22:30）：新增 5 道语料外问题 → **5/5 拒答**（Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook）。仅 5 题、AI 起草、未人工复核。
 
 ## 现在有什么
 
@@ -179,6 +181,7 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 - **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试，35 passed）。
 - **回答层（21:00 补跑，默认单轮）**：**14/15 correct（93.3%）**、14/15 作答（93.3%）、among answered 14/14；引用支持 14/14（judged）；answer 20,067 / judge 11,387 tokens；P50/P95 681.7 / 1185.0 ms。唯一未作答 **b014**：gold 有 2 个 chunk，top-5 只命中 `query-params-str-validations::020` → 证据不足拒答。**同 deepseek-chat judge、单次、非盲测**；不能与原 holdout 的 32/35 并表，也不改主口径。
 - **第二评审（21:30）**：`deepseek-reasoner` 同 rubric 复判 14 条已作答：correct 与 citations_support 均 **14/14 一致（κ=1.0）**、tokens 12,240、errors=0；b014 未作答不进入二审。仍非人工金标。
+- **不可回答 5 题（22:30）**：新增 `test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005：Sentry、fastapi-pagination、i18n、TrustedHostMiddleware、Stripe webhook；语料 0 命中）。默认单轮 → **5/5 拒答（100%）**，errors=0，answer tokens 6,918，P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、无 judge；不改主 holdout 15/15。
 
 详见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)、[retrieval_holdout_b_v0.md](eval/reports/retrieval_holdout_b_v0.md) 与 [answer_deepseek_holdout_b_v0.md](eval/reports/answer_deepseek_holdout_b_v0.md)。
 

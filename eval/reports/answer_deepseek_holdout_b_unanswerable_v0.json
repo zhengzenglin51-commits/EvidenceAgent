@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-20T14:30:38.815063+00:00",
+  "mode": "deepseek",
+  "judge": null,
+  "dataset": {
+    "path": "eval\\test_questions.holdout_b_unanswerable_v0.jsonl",
+    "sha256": "ba5ccc06a21ca6b5034152843161a4956d446f43ec07980b3077b625a49b1804"
+  },
+  "metrics": {
+    "n_total": 5,
+    "n_answerable": 0,
+    "n_unanswerable": 5,
+    "answerable_answered": 0,
+    "answerable_answered_rate": 0,
+    "unanswerable_refused": 5,
+    "unanswerable_refusal_rate": 1.0,
+    "answer_correct_count": null,
+    "answer_accuracy_all_answerable": null,
+    "answer_accuracy_among_answered": null,
+    "judged_count": 0,
+    "citation_support_count": null,
+    "citation_support_rate_among_answered": null,
+    "errors": 0,
+    "latency_p50_ms": 424.4,
+    "latency_p95_ms": 1203.2,
+    "total_answer_tokens": 6918,
+    "total_judge_tokens": 0
+  },
+  "rows": [
+    {
+      "id": "bu001",
+      "question": "生产环境的 FastAPI 应用要接入 Sentry 做异常上报，应该怎么初始化 SDK 并配置 DSN？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1203.2,
+      "model_usage": {
+        "prompt_tokens": 1159,
+        "completion_tokens": 37,
+        "total_tokens": 1196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1159
+      },
+      "trace_steps": 3
+    },
+    {
+      "id": "bu002",
+      "question": "怎么在 FastAPI 里使用 fastapi-pagination 给列表接口做分页参数的通用依赖？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 373.8,
+      "model_usage": {
+        "prompt_tokens": 1833,
+        "completion_tokens": 37,
+        "total_tokens": 1870,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1833
+      },
+      "trace_steps": 3
+    },
+    {
+      "id": "bu003",
+      "question": "FastAPI 怎么做 i18n（国际化），按请求的 Accept-Language 返回不同语言的错误消息？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 349.3,
+      "model_usage": {
+        "prompt_tokens": 1309,
+        "completion_tokens": 37,
+        "total_tokens": 1346,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1309
+      },
+      "trace_steps": 3
+    },
+    {
+      "id": "bu004",
+      "question": "怎么给 FastAPI 应用加 TrustedHostMiddleware 来只允许特定 Host 请求头访问？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 424.4,
+      "model_usage": {
+        "prompt_tokens": 1213,
+        "completion_tokens": 37,
+        "total_tokens": 1250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1213
+      },
+      "trace_steps": 3
+    },
+    {
+      "id": "bu005",
+      "question": "FastAPI 如何接收并验证 Stripe 的 webhook 回调，并校验签名？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 477.2,
+      "model_usage": {
+        "prompt_tokens": 1219,
+        "completion_tokens": 37,
+        "total_tokens": 1256,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1219
+      },
+      "trace_steps": 3
+    }
+  ]
+}

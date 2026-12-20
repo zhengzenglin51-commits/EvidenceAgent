@@ -54,6 +54,7 @@
 9. [x] **holdout-B 回答层复评**：2026-12-20 21:00 轮次 —— `answer_deepseek_holdout_b_v0`（默认单轮，deepseek-chat judge）：14/15 correct（93.3%）、14/15 作答、among answered 14/14、citations_support 14/14；answer 20,067 / judge 11,387 tokens；P50/P95 681.7/1185.0ms。唯一未作答 b014（gold 2 个 chunk，top5 只命中 020）。同 judge、单次、无第二评审/重复、非盲测、未人工复核 → 不改主口径。
 10. [x] **holdout-B 第二评审**：2026-12-20 21:30 轮次 —— `run_second_judge.py --report eval/reports/answer_deepseek_holdout_b_v0.json --stem answer_deepseek_holdout_b_judge2_v0`：14 条已作答，correct 14 vs 14、citations_support 14 vs 14，**均 14/14 一致（κ=1.0）**，无分歧 id，errors=0，tokens 12,240；b014 未作答不进二审。非人工金标。
 11. [x] **cross-encoder top-30 单池重试**：2026-12-20 22:00 轮次 —— 只跑 RRF(BM25,BGE) top-30 池（`run_cross_encoder_top30_ab.py`；35×30=1050 对，bge-reranker-base CPU 12.4 min）：**MRR .757、Hit@1 .571、Hit@5 .971、nDCG .787、misses 1** → 比 top-10 CE (.789) 更差、未改善；vs hybrid_rerank MRR −.0977 CI [−.2095,+.0243] 含 0（不显著，方向负）。**hybrid_rerank top-30 池仍未做**（不再尝试全双池）。报告 `cross_encoder_top30_ab_holdout_v0.md`。
+12. [x] **holdout-B 不可回答 5 题**：2026-12-20 22:30 轮次 —— `eval/test_questions.holdout_b_unanswerable_v0.jsonl`（bu001–bu005，Sentry / fastapi-pagination / i18n / TrustedHostMiddleware / Stripe webhook；40 篇语料从词检索 0 命中）；`validate_questions` failures 0。默认单轮 `run_answer_eval --no-judge` → **5/5 拒答**、errors 0、answer tokens 6,918、P50/P95 424.4/1203.2ms。仅 5 题、AI 起草、未人工复核、非盲测、无 judge → 不改变主 holdout 15/15。报告 `answer_deepseek_holdout_b_unanswerable_v0.*`。
 
 ## 保护清单（任何轮次都不变）
 
@@ -72,4 +73,5 @@
 - v0.9b holdout-B 回答层（2026-12-20 21:00，默认单轮，n=15）：**14/15 correct**、14/15 作答、citations_support 14/14；b014 未作答（gold 2 个 chunk、top5 只 1 个）。同 judge、单次、非盲测、未人工复核；不得与原 holdout 32/35 并表当主结果。
 - v0.9b holdout-B 第二评审（2026-12-20 21:30）：14 条已作答，correct 与 citations_support 均 14/14 一致（κ=1.0），tokens 12,240；仍非人工金标；b014 未作答未审。
 - v0.7 CE top-30 单池重试（2026-12-20 22:00，仅 RRF 池）：MRR .757、Hit@1 .571、Hit@5 .971 → 未改善，比 top-10 CE 更差；vs hybrid_rerank −.0977 CI [−.2095,+.0243] 含 0。hybrid_rerank top-30 池未做。
+- v0.9b holdout-B 不可回答 5 题（2026-12-20 22:30）：5/5 拒答，errors 0，tokens 6,918；仅 5 题、AI 起草、未人工复核、非盲测、无 judge，不改主 holdout 15/15。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。
