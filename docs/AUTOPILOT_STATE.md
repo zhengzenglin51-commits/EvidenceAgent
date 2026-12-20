@@ -1,15 +1,15 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-21 01:35 +08:00
+updated: 2026-12-21 02:04 +08:00
 
 ## 当前状态
 
-- HEAD: 7cd5634（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: e8ff8e3（main == origin/main；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：零分母 rate 的 bug 修复（01:30）—— `src/evidence_agent/answer_eval.py` 的 `summarize_answer_rows` 在 `n_answerable==0` 或 `n_unanswerable==0` 时原先把对应 rate 写成 `0`（像真的 0%），现改为 `None`。同步 3 份 holdout-B 报告的 metrics：`answer_deepseek_holdout_b_v0` / `_rep2` 的 `unanswerable_refusal_rate` 0→null；`answer_deepseek_holdout_b_unanswerable_v0` 的 `answerable_answered_rate` 0→null；其余数字未动。新增 `tests/test_answer_eval.py::test_summarize_answer_rows_zero_denominator_rates_are_none` → **40 passed**。
+- 最新：仓库卫生回归（02:00）—— 新增 `tests/test_repo_hygiene.py`（2 tests）：`.env` 不在 `git ls-files`、`.venv/` 无 tracked 文件，且 `.env` / `.venv/x` 被 `git check-ignore`；327 个 tracked 文本（≤2MB、跳二进制）无 `sk-…` / `ghp_…` / PRIVATE KEY 常见模式 → **42 passed**。另外复核了 01:30 修复后的 CI：runs 50657110346 (7cd5634) 与 50657196259 (28cf950) 都 success。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
-- 候选队列 1–18 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
-- Tests: 40 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
+- 候选队列 1–19 全部 [x]。仍未做：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
+- Tests: 42 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
 ## 候选队列状态
@@ -31,6 +31,7 @@ updated: 2026-12-21 01:35 +08:00
 - [x] GitHub Actions 最新状态复核 — main 最近 20 runs 20/20 success；最新 run 50647519418 success
 - [x] 作品集文档晚补 — portfolio README / POST_V2_UPDATES / INTERVIEW_QA md+html 同步 20:30 后结果
 - [x] 零分母 rate 返回 null — answer_eval fix + 3 报告 metrics + 1 测试 → 40 passed
+- [x] 仓库卫生回归 — repo hygiene 2 tests（.env/.venv 未 tracked/ignore，无 secret 模式）→ 42 passed
 - 建议下一步：真人填 v0.7 抽检表（0/15）；真声重录；没有更多已验证的新实验。
 
 ## 自动推进日志
@@ -56,4 +57,5 @@ updated: 2026-12-21 01:35 +08:00
 - 2026-12-21 00:00–00:05 — 第 18 轮：全仓数据一致性回归；39 passed；commit a8c4b6d；微信 00:01。
 - 2026-12-21 00:30–00:36 — 第 19 轮：GitHub Actions 最新状态复核（20/20 success）；commit db95136；微信 00:31。
 - 2026-12-21 01:00–01:05 — 第 20 轮：作品集文档晚补；commit bfedf62 / cb32860 / 3de0886；微信 01:01。
-- 2026-12-21 01:30–01:35 — 第 21 轮：修 `summarize_answer_rows` 零分母 rate 0→None（`answer_eval.py`）；同步 3 份 holdout-B 报告的 metrics(2 个 refusal_rate + 1 个 answered_rate)，其余数字不动；新增回归测试 → pytest **40 passed**。commit `7cd5634` 已 push，`git ls-remote` == HEAD。窗口最小化→show()→01:31 微信已发截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-21 01:30–01:35 — 第 21 轮：修 `summarize_answer_rows` 零分母 rate 0→None；3 报告 metrics 同步；新增测试 → 40 passed；commit 7cd5634 / 28cf950；微信 01:31。
+- 2026-12-21 02:00–02:04 — 第 22 轮：仓库卫生回归。新增 `tests/test_repo_hygiene.py`（2 tests：`.env`/`.venv` 未 tracked 且 ignore、tracked 文本无常见 secret 模式）；pytest **42 passed**。另复核 01:30 修复后 CI runs 50657110346 / 50657196259 success。commit `e8ff8e3` 已 push，`git ls-remote` == HEAD。窗口最小化→show()→02:01 微信已发截图确认→切回小瓜瓜→UIA 最小化。
