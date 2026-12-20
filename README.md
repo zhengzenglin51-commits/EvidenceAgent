@@ -11,11 +11,13 @@
 > 状态：v0.3 / Day 3 可运行增量。评测时配置了本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
 >
 > v0.4（2026-12-20）：**opt-in 有界 `search_docs` tool loop 实验**（默认关闭）已实现并完成 dev→holdout 首轮真实 LLM 对比：holdout 32/35→34/35 correct（主判 deepseek-chat，第二评审 deepseek-reasoner 35/35 一致；单次、不显著），answer tokens +68.6%；主结果口径仍是默认单轮的 32/35。见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+>
+> v0.5（2026-12-20）：**真实预训练 embedding A/B（holdout）**：BGE-small-zh embedding-only Hit@5 1.000（35/35）但 MRR@10 0.713，低于现行 hybrid_rerank 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0，不显著）、Hit@5 1.000。未改默认检索，未做 cross-encoder。见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
 
 ## 现在有什么
 
 - **固定语料**：FastAPI 官方中文文档 `tutorial` 40 篇，commit `be154114d8e42cb8700f6da5e674581ee45acca0`（0.168.3），40 篇文档切为 **468 个证据块**（标题感知；展开 233 处 include、164 个去重 docs_src 文件）。
-- **四种可对比检索**：BM25、字符 n-gram TF-IDF → SVD 向量、RRF 混合、特征重排。
+- **四种可对比检索**：BM25、字符 n-gram TF-IDF → SVD 向量、RRF 混合、特征重排。v0.5 另做了 BGE-small-zh 真实 embedding 的 holdout A/B（检索侧实验，未改默认检索）。
 - **真实评测**：两套各 50 题（dev + 独立 holdout，各 35 可回答 + 15 不可回答）；检索侧有 Hit@1/5、Recall@5、MRR@10、nDCG@10、P50/P95 延迟。
 - **回答编排**：`检索 → 证据 → 回答 → 引用校验 → 拒答`；产出答案、引用 JSON、证据列表与 trace。
  - **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。首次实测（holdout 32/35→34/35 correct，引用支持 33/33→34/35，answer tokens +68.6%；第二评审 35/35 一致；单次、不显著）见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
@@ -114,6 +116,20 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 
 完整报告：[eval/reports/retrieval_holdout_v0.md](eval/reports/retrieval_holdout_v0.md)。
 
+### 真实 embedding A/B · holdout（v0.5 实验，2026-12-20）
+
+`BAAI/bge-small-zh-v1.5`（512 维，CPU，cosine；文本构造与 TF-IDF 相同）在同一 locked holdout 35 题上对比现行检索（未调参、未改默认模式）：
+
+| 模式 | Hit@1 | Hit@5 | Recall@5 | MRR@10 | nDCG@10 |
+|---|---:|---:|---:|---:|---:|
+| 混合 + 特征重排（现行主结果） | 0.800 | 0.914 | 0.862 | 0.855 | 0.841 |
+| **BGE-small-zh embedding-only** | 0.514 | **1.000** | 0.924 | 0.713 | 0.756 |
+| RRF(BM25, BGE)（探索） | 0.743 | **1.000** | 0.962 | 0.852 | 0.864 |
+
+- embedding-only 把 3 个 top-5 miss 全拉回 top-5（Hit@5 35/35；h007/h017/h023 排第 3/2/3），但 Hit@1 18/35 vs 28/35、MRR@10 0.713 vs 0.855 → **不能声称胜过现行 hybrid_rerank**（配对 bootstrap CI [−0.248, −0.041] 全在 0 以下）。
+- 探索性 RRF(BM25, BGE) 的 MRR 0.852 与现行 0.855 持平（差 −0.0025，CI 含 0，不显著），Hit@5 35/35、nDCG@10 0.864 更高（+3 的 Hit@5 提升 exact McNemar p=0.25，也不显著）。**未做 cross-encoder、未接默认模式、未做回答层评测**。
+- 延迟粗测：query embedding 中位 9.6 ms（P95 12.7 ms）；468 chunks 编码 15.03 s。详见 [embedding_ab_holdout_v0.md](eval/reports/embedding_ab_holdout_v0.md)。
+
 ### 开发集检索（用于找问题，不用来吹成绩）
 
 | 模式 | Hit@5 | MRR@10 |
@@ -179,6 +195,7 @@ evidence-agent/
   scripts/run_answer_eval.py    # 回答层评测命令入口
   scripts/run_second_judge.py   # deepseek-reasoner 同 rubric 第二评审
   scripts/run_tool_loop_probe.py  # v0.4 oracle rewrite 上限探针（不是成绩）
+  scripts/run_embedding_ab.py   # v0.5 BGE-small-zh 真实 embedding holdout A/B
   docs/                         # 架构、Day1–4 记录、演示脚本、作品集、简历草稿
   tests/                        # 34 tests (27 + 7 tool-loop)
 ```
@@ -193,11 +210,11 @@ evidence-agent/
 
 **2026-12-20 已发布：** GitHub 公开仓库 <https://github.com/zhengzenglin51-commits/EvidenceAgent>；3 分钟演示视频；简历 v5 的 GitHub 链接；作品集 v2 + 第二评审（deepseek-reasoner，同 rubric）。
 
-**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；tool-loop 重复运行一致性；扩充 held-out 题量；真声重录演示。
+**还能继续做：** 人工逐题复核 LLM judge；cross-encoder 重排 A/B（真实 embedding A/B 已于 v0.5 完成）；tool-loop 重复运行一致性；扩充 held-out 题量；真声重录演示。
 
 ## 局限
 
-- 检索的向量基线是字符 n-gram TF-IDF + SVD，不是预训练 embedding；特征重排是透明规则，不是 cross-encoder，其权重在首轮评测前固定，未做超参搜索。
+- 默认检索的向量基线是字符 n-gram TF-IDF + SVD（不是预训练 embedding）。v0.5 在 holdout 上另测了 BAAI/bge-small-zh-v1.5：embedding-only Hit@5 1.000 / MRR@10 0.713，低于现行 hybrid_rerank 的 0.855；探索性 RRF(BM25,BGE) MRR 0.852（CI 含 0）。特征重排仍是透明规则，不是 cross-encoder；未做 cross-encoder A/B。
 - 检索延迟是单机、暖机后、每条问题 3 次进程内 `search` 的中位数；不含索引构建（约 1.5 s）、回答时间、网络或 UI。P50/P95 会随运行波动。
 - 两套各 50 题均由 AI 起草并程序校验 quote 可命中；holdout 未用于调参，但尚未经过人工复核。
 - 当前代表性数字是 **holdout**：检索 Hit@5 0.914、rerank MRR@10 0.855（CI 含 0）；回答正确 32/35（LLM-as-judge）。dev（Hit@5 1.000、回答 34/35）更乐观，不引用它作为泛化成绩。

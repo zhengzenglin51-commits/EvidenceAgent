@@ -1,0 +1,1896 @@
+{
+  "generated_at": "2026-12-20T09:06:06.441066+00:00",
+  "experiment": "v0.5 real pretrained embedding A/B on locked holdout",
+  "dataset": {
+    "path": "test_questions.v0.jsonl",
+    "n_total": 50,
+    "n_answerable": 35
+  },
+  "embedding_model": {
+    "name": "BAAI/bge-small-zh-v1.5",
+    "device": "cpu",
+    "dim": 512,
+    "max_seq_length": 512,
+    "normalize_embeddings": true,
+    "similarity": "cosine (dot of L2-normalized embeddings)",
+    "text": "Chunk.retrieval_text() = doc_title + heading path + chunk text (same as TF-IDF)",
+    "query_prompt": "none (model prompts.query is empty for bge-small-zh-v1.5)"
+  },
+  "timing_seconds": {
+    "model_load": 2.57,
+    "chunk_encode_468": 15.03,
+    "query_encode_35": 0.24
+  },
+  "latency_ms": {
+    "embedding_query_median_of_3_per_q": 9.6,
+    "embedding_query_p95": 12.7,
+    "baseline_hybrid_rerank_p50_p95_from_report": [
+      5.98,
+      6.598
+    ]
+  },
+  "summary": {
+    "baseline_bm25": {
+      "n": 35,
+      "hit_at_1": 0.7714,
+      "hit_at_5": 0.9143,
+      "recall_at_5": 0.8619,
+      "mrr_at_10": 0.8417,
+      "ndcg_at_10": 0.839,
+      "misses": 1
+    },
+    "baseline_vector_tfidf_svd": {
+      "n": 35,
+      "hit_at_1": 0.5429,
+      "hit_at_5": 0.8571,
+      "recall_at_5": 0.7571,
+      "mrr_at_10": 0.6817,
+      "ndcg_at_10": 0.6944,
+      "misses": 1
+    },
+    "baseline_hybrid_rerank": {
+      "n": 35,
+      "hit_at_1": 0.8,
+      "hit_at_5": 0.9143,
+      "recall_at_5": 0.8619,
+      "mrr_at_10": 0.8549,
+      "ndcg_at_10": 0.8406,
+      "misses": 1
+    },
+    "embedding_bge_small_zh": {
+      "n": 35,
+      "hit_at_1": 0.5143,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9238,
+      "mrr_at_10": 0.7129,
+      "ndcg_at_10": 0.7562,
+      "misses": 0
+    },
+    "rrf_bm25_embedding_bge": {
+      "n": 35,
+      "hit_at_1": 0.7429,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9619,
+      "mrr_at_10": 0.8524,
+      "ndcg_at_10": 0.8642,
+      "misses": 0
+    }
+  },
+  "paired_bootstrap_vs_mrr10": {
+    "embedding_minus_vector_mrr10": {
+      "mean_diff": 0.0312,
+      "ci95_low": -0.0762,
+      "ci95_high": 0.1333,
+      "wins": 12,
+      "losses": 7,
+      "ties": 16
+    },
+    "embedding_minus_hybrid_rerank_mrr10": {
+      "mean_diff": -0.142,
+      "ci95_low": -0.2479,
+      "ci95_high": -0.0405,
+      "wins": 5,
+      "losses": 11,
+      "ties": 19
+    },
+    "rrf_bm25_embedding_minus_hybrid_rerank_mrr10": {
+      "mean_diff": -0.0025,
+      "ci95_low": -0.093,
+      "ci95_high": 0.0943,
+      "wins": 5,
+      "losses": 5,
+      "ties": 25
+    }
+  },
+  "per_question": {
+    "embedding_bge_small_zh": [
+      {
+        "question_id": "h001",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-fields::003",
+          "body-fields::001",
+          "path-params-numeric-validations::010",
+          "path-params-numeric-validations::003",
+          "body-fields::002",
+          "schema-extra-example::004",
+          "path-params-numeric-validations::007",
+          "path-params-numeric-validations::001",
+          "body::010",
+          "body-multiple-params::004"
+        ],
+        "gold_ids": [
+          "body-fields::003"
+        ]
+      },
+      {
+        "question_id": "h002",
+        "question_type": "fact",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "cookie-param-models::007",
+          "cookie-param-models::005",
+          "cookie-param-models::004",
+          "cookie-param-models::001",
+          "cookie-param-models::002",
+          "cookie-param-models::006",
+          "cookie-params::004",
+          "query-param-models::007",
+          "cookie-params::003",
+          "cookie-param-models::003"
+        ],
+        "gold_ids": [
+          "cookie-param-models::005"
+        ]
+      },
+      {
+        "question_id": "h003",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "extra-data-types::002",
+          "request-form-models::010",
+          "extra-models::011",
+          "request-form-models::004",
+          "request-form-models::002",
+          "query-param-models::006",
+          "response-model::013",
+          "response-model::012",
+          "request-forms::005",
+          "request-forms::004"
+        ],
+        "gold_ids": [
+          "extra-data-types::002"
+        ]
+      },
+      {
+        "question_id": "h004",
+        "question_type": "fact",
+        "first_gold_rank": 5,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.2,
+        "ndcg_at_10": 0.3869,
+        "top10": [
+          "request-files::011",
+          "request-forms-and-files::004",
+          "request-files::003",
+          "request-files::008",
+          "request-forms-and-files::003",
+          "request-files::005",
+          "request-files::004",
+          "request-forms-and-files::002",
+          "request-files::009",
+          "request-files::010"
+        ],
+        "gold_ids": [
+          "request-forms-and-files::003"
+        ]
+      },
+      {
+        "question_id": "h005",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.7977,
+        "top10": [
+          "response-status-code::001",
+          "path-operation-configuration::002",
+          "path-operation-configuration::007",
+          "extra-models::011",
+          "response-model::019",
+          "response-model::017",
+          "response-model::020",
+          "response-model::013",
+          "response-status-code::002",
+          "path-operation-configuration::008"
+        ],
+        "gold_ids": [
+          "response-status-code::001",
+          "response-status-code::002"
+        ]
+      },
+      {
+        "question_id": "h006",
+        "question_type": "fact",
+        "first_gold_rank": 4,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.4307,
+        "top10": [
+          "schema-extra-example::009",
+          "schema-extra-example::012",
+          "schema-extra-example::007",
+          "schema-extra-example::010",
+          "schema-extra-example::014",
+          "schema-extra-example::016",
+          "schema-extra-example::005",
+          "schema-extra-example::011",
+          "first-steps::006",
+          "extra-models::011"
+        ],
+        "gold_ids": [
+          "schema-extra-example::010"
+        ]
+      },
+      {
+        "question_id": "h007",
+        "question_type": "fact",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "handling-errors::011",
+          "handling-errors::004",
+          "sql-databases::008",
+          "handling-errors::003",
+          "path-params::004",
+          "handling-errors::002",
+          "handling-errors::005",
+          "handling-errors::012",
+          "query-params-str-validations::017",
+          "handling-errors::010"
+        ],
+        "gold_ids": [
+          "sql-databases::008"
+        ]
+      },
+      {
+        "question_id": "h008",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "header-params::005",
+          "header-params::006",
+          "handling-errors::006",
+          "handling-errors::005",
+          "response-status-code::001",
+          "response-model::002",
+          "header-params::004",
+          "response-model::020",
+          "query-params-str-validations::014",
+          "body-multiple-params::003"
+        ],
+        "gold_ids": [
+          "header-params::005"
+        ]
+      },
+      {
+        "question_id": "h009",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "bigger-applications::023",
+          "bigger-applications::022",
+          "bigger-applications::015",
+          "bigger-applications::012",
+          "frontend::008",
+          "bigger-applications::006",
+          "frontend::009",
+          "bigger-applications::021",
+          "bigger-applications::008",
+          "bigger-applications::018"
+        ],
+        "gold_ids": [
+          "bigger-applications::022",
+          "bigger-applications::023"
+        ]
+      },
+      {
+        "question_id": "h010",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-multiple-params::004",
+          "body-multiple-params::005",
+          "body-multiple-params::003",
+          "body::004",
+          "body::009",
+          "query-params::001",
+          "body-nested-models::012",
+          "path-params-numeric-validations::003",
+          "body::010",
+          "body-multiple-params::006"
+        ],
+        "gold_ids": [
+          "body-multiple-params::004"
+        ]
+      },
+      {
+        "question_id": "h011",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-nested-models::012",
+          "body-multiple-params::003",
+          "testing::010",
+          "body-fields::005",
+          "body-multiple-params::005",
+          "path-params::001",
+          "body-fields::004",
+          "body::004",
+          "body-nested-models::004",
+          "query-params::001"
+        ],
+        "gold_ids": [
+          "body-nested-models::012"
+        ]
+      },
+      {
+        "question_id": "h012",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "debugging::005",
+          "debugging::002",
+          "debugging::003",
+          "first-steps::014",
+          "first-steps::001",
+          "index::004",
+          "debugging::004",
+          "bigger-applications::025",
+          "first-steps::015",
+          "testing::002"
+        ],
+        "gold_ids": [
+          "debugging::005"
+        ]
+      },
+      {
+        "question_id": "h013",
+        "question_type": "how_to",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "bigger-applications::025",
+          "first-steps::013",
+          "first-steps::014",
+          "first-steps::001",
+          "testing::004",
+          "request-files::002",
+          "frontend::006",
+          "testing::007",
+          "first-steps::023",
+          "path-params-numeric-validations::002"
+        ],
+        "gold_ids": [
+          "first-steps::013"
+        ]
+      },
+      {
+        "question_id": "h014",
+        "question_type": "how_to",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top10": [
+          "handling-errors::002",
+          "handling-errors::010",
+          "handling-errors::014",
+          "response-model::017",
+          "response-status-code::004",
+          "handling-errors::009",
+          "handling-errors::016",
+          "handling-errors::012",
+          "handling-errors::011",
+          "response-status-code::001"
+        ],
+        "gold_ids": [
+          "handling-errors::010",
+          "handling-errors::014"
+        ]
+      },
+      {
+        "question_id": "h015",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "index::004",
+          "first-steps::014",
+          "first-steps::015",
+          "first-steps::023",
+          "debugging::002",
+          "index::005",
+          "first-steps::001",
+          "testing::002",
+          "bigger-applications::025",
+          "frontend::007"
+        ],
+        "gold_ids": [
+          "index::004"
+        ]
+      },
+      {
+        "question_id": "h016",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "metadata::011",
+          "path-params::006",
+          "schema-extra-example::016",
+          "first-steps::005",
+          "header-params::006",
+          "schema-extra-example::012",
+          "path-operation-configuration::008",
+          "path-params::005",
+          "cookie-param-models::007",
+          "frontend::006"
+        ],
+        "gold_ids": [
+          "metadata::011"
+        ]
+      },
+      {
+        "question_id": "h017",
+        "question_type": "how_to",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "path-operation-configuration::001",
+          "path-operation-configuration::008",
+          "query-params-str-validations::019",
+          "path-operation-configuration::009",
+          "path-operation-configuration::006",
+          "bigger-applications::026",
+          "path-params::012",
+          "path-params::017",
+          "body-updates::002",
+          "bigger-applications::009"
+        ],
+        "gold_ids": [
+          "path-operation-configuration::008"
+        ]
+      },
+      {
+        "question_id": "h018",
+        "question_type": "behavior",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "body-updates::008",
+          "body-updates::003",
+          "body-updates::009",
+          "extra-models::007",
+          "body-nested-models::005",
+          "body-updates::002",
+          "bigger-applications::020",
+          "query-params-str-validations::019",
+          "bigger-applications::015",
+          "sql-databases::038"
+        ],
+        "gold_ids": [
+          "body-updates::009"
+        ]
+      },
+      {
+        "question_id": "h019",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "query-params::004",
+          "query-params-str-validations::011",
+          "path-params-numeric-validations::006",
+          "path-params-numeric-validations::007",
+          "query-params-str-validations::009",
+          "query-params-str-validations::004",
+          "path-params-numeric-validations::004",
+          "query-param-models::005",
+          "query-params-str-validations::006",
+          "query-params-str-validations::008"
+        ],
+        "gold_ids": [
+          "query-params::004"
+        ]
+      },
+      {
+        "question_id": "h020",
+        "question_type": "behavior",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "cookie-param-models::003",
+          "cookie-params::003",
+          "cookie-params::002",
+          "cookie-params::004",
+          "cookie-param-models::004",
+          "frontend::008",
+          "metadata::011",
+          "header-params::006",
+          "cookie-param-models::002",
+          "bigger-applications::022"
+        ],
+        "gold_ids": [
+          "cookie-params::003"
+        ]
+      },
+      {
+        "question_id": "h021",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "extra-models::009",
+          "body::003",
+          "extra-models::010",
+          "path-params-numeric-validations::006",
+          "request-forms::001",
+          "schema-extra-example::008",
+          "body::005",
+          "body-nested-models::005",
+          "schema-extra-example::006",
+          "response-model::008"
+        ],
+        "gold_ids": [
+          "extra-models::009"
+        ]
+      },
+      {
+        "question_id": "h022",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "frontend::007",
+          "frontend::002",
+          "frontend::001",
+          "static-files::001",
+          "frontend::010",
+          "frontend::005",
+          "frontend::008",
+          "frontend::006",
+          "first-steps::023",
+          "first-steps::015"
+        ],
+        "gold_ids": [
+          "frontend::007"
+        ]
+      },
+      {
+        "question_id": "h023",
+        "question_type": "behavior",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "path-params::001",
+          "query-params::003",
+          "path-params-numeric-validations::003",
+          "path-params-numeric-validations::004",
+          "query-params::006",
+          "query-params::002",
+          "path-params-numeric-validations::007",
+          "path-params::009",
+          "path-params-numeric-validations::006",
+          "path-params::002"
+        ],
+        "gold_ids": [
+          "path-params-numeric-validations::003"
+        ]
+      },
+      {
+        "question_id": "h024",
+        "question_type": "behavior",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "query-param-models::004",
+          "query-param-models::005",
+          "body-nested-models::003",
+          "query-params-str-validations::014",
+          "body-nested-models::004",
+          "query-params-str-validations::013",
+          "query-params-str-validations::012",
+          "query-params-str-validations::010",
+          "query-param-models::002",
+          "query-params-str-validations::019"
+        ],
+        "gold_ids": [
+          "query-param-models::005"
+        ]
+      },
+      {
+        "question_id": "h025",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "header-param-models::006",
+          "header-param-models::007",
+          "header-param-models::004",
+          "header-params::006",
+          "header-params::004",
+          "header-param-models::008",
+          "header-param-models::005",
+          "cookie-param-models::005",
+          "header-param-models::001",
+          "header-param-models::002"
+        ],
+        "gold_ids": [
+          "header-param-models::006",
+          "header-param-models::007"
+        ]
+      },
+      {
+        "question_id": "h026",
+        "question_type": "compare",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "background-tasks::007",
+          "background-tasks::006",
+          "background-tasks::008",
+          "background-tasks::002",
+          "background-tasks::005",
+          "background-tasks::004",
+          "background-tasks::003",
+          "background-tasks::001",
+          "frontend::008",
+          "frontend::002"
+        ],
+        "gold_ids": [
+          "background-tasks::006"
+        ]
+      },
+      {
+        "question_id": "h027",
+        "question_type": "compare",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top10": [
+          "request-files::011",
+          "request-files::003",
+          "request-files::004",
+          "request-files::005",
+          "request-files::010",
+          "request-forms-and-files::003",
+          "request-files::009",
+          "request-files::008",
+          "request-forms-and-files::004",
+          "request-files::001"
+        ],
+        "gold_ids": [
+          "request-files::003",
+          "request-files::004"
+        ]
+      },
+      {
+        "question_id": "h028",
+        "question_type": "compare",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.3869,
+        "top10": [
+          "path-params::017",
+          "path-params::019",
+          "path-params-numeric-validations::003",
+          "path-params::001",
+          "path-params-numeric-validations::001",
+          "path-params-numeric-validations::004",
+          "path-params::005",
+          "path-params::008",
+          "path-params::002",
+          "path-params-numeric-validations::006"
+        ],
+        "gold_ids": [
+          "path-params::018",
+          "path-params::019"
+        ]
+      },
+      {
+        "question_id": "h029",
+        "question_type": "compare",
+        "first_gold_rank": 4,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.4307,
+        "top10": [
+          "response-model::004",
+          "response-model::020",
+          "response-model::008",
+          "response-model::022",
+          "response-model::012",
+          "response-model::002",
+          "response-model::023",
+          "response-model::021",
+          "response-model::025",
+          "response-model::019"
+        ],
+        "gold_ids": [
+          "response-model::022"
+        ]
+      },
+      {
+        "question_id": "h030",
+        "question_type": "compare",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8772,
+        "top10": [
+          "static-files::003",
+          "static-files::001",
+          "static-files::002",
+          "bigger-applications::024",
+          "static-files::004",
+          "bigger-applications::028",
+          "path-params::006",
+          "frontend::001",
+          "bigger-applications::006",
+          "path-params::005"
+        ],
+        "gold_ids": [
+          "bigger-applications::024",
+          "static-files::003"
+        ]
+      },
+      {
+        "question_id": "h031",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.9134,
+        "top10": [
+          "middleware::002",
+          "middleware::003",
+          "frontend::009",
+          "cors::003",
+          "header-params::006",
+          "header-params::004",
+          "frontend::002",
+          "cors::006",
+          "middleware::001",
+          "handling-errors::006"
+        ],
+        "gold_ids": [
+          "cors::006",
+          "middleware::002",
+          "middleware::003"
+        ]
+      },
+      {
+        "question_id": "h032",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8772,
+        "top10": [
+          "testing::011",
+          "testing::005",
+          "stream-json-lines::007",
+          "encoder::002",
+          "testing::010",
+          "body-updates::001",
+          "encoder::001",
+          "testing::002",
+          "stream-json-lines::004",
+          "stream-json-lines::001"
+        ],
+        "gold_ids": [
+          "encoder::002",
+          "testing::011"
+        ]
+      },
+      {
+        "question_id": "h033",
+        "question_type": "multi_section",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.634,
+        "top10": [
+          "stream-json-lines::010",
+          "server-sent-events::001",
+          "stream-json-lines::001",
+          "stream-json-lines::002",
+          "stream-json-lines::003",
+          "stream-json-lines::004",
+          "server-sent-events::002",
+          "stream-json-lines::007",
+          "response-model::012",
+          "stream-json-lines::005"
+        ],
+        "gold_ids": [
+          "server-sent-events::001",
+          "server-sent-events::002",
+          "stream-json-lines::003"
+        ]
+      },
+      {
+        "question_id": "h034",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.7977,
+        "top10": [
+          "request-forms::004",
+          "request-form-models::006",
+          "query-params-str-validations::011",
+          "body::003",
+          "response-model::020",
+          "request-form-models::010",
+          "body-nested-models::003",
+          "body-nested-models::005",
+          "request-form-models::002",
+          "response-model::018"
+        ],
+        "gold_ids": [
+          "request-form-models::002",
+          "request-forms::004"
+        ]
+      },
+      {
+        "question_id": "h035",
+        "question_type": "multi_section",
+        "first_gold_rank": 4,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.2641,
+        "top10": [
+          "query-params-str-validations::008",
+          "query-params-str-validations::006",
+          "query-params-str-validations::011",
+          "query-params-str-validations::013",
+          "query-params-str-validations::004",
+          "query-params-str-validations::007",
+          "query-params-str-validations::012",
+          "path-params-numeric-validations::004",
+          "query-params-str-validations::019",
+          "query-params-str-validations::015"
+        ],
+        "gold_ids": [
+          "body::010",
+          "query-params-str-validations::013"
+        ]
+      }
+    ],
+    "rrf_bm25_embedding_bge": [
+      {
+        "question_id": "h001",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-fields::003",
+          "body-fields::001",
+          "body-fields::002",
+          "path-params-numeric-validations::010",
+          "cookie-params::003",
+          "header-params::003",
+          "path-params-numeric-validations::007",
+          "query-param-models::002",
+          "schema-extra-example::004",
+          "body-multiple-params::004"
+        ],
+        "gold_ids": [
+          "body-fields::003"
+        ]
+      },
+      {
+        "question_id": "h002",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "cookie-param-models::005",
+          "cookie-param-models::004",
+          "cookie-param-models::007",
+          "cookie-param-models::006",
+          "header-param-models::006",
+          "query-param-models::004",
+          "cookie-param-models::002",
+          "query-param-models::006",
+          "query-param-models::005",
+          "cookie-param-models::001"
+        ],
+        "gold_ids": [
+          "cookie-param-models::005"
+        ]
+      },
+      {
+        "question_id": "h003",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "extra-data-types::002",
+          "response-model::013",
+          "response-model::020",
+          "response-model::004",
+          "request-forms::005",
+          "request-files::006",
+          "request-form-models::002",
+          "cors::006",
+          "response-model::017",
+          "response-status-code::001"
+        ],
+        "gold_ids": [
+          "extra-data-types::002"
+        ]
+      },
+      {
+        "question_id": "h004",
+        "question_type": "fact",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "request-files::003",
+          "request-files::011",
+          "request-forms-and-files::003",
+          "request-files::008",
+          "request-forms-and-files::002",
+          "request-forms-and-files::004",
+          "request-files::009",
+          "request-files::004",
+          "request-files::002",
+          "request-files::010"
+        ],
+        "gold_ids": [
+          "request-forms-and-files::003"
+        ]
+      },
+      {
+        "question_id": "h005",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.9197,
+        "top10": [
+          "response-status-code::001",
+          "path-operation-configuration::002",
+          "response-status-code::002",
+          "path-operation-configuration::007",
+          "response-model::019",
+          "bigger-applications::015",
+          "body::004",
+          "path-operation-configuration::008",
+          "bigger-applications::009",
+          "handling-errors::006"
+        ],
+        "gold_ids": [
+          "response-status-code::001",
+          "response-status-code::002"
+        ]
+      },
+      {
+        "question_id": "h006",
+        "question_type": "fact",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "schema-extra-example::009",
+          "schema-extra-example::010",
+          "schema-extra-example::016",
+          "schema-extra-example::014",
+          "schema-extra-example::012",
+          "extra-models::011",
+          "schema-extra-example::013",
+          "body-nested-models::014",
+          "schema-extra-example::011",
+          "request-form-models::005"
+        ],
+        "gold_ids": [
+          "schema-extra-example::010"
+        ]
+      },
+      {
+        "question_id": "h007",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "sql-databases::008",
+          "sql-databases::007",
+          "sql-databases::033",
+          "sql-databases::004",
+          "sql-databases::017",
+          "sql-databases::013",
+          "sql-databases::009",
+          "query-params-str-validations::020",
+          "sql-databases::039",
+          "path-params-numeric-validations::006"
+        ],
+        "gold_ids": [
+          "sql-databases::008"
+        ]
+      },
+      {
+        "question_id": "h008",
+        "question_type": "fact",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "header-params::005",
+          "header-params::006",
+          "query-params-str-validations::014",
+          "header-params::004",
+          "response-model::002",
+          "server-sent-events::012",
+          "header-param-models::005",
+          "handling-errors::006",
+          "header-param-models::004",
+          "handling-errors::005"
+        ],
+        "gold_ids": [
+          "header-params::005"
+        ]
+      },
+      {
+        "question_id": "h009",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "bigger-applications::023",
+          "bigger-applications::022",
+          "bigger-applications::021",
+          "bigger-applications::018",
+          "bigger-applications::017",
+          "bigger-applications::008",
+          "bigger-applications::024",
+          "bigger-applications::015",
+          "frontend::009",
+          "frontend::008"
+        ],
+        "gold_ids": [
+          "bigger-applications::022",
+          "bigger-applications::023"
+        ]
+      },
+      {
+        "question_id": "h010",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-multiple-params::004",
+          "body-multiple-params::005",
+          "body-multiple-params::003",
+          "body::009",
+          "body::004",
+          "body::010",
+          "body-multiple-params::006",
+          "body-nested-models::012",
+          "query-params::001",
+          "testing::011"
+        ],
+        "gold_ids": [
+          "body-multiple-params::004"
+        ]
+      },
+      {
+        "question_id": "h011",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "body-nested-models::012",
+          "testing::010",
+          "body-multiple-params::003",
+          "body::009",
+          "body-multiple-params::007",
+          "stream-json-lines::003",
+          "body-fields::004",
+          "query-params-str-validations::014",
+          "bigger-applications::009",
+          "body-fields::001"
+        ],
+        "gold_ids": [
+          "body-nested-models::012"
+        ]
+      },
+      {
+        "question_id": "h012",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "debugging::005",
+          "debugging::002",
+          "bigger-applications::025",
+          "debugging::004",
+          "first-steps::014",
+          "first-steps::001",
+          "frontend::007",
+          "index::002",
+          "first-steps::015",
+          "debugging::003"
+        ],
+        "gold_ids": [
+          "debugging::005"
+        ]
+      },
+      {
+        "question_id": "h013",
+        "question_type": "how_to",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "bigger-applications::025",
+          "first-steps::013",
+          "first-steps::014",
+          "first-steps::026",
+          "first-steps::023",
+          "first-steps::015",
+          "testing::004",
+          "bigger-applications::024",
+          "frontend::002",
+          "frontend::007"
+        ],
+        "gold_ids": [
+          "first-steps::013"
+        ]
+      },
+      {
+        "question_id": "h014",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "handling-errors::010",
+          "handling-errors::014",
+          "handling-errors::009",
+          "handling-errors::016",
+          "handling-errors::007",
+          "response-model::016",
+          "handling-errors::011",
+          "handling-errors::012",
+          "response-model::017",
+          "handling-errors::002"
+        ],
+        "gold_ids": [
+          "handling-errors::010",
+          "handling-errors::014"
+        ]
+      },
+      {
+        "question_id": "h015",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "index::004",
+          "first-steps::014",
+          "first-steps::015",
+          "index::005",
+          "bigger-applications::025",
+          "first-steps::023",
+          "request-forms-and-files::001",
+          "testing::012",
+          "testing::002",
+          "request-form-models::001"
+        ],
+        "gold_ids": [
+          "index::004"
+        ]
+      },
+      {
+        "question_id": "h016",
+        "question_type": "how_to",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "metadata::011",
+          "schema-extra-example::016",
+          "first-steps::005",
+          "path-params::005",
+          "path-params::006",
+          "first-steps::004",
+          "schema-extra-example::012",
+          "schema-extra-example::008",
+          "request-files::005",
+          "schema-extra-example::017"
+        ],
+        "gold_ids": [
+          "metadata::011"
+        ]
+      },
+      {
+        "question_id": "h017",
+        "question_type": "how_to",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "path-operation-configuration::001",
+          "query-params-str-validations::019",
+          "path-operation-configuration::008",
+          "path-operation-configuration::009",
+          "bigger-applications::009",
+          "first-steps::020",
+          "path-operation-configuration::003",
+          "path-params::005",
+          "path-params::009",
+          "request-files::001"
+        ],
+        "gold_ids": [
+          "path-operation-configuration::008"
+        ]
+      },
+      {
+        "question_id": "h018",
+        "question_type": "behavior",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "body-updates::003",
+          "body-updates::008",
+          "body-updates::009",
+          "body-updates::002",
+          "sql-databases::038",
+          "body-updates::007",
+          "extra-models::007",
+          "request-form-models::004",
+          "body-updates::004",
+          "sql-databases::050"
+        ],
+        "gold_ids": [
+          "body-updates::009"
+        ]
+      },
+      {
+        "question_id": "h019",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "query-params::004",
+          "query-param-models::005",
+          "query-params-str-validations::011",
+          "body::010",
+          "query-params::003",
+          "path-params::007",
+          "path-params-numeric-validations::004",
+          "query-params::005",
+          "query-params::001",
+          "path-params-numeric-validations::005"
+        ],
+        "gold_ids": [
+          "query-params::004"
+        ]
+      },
+      {
+        "question_id": "h020",
+        "question_type": "behavior",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "top10": [
+          "cookie-param-models::003",
+          "cookie-params::003",
+          "cookie-param-models::004",
+          "request-form-models::003",
+          "schema-extra-example::007",
+          "metadata::011",
+          "cors::003",
+          "query-param-models::003",
+          "first-steps::004",
+          "cookie-params::002"
+        ],
+        "gold_ids": [
+          "cookie-params::003"
+        ]
+      },
+      {
+        "question_id": "h021",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "extra-models::009",
+          "response-model::008",
+          "extra-models::008",
+          "extra-models::010",
+          "path-params-numeric-validations::003",
+          "body-nested-models::005",
+          "path-params-numeric-validations::005",
+          "body::003",
+          "response-model::003",
+          "response-model::002"
+        ],
+        "gold_ids": [
+          "extra-models::009"
+        ]
+      },
+      {
+        "question_id": "h022",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "frontend::007",
+          "frontend::001",
+          "frontend::002",
+          "frontend::005",
+          "static-files::001",
+          "frontend::010",
+          "frontend::006",
+          "frontend::008",
+          "frontend::004",
+          "frontend::003"
+        ],
+        "gold_ids": [
+          "frontend::007"
+        ]
+      },
+      {
+        "question_id": "h023",
+        "question_type": "behavior",
+        "first_gold_rank": 3,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.3333,
+        "ndcg_at_10": 0.5,
+        "top10": [
+          "query-params::003",
+          "query-params::006",
+          "path-params-numeric-validations::003",
+          "query-params::007",
+          "path-params-numeric-validations::004",
+          "path-params-numeric-validations::005",
+          "query-params::002",
+          "path-params::001",
+          "body::010",
+          "body-multiple-params::002"
+        ],
+        "gold_ids": [
+          "path-params-numeric-validations::003"
+        ]
+      },
+      {
+        "question_id": "h024",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "query-param-models::005",
+          "query-params-str-validations::014",
+          "body-nested-models::003",
+          "body-nested-models::004",
+          "query-params-str-validations::013",
+          "query-params-str-validations::012",
+          "query-param-models::004",
+          "query-params-str-validations::006",
+          "body-multiple-params::005",
+          "query-param-models::007"
+        ],
+        "gold_ids": [
+          "query-param-models::005"
+        ]
+      },
+      {
+        "question_id": "h025",
+        "question_type": "behavior",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "header-param-models::006",
+          "header-param-models::007",
+          "header-param-models::004",
+          "cookie-param-models::005",
+          "query-param-models::006",
+          "header-param-models::002",
+          "header-param-models::005",
+          "header-params::004",
+          "header-params::006",
+          "query-param-models::004"
+        ],
+        "gold_ids": [
+          "header-param-models::006",
+          "header-param-models::007"
+        ]
+      },
+      {
+        "question_id": "h026",
+        "question_type": "compare",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "background-tasks::006",
+          "background-tasks::007",
+          "background-tasks::005",
+          "background-tasks::002",
+          "background-tasks::008",
+          "background-tasks::004",
+          "background-tasks::003",
+          "background-tasks::001",
+          "path-operation-configuration::008",
+          "frontend::003"
+        ],
+        "gold_ids": [
+          "background-tasks::006"
+        ]
+      },
+      {
+        "question_id": "h027",
+        "question_type": "compare",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top10": [
+          "request-files::011",
+          "request-files::003",
+          "request-files::004",
+          "request-forms-and-files::003",
+          "request-files::010",
+          "request-files::005",
+          "request-files::009",
+          "request-files::008",
+          "request-files::007",
+          "request-files::002"
+        ],
+        "gold_ids": [
+          "request-files::003",
+          "request-files::004"
+        ]
+      },
+      {
+        "question_id": "h028",
+        "question_type": "compare",
+        "first_gold_rank": 2,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6934,
+        "top10": [
+          "path-params::017",
+          "path-params::019",
+          "path-params::018",
+          "metadata::005",
+          "query-params::001",
+          "path-params::020",
+          "path-params::005",
+          "path-params::006",
+          "path-params-numeric-validations::003",
+          "query-params::002"
+        ],
+        "gold_ids": [
+          "path-params::018",
+          "path-params::019"
+        ]
+      },
+      {
+        "question_id": "h029",
+        "question_type": "compare",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "response-model::022",
+          "response-model::008",
+          "response-model::023",
+          "response-model::020",
+          "response-model::012",
+          "response-model::004",
+          "response-model::024",
+          "response-model::009",
+          "response-model::003",
+          "response-model::007"
+        ],
+        "gold_ids": [
+          "response-model::022"
+        ]
+      },
+      {
+        "question_id": "h030",
+        "question_type": "compare",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8175,
+        "top10": [
+          "static-files::003",
+          "static-files::001",
+          "static-files::002",
+          "bigger-applications::028",
+          "static-files::004",
+          "frontend::001",
+          "bigger-applications::024",
+          "bigger-applications::027",
+          "bigger-applications::022",
+          "bigger-applications::023"
+        ],
+        "gold_ids": [
+          "bigger-applications::024",
+          "static-files::003"
+        ]
+      },
+      {
+        "question_id": "h031",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "top10": [
+          "middleware::002",
+          "middleware::003",
+          "cors::006",
+          "frontend::009",
+          "cors::003",
+          "cors::008",
+          "cors::005",
+          "handling-errors::006",
+          "middleware::001",
+          "cors::007"
+        ],
+        "gold_ids": [
+          "cors::006",
+          "middleware::002",
+          "middleware::003"
+        ]
+      },
+      {
+        "question_id": "h032",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8772,
+        "top10": [
+          "testing::011",
+          "testing::005",
+          "testing::002",
+          "encoder::002",
+          "stream-json-lines::002",
+          "testing::010",
+          "testing::009",
+          "request-forms::005",
+          "body-nested-models::015",
+          "encoder::001"
+        ],
+        "gold_ids": [
+          "encoder::002",
+          "testing::011"
+        ]
+      },
+      {
+        "question_id": "h033",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8194,
+        "top10": [
+          "server-sent-events::001",
+          "stream-json-lines::010",
+          "stream-json-lines::001",
+          "stream-json-lines::003",
+          "stream-json-lines::002",
+          "stream-json-lines::004",
+          "stream-json-lines::007",
+          "server-sent-events::002",
+          "stream-json-lines::005",
+          "stream-json-lines::009"
+        ],
+        "gold_ids": [
+          "server-sent-events::001",
+          "server-sent-events::002",
+          "stream-json-lines::003"
+        ]
+      },
+      {
+        "question_id": "h034",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.9197,
+        "top10": [
+          "request-forms::004",
+          "request-form-models::006",
+          "request-form-models::002",
+          "response-model::020",
+          "body::003",
+          "query-param-models::006",
+          "request-form-models::010",
+          "cookie-param-models::006",
+          "body-updates::002",
+          "query-params-str-validations::011"
+        ],
+        "gold_ids": [
+          "request-form-models::002",
+          "request-forms::004"
+        ]
+      },
+      {
+        "question_id": "h035",
+        "question_type": "multi_section",
+        "first_gold_rank": 1,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.6131,
+        "top10": [
+          "query-params-str-validations::013",
+          "query-params-str-validations::006",
+          "query-params-str-validations::011",
+          "query-params-str-validations::007",
+          "query-params-str-validations::008",
+          "query-params-str-validations::004",
+          "query-params-str-validations::012",
+          "query-params-str-validations::005",
+          "query-params-str-validations::015",
+          "path-params-numeric-validations::004"
+        ],
+        "gold_ids": [
+          "body::010",
+          "query-params-str-validations::013"
+        ]
+      }
+    ]
+  },
+  "caveats": [
+    "Holdout was NOT used for tuning: model name and method fixed before running; same 35 answerable questions/gold ids as retrieval_holdout_v0.json.",
+    "BGE is a pretrained Chinese embedding model downloaded from Hugging Face; CPU encoding; 512 max sequence length may truncate long chunks.",
+    "RRF(BM25, BGE) is an exploratory same-set combination, not tuned; no feature rerank was applied on top.",
+    "Per-question latency: median of 3 single-query encodes + dot product; baseline hybrid_rerank numbers are from the stored v0 report. Single-machine, in-process, warm model.",
+    "LLM/answer metrics are not evaluated here; this is retrieval only."
+  ]
+}
