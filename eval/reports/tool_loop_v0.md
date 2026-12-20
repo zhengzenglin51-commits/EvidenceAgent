@@ -1,10 +1,11 @@
 # EvidenceAgent — 有界 `search_docs` tool loop（v0.4 实验）
 
-- 日期：2026-12-20
-- 状态：**已实现 + 离线验证；真实 LLM 对比尚未跑（本轮没有付费 API 调用）**
+- 日期：2026-12-20（15:30 离线验证；16:00 真实 DeepSeek dev→holdout 首轮对比）
+- 状态：**已实现 + 离线验证 + 真实 LLM dev→holdout 单次对比**
 - 相关：`src/evidence_agent/answer.py`（`tool_loop=True`）、`tests/test_answer.py`、`scripts/run_tool_loop_probe.py`
+- 原始结果：`eval/reports/answer_deepseek_tool_loop_dev_v0.{json,md}` · `eval/reports/answer_deepseek_tool_loop_holdout_v0.{json,md}`
 
-> 这份文档记录 v0.4 的开关、边界、trace 和离线验证。它不是一张成绩表：下面的 oracle 探针是手写 query 的上限检查，不是模型成绩，不能写进 README 主结果。
+> 这是 **opt-in 实验**的独立报告。默认单轮路径与既有主结果（holdout 32/35 等）没有改。下面「真实 LLM 对比」是同一个 `deepseek-chat` LLM judge 的**单次**结果，不是人工金标，也**不显著**；不能把 34/35 当成稳定泛化结论。
 
 ## 开关（opt-in，默认关闭）
 
@@ -34,7 +35,59 @@
 - `result["tool_loop"] = {"enabled": true, "search_rounds": 2, "max_search_rounds": 2, "rewritten_queries": [...]}`。
 - `model_usage` 是循环内所有 LLM 调用的 token 合计（2 次调用就相加）。
 
-## 离线验证（本轮实际跑过的）
+## 真实 LLM 对比（2026-12-20 16:00，本轮）
+
+同一 `deepseek-chat`、同一 rubric、temperature 0、**单次运行**，没有人工复核，也没有第二评审。prompt/实现对 dev 与 holdout 相同（dev 结果出来后未改）。
+
+### Holdout（35 可回答 + 15 不可回答，锁定题集）
+
+| 指标 | 默认单轮（主结果，沿用已存报告） | tool_loop=True（本轮） |
+|---|---:|---:|
+| 回答正确（35 可回答为分母） | 32/35 = 91.4% | **34/35 = 97.1%** |
+| 有作答 | 33/35 = 94.3% | 35/35 = 100% |
+| 已作答中正确 | 32/33 = 97.0% | 34/35 = 97.1% |
+| 不可回答拒答 | 15/15 = 100% | 15/15 = 100% |
+| 被引证据支持（已作答） | 33/33 = 100% | **34/35 = 97.1%** |
+| answer tokens | 65,906 | 111,125（+68.6%） |
+| judge tokens | 29,106 | 31,816 |
+| 延迟 P50 / P95（ms） | 786.6 / 1549.0 | 1080.4 / 1691.6 |
+
+### Dev（调试用，不作泛化数字）
+
+| 指标 | 默认单轮 | tool_loop=True |
+|---|---:|---:|
+| 回答正确（35 可回答） | 34/35 = 97.1% | 35/35 = 100% |
+| 有作答 | 35/35 | 35/35 |
+| 不可回答拒答 | 15/15 | 15/15 |
+| 被引证据支持（已作答） | 35/35 | 35/35 |
+| answer tokens | 65,311 | 109,524（+67.7%） |
+| judge tokens | 33,206 | 34,648 |
+| 延迟 P50 / P95（ms） | 846.8 / 1850.5 | 1042.5 / 2421.9 |
+
+### 变化来自哪里
+
+- Holdout：**只有 h007、h017** 在可回答题中触发第 2 轮，均由「拒答」变为 judged correct：
+  - h007 改写：`SQLite check_same_thread False 多线程 FastAPI 每个请求不同线程` → 找回 `sql-databases::008`（baseline top10 未见）；
+  - h017 改写：`路径操作装饰器 deprecated 参数 标记已弃用` → 找回 `path-operation-configuration::008`（baseline rank 7）。
+- h023 仍为 incorrect（第 1 轮就作答，未触发第 2 轮），且 `citations_support` 从 true 变 false（新答案更武断地写「给它加默认值（如 = None）才是让参数非必填的方式」，引用只支持查询参数）→ 这就是引用支持 33/33 → 34/35 的来源。
+- Dev：唯一变化是 q001（baseline incorrect → judged correct）；第 2 轮改写找回 `first-steps::001`，补上了 main.py 与 `uv run fastapi dev`。
+- 第 2 轮触发率（可回答题）：dev 1/35、holdout 2/35；两套的 15/15 不可回答题都走了第 2 轮并仍拒答。
+
+### 统计与成本
+
+- Holdout 正确数 32 → 34：2 得 0 失；exact McNemar two-sided **p=0.5**（n=35，单次），**不显著**。
+- 代价：holdout answer tokens 65,906 → 111,125（**+68.6%**，+45,219）；judge tokens +9.3%；P50 延迟 +37.4%；dev answer tokens +67.7%。
+- 运行前粗估：按字符数放大，round-1-only ≈ 69.9k prompt tokens，最坏全 50 题都走第 2 轮 ≈ 190.9k；实际 answer tokens dev 109,524 / holdout 111,125。没有批量重试，errors=0。
+
+### Caveats（不能省）
+
+- 答题和主判都是 `deepseek-chat`，temperature 0，每问单次；**没有重复运行一致性、没有第二评审**（第二评审 32/33 是默认单轮旧结果的），更不是人工金标。
+- holdout 未用于调 prompt/实现：loop 的 prompt 与代码在上一轮固定，dev 跑完未改即跑 holdout。但 dev 数字只用于调试，不是泛化成绩。
+- 34/35 是 opt-in 变体在本 35 题上的一次观测，n 小且不显著；主结果口径仍保留默认单轮的 32/35。
+- 第 2 轮只在模型自己返回 `action=search` 时触发；可回答题里触发率很低（dev 1/35、holdout 2/35）。
+- 引用支持下降了 1 题（h023），不是「全面变好」；成本 +68.6% answer tokens。
+
+## 离线验证（15:30 轮次，仍成立）
 
 - `pytest -q`：**34 passed**（原有 27 + 新增 7）；新增覆盖：
   - 默认路径仍是 1 次 `search_docs` + 1 次 LLM 调用，trace 无 `round`/`tool_loop`；
@@ -44,8 +97,7 @@
   - `tool_loop` 只允许 deepseek、`max_search_rounds` 只能 1–2；API `extractive + tool_loop` → 400。
 - 旧评测不退化（离线重算、未改存储报告）：
   - `evaluate_retrieval` 重算 holdout：4 个模式 summary 与 `retrieval_holdout_v0.json` 全一致（hybrid_rerank Hit@5 0.914、MRR@10 0.855）；
-  - `extractive` holdout 50 题重跑：`answered` / `answer` / `citation_markers` / `cited_chunk_ids` 与 `answer_extractive_holdout_v0.json` 逐行一致；
-  - `deepseek` 的旧评测没有重跑（需要真实 API 调用，本轮不做付费调用）；重构后默认路径的 prompt 与校验逻辑未变，由原有 27 条测试 + 新回归断言覆盖。
+  - `extractive` holdout 50 题重跑：`answered` / `answer` / `citation_markers` / `cited_chunk_ids` 与 `answer_extractive_holdout_v0.json` 逐行一致。
 
 ## Oracle rewrite 上限探针（**不是成绩**）
 
@@ -57,11 +109,18 @@
 | h017 | 7 | `路径操作 弃用 deprecated 参数 API 文档` | 1 |
 | h023 | 9 | `路径参数 可选 None 默认值 Path 必需` | 1 |
 
-- 3/3 恢复 top-5 命中，只说明「如果 rewrite 理想，第二轮 `search_docs` 有救回 gold 的 headroom」。
-- 这些 query 是人类看到答案后写的（oracle），**不是 LLM 生成的**，不能声称 tool loop 提升了指标，也不能写成 35/35。
+- 3/3 恢复 top-5 命中，只说明「如果 rewrite 理想，第二轮 `search_docs` 有救回 gold 的 headroom」；这些 query 是人类写的（oracle），**不是 LLM 生成的**。
 - 复现：`python scripts/run_tool_loop_probe.py` → `eval/reports/tool_loop_oracle_probe_v0.json`。
+
+## 复现命令
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\questions.jsonl --stem answer_deepseek_tool_loop_dev_v0 --tool-loop
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\test_questions.v0.jsonl --stem answer_deepseek_tool_loop_holdout_v0 --tool-loop
+```
 
 ## 还没做 / 下一步
 
-- 没有真实 `deepseek-chat` 的 tool-loop dev/holdout 对比：目前 **没有任何 loop 的准确率/Hit@5/成本数字**。
-- 下一步（需要一次真实 API 运行）先用 dev 试：`python scripts/run_answer_eval.py --tool-loop --questions eval/questions.jsonl --stem answer_deepseek_tool_loop_dev_v0`，确认 trace、成本（多一次 LLM 调用/token）与错误后再决定是否跑 holdout；跑完才有资格写对比。
+- 对 tool-loop holdout 结果补第二评审（deepseek-reasoner，同 rubric）与重复运行一致性；当前没有。
+- 研究是否收紧「按缺口触发第 2 轮」的判定（现在模型很少对可回答题主动再搜），以及 +68.6% token 的成本是否值得。
+- 在本轮结果被人工/第二评审复核前，不把 34/35 写成新的主结论。

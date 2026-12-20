@@ -43,7 +43,7 @@
 
 ## 候选队列（每轮更新 done 状态）
 
-1. [~] **有界 tool loop（v0.4）**：实现 + 离线验证完成（2026-12-20 15:30 轮次）→ `tool_loop=True` 最多 2 轮 `search_docs`、缺口改写 query、`tool_loop_decision` trace、去重合并证据 ≤10 条、复用引用校验；默认关闭。报告 `eval/reports/tool_loop_v0.md`（含 oracle probe，*不是成绩*）。**待办：真实 LLM 的 dev/holdout 对比（本轮无付费调用，无 loop 指标）**。
+1. [x] **有界 tool loop（v0.4）**：实现 + 离线验证（15:30）→ 真实 LLM dev→holdout 首轮对比（16:00）：holdout 32/35→**34/35 correct**（h007/h017 被第 2 轮救回），35/35 作答，15/15 拒答，引用支持 33/33→**34/35**（h023 降），answer tokens **+68.6%**；dev 34/35→35/35。**同一 deepseek-chat judge、单次、exact McNemar p=0.5 不显著；无第二评审/重复运行；不是人工金标。** 报告 `eval/reports/tool_loop_v0.md`，原始报告 `answer_deepseek_tool_loop_{dev,holdout}_v0.*`。**下一步：补第二评审/重复一致性；暂不改默认主口径。**
 2. [ ] **真实 embedding / cross-encoder A/B**：若环境允许（可下载/可安装），在锁定 holdout 上对比当前 TF-IDF→SVD + 特征重排；同集、配对、明确披露。先查联网与模型可用性，失败记录 blocker。
 3. [ ] **LLM judge 复核**：做一份可人工填的 10–20 条抽检表（含 question / reference / answer / 引用 / judge 决定），不要冒充人工已完成；继续记录 h023、h033 与第二评审分歧。
 4. [ ] **扩 holdout**：新写一批独立题（不要用已有 dev/holdout 调参），程序校验 quote 可映射 gold，落盘并复评。
@@ -55,6 +55,6 @@
 
 - 命中 holdout：32/35 = 91.4%（LLM judge correct）；32/33 = 97.0%（among answered）；15/15 拒答；主 judge 33/33 引用支持、第二评审 32/33；h023 是主审 correct=false 且引用支持分歧；h033 边界偏宽。
 - BM25 MRR@10 0.842，rerank 0.855，差 +0.013，bootstrap 95% CI 含 0，不能声称显著优于 BM25；3 个回答失败 = 3 个 top-5 miss。
-- 27 pytest；40 篇文档；468 chunks；233 includes/164 docs_src。
-- 27 pytest（2026-12-20 v0.4 新增 7 条 tool-loop 测试后为 **34 passed**）；40 篇文档；468 chunks；233 includes/164 docs_src。
+- 34 pytest（2026-12-20 v0.4：27 原有 + 7 tool-loop）；40 篇文档；468 chunks；233 includes/164 docs_src。
+- v0.4 tool loop（opt-in，2026-12-20 单次）：holdout **34/35 correct（+2）**、35/35 作答、15/15 拒答、引用支持 **34/35**、dev 35/35；同一 LLM judge 非人工、**不显著**；成本 answer tokens **+68.6%**。不要把 34/35 写成主结果或稳定结论。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

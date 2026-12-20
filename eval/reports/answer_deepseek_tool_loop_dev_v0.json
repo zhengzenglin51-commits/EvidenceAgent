@@ -1,0 +1,2172 @@
+{
+  "generated_at": "2026-12-20T08:02:14.235125+00:00",
+  "mode": "deepseek",
+  "judge": {
+    "enabled": true,
+    "model": "deepseek-chat",
+    "note": "LLM-as-judge, same DeepSeek chat endpoint; not human gold; spot-check before convincing claims."
+  },
+  "dataset": {
+    "path": "eval\\questions.jsonl",
+    "sha256": "1767dc6d2927ebcee1c0cffa59d7660bd8c10196008bb73d9cac59b3d15f7403"
+  },
+  "metrics": {
+    "n_total": 50,
+    "n_answerable": 35,
+    "n_unanswerable": 15,
+    "answerable_answered": 35,
+    "answerable_answered_rate": 1.0,
+    "unanswerable_refused": 15,
+    "unanswerable_refusal_rate": 1.0,
+    "answer_correct_count": 35,
+    "answer_accuracy_all_answerable": 1.0,
+    "answer_accuracy_among_answered": 1.0,
+    "judged_count": 35,
+    "citation_support_count": 35,
+    "citation_support_rate_among_answered": 1.0,
+    "errors": 0,
+    "latency_p50_ms": 1042.5,
+    "latency_p95_ms": 2421.9,
+    "total_answer_tokens": 109524,
+    "total_judge_tokens": 34648
+  },
+  "rows": [
+    {
+      "id": "q001",
+      "question": "我刚装好 uv，想从零建一个最小的 FastAPI 项目并跑起来：需要执行哪些命令、把示例代码放在哪里、启动后交互式 API 文档在哪个地址？",
+      "answerable": true,
+      "question_type": "multi_section",
+      "reference_answer": "先执行 `uv init awesome-project --bare` 并 `cd awesome-project`，再 `uv add \"fastapi[standard]\"` 安装 FastAPI；把示例代码复制到 `main.py`，用 `uv run fastapi dev` 启动开发服务器；交互式 API 文档位于 http://127.0.0.1:8000/docs。",
+      "answered": true,
+      "answer": "步骤：1) 创建项目并添加 FastAPI：`uv init awesome-project --bare`、`cd awesome-project`、`uv add \"fastapi[standard]\"` [E1]。2) 把示例代码复制到 `main.py` 文件中，示例为 `from fastapi import FastAPI`、`app = FastAPI()` 及 `@app.get(\"/\")` 的 `root()` 函数 [E9]。3) 用 `uv run fastapi dev` 启动开发服务器 [E9]。启动后交互式 API 文档地址为 http://127.0.0.1:8000/docs [E9][E3]。",
+      "citation_markers": [
+        "E1",
+        "E9",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "index::004",
+        "first-steps::001",
+        "first-steps::004"
+      ],
+      "latency_ms": 1544.4,
+      "model_usage": {
+        "prompt_tokens": 3606,
+        "completion_tokens": 242,
+        "total_tokens": 3848,
+        "prompt_cache_hit_tokens": 3328,
+        "prompt_cache_miss_tokens": 278
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI 最小示例 main.py 代码 放在哪里 uv run fastapi dev 启动"
+        ]
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了创建项目、安装 FastAPI、将示例代码放入 main.py、用 uv run fastapi dev 启动以及文档地址 http://127.0.0.1:8000/docs，且各关键事实均有引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1355,
+          "completion_tokens": 85,
+          "total_tokens": 1440,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1227
+        }
+      }
+    },
+    {
+      "id": "q002",
+      "question": "我同时定义了 `/users/me` 和 `/users/{user_id}` 两个路径操作，访问 `/users/me` 时却被当成 `user_id=\"me\"` 处理了，为什么？应该怎么改？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "路径操作按声明顺序匹配：`/users/{user_id}` 若先声明，会把 `/users/me` 匹配掉并把 `user_id` 当作 \"me\"。应把固定的 `/users/me` 声明在 `/users/{user_id}` 之前。",
+      "answered": true,
+      "answer": "原因：路径操作是按顺序依次运行的，如果先声明了 `/users/{user_id}`，它就会匹配 `/users/me`，FastAPI 会认为正在接收值为 \"me\" 的 user_id 参数 [E1]。\n\n改法：一定要在 `/users/{user_id}` 之前声明 `/users/me` [E1]。例如：\n\n```python\n@app.get(\"/users/me\")\nasync def read_user_me():\n    return {\"user_id\": \"the current user\"}\n\n@app.get(\"/users/{user_id}\")\nasync def read_user(user_id: str):\n    return {\"user_id\": user_id}\n```\n\n使用 APIRouter 时同样如此，示例中也是先声明 `/users/me`，再声明 `/users/{username}` [E3]。",
+      "citation_markers": [
+        "E1",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "path-params::008",
+        "bigger-applications::006"
+      ],
+      "latency_ms": 881.0,
+      "model_usage": {
+        "prompt_tokens": 1480,
+        "completion_tokens": 223,
+        "total_tokens": 1703,
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 200
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确说明了路径操作按声明顺序匹配导致 /users/me 被 /users/{user_id} 捕获，并给出将固定路径声明在前的正确改法，引用 E1 和 E3 均支持相关事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1119,
+          "completion_tokens": 83,
+          "total_tokens": 1202,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 991
+        }
+      }
+    },
+    {
+      "id": "q003",
+      "question": "接口的查询参数 `skip=0`、`limit=10` 都有默认值。如果我只请求 `/items/?skip=20`，`skip` 和 `limit` 最终各是多少？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "`skip=20`（使用 URL 中设定的值），`limit=10`（使用默认值）。",
+      "answered": true,
+      "answer": "只请求 `/items/?skip=20` 时，`skip` 为 20（URL 中设定的值），`limit` 为 10（使用默认值）[E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "query-params::002"
+      ],
+      "latency_ms": 609.6,
+      "model_usage": {
+        "prompt_tokens": 1834,
+        "completion_tokens": 75,
+        "total_tokens": 1909,
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 170
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，且引用证据明确支持 skip=20、limit=10 的结论。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 514,
+          "completion_tokens": 55,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 380
+          },
+          "prompt_cache_hit_tokens": 380,
+          "prompt_cache_miss_tokens": 134
+        }
+      }
+    },
+    {
+      "id": "q004",
+      "question": "一个路径操作同时有路径参数 `item_id`、普通类型参数 `q` 和一个 Pydantic 模型参数 `item` 时，FastAPI 依据什么规则决定它们分别从路径、查询还是请求体读取？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "若参数也在路径中声明，它就是路径参数；若是 `int`、`float`、`str`、`bool` 等单一类型，就当作查询参数；若类型声明为 Pydantic 模型，就当作请求体。",
+      "answered": true,
+      "answer": "FastAPI 按以下规则识别函数参数：1）如果该参数也在路径中声明了，它就是路径参数（如 item_id）[E1]；2）如果该参数是 int、float、str、bool 等单一类型，它会被当作查询参数（如 q）[E1]；3）如果该参数的类型声明为 Pydantic 模型，它会被当作请求体（如 item）[E1]。此外，是否必填由是否有默认值 = None 决定，而不是由 str | None 这类类型注解决定 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "body::010"
+      ],
+      "latency_ms": 819.5,
+      "model_usage": {
+        "prompt_tokens": 1389,
+        "completion_tokens": 154,
+        "total_tokens": 1543,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1133
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了路径参数、单一类型查询参数、Pydantic 模型请求体三条识别规则，并补充了必填性由默认值 = None 决定的说明，均与参考答案及引用证据 [E1] 一致。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 84,
+          "total_tokens": 872,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 660
+        }
+      }
+    },
+    {
+      "id": "q005",
+      "question": "在 Pydantic 模型里用 `Field` 给字段声明校验和元数据时，`Field` 应该从哪里导入？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "应直接从 `pydantic` 导入 `Field`，而不是从 `fastapi` 导入。",
+      "answered": true,
+      "answer": "应从 pydantic 导入 Field，即 `from pydantic import BaseModel, Field`；与从 fastapi 导入 Query、Path、Body 不同，Field 要直接从 pydantic 导入 [E3]。",
+      "citation_markers": [
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "body-fields::002"
+      ],
+      "latency_ms": 618.7,
+      "model_usage": {
+        "prompt_tokens": 1199,
+        "completion_tokens": 81,
+        "total_tokens": 1280,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 943
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，明确指出 Field 应从 pydantic 导入而非 fastapi，且引用证据 [E3] 直接支持该说法。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 65,
+          "total_tokens": 634,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 441
+        }
+      }
+    },
+    {
+      "id": "q006",
+      "question": "我的路径操作只接收一个 `Item` 模型参数，但希望请求体是 `{\"item\": {...}}` 这种带 `item` 键的形式。该怎么声明？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "使用特殊的 `Body` 参数 `embed`，例如 `item: Annotated[Item, Body(embed=True)]`，FastAPI 就会把模型内容嵌入到 `item` 键下。",
+      "answered": true,
+      "answer": "使用特殊的 Body 参数 embed：将参数声明为 `item: Annotated[Item, Body(embed=True)]`，FastAPI 就会期望请求体为 `{\"item\": {...}}` 这种带 item 键的形式，而不是直接平铺模型字段 [E2]。",
+      "citation_markers": [
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "body-multiple-params::006"
+      ],
+      "latency_ms": 918.1,
+      "model_usage": {
+        "prompt_tokens": 1678,
+        "completion_tokens": 94,
+        "total_tokens": 1772,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1422
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，正确给出 `item: Annotated[Item, Body(embed=True)]` 的声明方式，且引用证据 [E2] 明确支持 embed 参数及期望的 `{\"item\": {...}}` 请求体形式。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 743,
+          "completion_tokens": 90,
+          "total_tokens": 833,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 615
+        }
+      }
+    },
+    {
+      "id": "q007",
+      "question": "把模型里的 `tags` 声明为 `set[str]` 后，如果客户端传来的 JSON 中有重复标签，会发生什么？返回值也会去重吗？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "重复数据会被转换为一组唯一项；输出时即使源数据有重复，也会作为一组唯一项输出，并被相应标注/记录文档。",
+      "answered": true,
+      "answer": "将 `tags` 声明为 `set[str]` 后，即使请求中带有重复数据，这些数据也会被转换为一组唯一项 [E1]。输出该数据时，即使源数据有重复，也会作为一组唯一项输出，因此返回值同样会去重 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "body-nested-models::005"
+      ],
+      "latency_ms": 1047.8,
+      "model_usage": {
+        "prompt_tokens": 1849,
+        "completion_tokens": 96,
+        "total_tokens": 1945,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1593
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，覆盖了输入去重和输出去重两个要点，且引用证据 [E1] 明确支持这两点。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 617,
+          "completion_tokens": 64,
+          "total_tokens": 681,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 489
+        }
+      }
+    },
+    {
+      "id": "q008",
+      "question": "更新资源时 `PUT` 和 `PATCH` 有什么区别？为什么用 `PUT` 做部分更新可能会把没传的字段改回默认值？",
+      "answerable": true,
+      "question_type": "compare",
+      "reference_answer": "`PUT` 是替换式更新，请求体未包含的属性会取模型默认值（如 `tax` 变成 10.5）从而覆盖已存数据；`PATCH` 用于部分更新，只需发送要改的数据，其余保持不变，通常配合 `exclude_unset`。",
+      "answered": true,
+      "answer": "区别：PATCH 用于部分更新，只需发送想更新的数据，其余数据保持不变 [E1]；PUT 是替换式更新，未传的字段会被输入模型的默认值填充 [E5]。\n\n为什么 PUT 部分更新会改回默认值：用 PUT 发送不含已存储属性（如 \"tax\": 20.2）的请求体时，输入模型会取该字段的默认值（如 \"tax\": 10.5），于是保存的数据会带上这个“新的”默认值 [E5]。\n\n避免办法：生成不含输入模型默认值的 dict（使用 exclude_unset），这样只会更新用户实际设置的值，而不会用模型中的默认值覆盖已存储的值 [E4]；该技巧对 PUT 同样适用，但 PATCH 就是为这种用例设计的 [E2]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "body-updates::003",
+        "body-updates::009",
+        "body-updates::008",
+        "body-updates::002"
+      ],
+      "latency_ms": 1531.9,
+      "model_usage": {
+        "prompt_tokens": 1424,
+        "completion_tokens": 221,
+        "total_tokens": 1645,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1168
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确说明了 PUT 替换式更新与 PATCH 部分更新的区别，解释了 PUT 未传字段被模型默认值填充的原因，并给出 exclude_unset 的避免办法，关键事实均有引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1390,
+          "completion_tokens": 79,
+          "total_tokens": 1469,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1134
+        }
+      }
+    },
+    {
+      "id": "q009",
+      "question": "查询参数 `q` 是可选的，但我想在提供了它的前提下限制最大长度为 50 个字符，用 `Annotated` 写法应该怎么声明？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "写成 `q: Annotated[str | None, Query(max_length=50)] = None`：在 `Annotated` 中加入 `Query(max_length=50)`，默认值仍为 `None`，参数保持可选。",
+      "answered": true,
+      "answer": "使用 `Annotated` 时，把 `Query(max_length=50)` 放进 `Annotated`，同时保留默认值 `None` 以保持参数可选：\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Query\n\n@app.get(\"/items/\")\nasync def read_items(q: Annotated[str | None, Query(max_length=50)] = None):\n    ...\n```\n\n要点：\n- 默认值仍为 `None`，所以 `q` 仍是可选参数 [E2]。\n- `Query(max_length=50)` 放在 `Annotated` 中，告诉 FastAPI 该值需要额外校验，最大长度为 50 个字符 [E2]。\n- FastAPI 会校验数据、在无效时返回清晰错误，并在 OpenAPI 中记录该参数 [E2]。",
+      "citation_markers": [
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "query-params-str-validations::005"
+      ],
+      "latency_ms": 883.0,
+      "model_usage": {
+        "prompt_tokens": 1485,
+        "completion_tokens": 231,
+        "total_tokens": 1716,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1229
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案给出的声明 `q: Annotated[str | None, Query(max_length=50)] = None` 与参考答案完全一致，并正确说明了默认值 None 保持可选、Query 放入 Annotated 实现最大长度校验，且所有关键事实均有引用证据 [E2] 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 838,
+          "completion_tokens": 97,
+          "total_tokens": 935,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 710
+        }
+      }
+    },
+    {
+      "id": "q010",
+      "question": "路径参数 `item_id` 是整数，我想要求它大于等于 1，应该给 `Path(...)` 传哪个校验参数？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "使用 `ge=1`：`item_id` 必须是一个整数，值要大于等于 1。",
+      "answered": true,
+      "answer": "应给 `Path(...)` 传 `ge=1`，表示 `item_id` 必须大于等于 1 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "path-params-numeric-validations::007"
+      ],
+      "latency_ms": 1028.9,
+      "model_usage": {
+        "prompt_tokens": 1494,
+        "completion_tokens": 62,
+        "total_tokens": 1556,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1238
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案正确指出应传 ge=1，且引用证据明确说明使用 ge=1 后 item_id 必须为大于等于 1 的整数，语义与参考答案一致。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 497,
+          "completion_tokens": 71,
+          "total_tokens": 568,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 241
+        }
+      }
+    },
+    {
+      "id": "q011",
+      "question": "我在路径操作里把 `session_id` 声明成普通参数（没有用 `Cookie`），结果它被当成了查询参数。这是为什么？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "必须使用 `Cookie` 声明 cookie 参数，否则该参数会被解释为查询参数；声明方式与 `Query`、`Path` 相同。",
+      "answered": true,
+      "answer": "因为必须使用 `Cookie` 声明 cookie 参数，否则该参数会被解释为查询参数 [E1]。声明方式与 Query、Path 相同，例如 `session_id: Annotated[str | None, Cookie()] = None` [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "cookie-params::003"
+      ],
+      "latency_ms": 612.6,
+      "model_usage": {
+        "prompt_tokens": 1364,
+        "completion_tokens": 88,
+        "total_tokens": 1452,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1108
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，准确说明了必须用 Cookie 声明否则会被当作查询参数，且声明方式与 Query、Path 相同；引用证据 [E1] 明确支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 649,
+          "completion_tokens": 75,
+          "total_tokens": 724,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 521
+        }
+      }
+    },
+    {
+      "id": "q012",
+      "question": "代码里写 `user_agent: str` 能接收到 HTTP 请求头 `user-agent` 吗？如果不想让下划线自动转连字符，该设置哪个参数？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "能。默认情况下 `Header` 会把参数名中的下划线（`_`）转换为连字符（`-`）来提取请求头；要禁用可设置 `Header(convert_underscores=False)`。",
+      "answered": true,
+      "answer": "能。默认情况下，Header 会把参数名中的下划线（_）转换为连字符（-）来提取请求头，因此 `user_agent` 会对应 HTTP 请求头 `user-agent`；HTTP 请求头不区分大小写，可以直接用 snake_case 声明 [E1]。若不想自动转换，把 Header 的 `convert_underscores` 参数设为 `False`，例如 `Header(convert_underscores=False)` [E1]；在 Header 参数模型中同样可以这样设置 [E2]。注意：设为 False 要慎重，有些 HTTP 代理和服务器不支持带下划线的请求头 [E1][E2]。",
+      "citation_markers": [
+        "E1",
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "header-params::004",
+        "header-param-models::005"
+      ],
+      "latency_ms": 1434.2,
+      "model_usage": {
+        "prompt_tokens": 1309,
+        "completion_tokens": 178,
+        "total_tokens": 1487,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1053
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，正确说明默认下划线转连字符、可用 Header(convert_underscores=False) 禁用，且所有关键事实均有 [E1][E2] 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1015,
+          "completion_tokens": 75,
+          "total_tokens": 1090,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 887
+        }
+      }
+    },
+    {
+      "id": "q013",
+      "question": "用户相关的数据模型为什么要拆成多个（例如输入模型、输出模型、数据库模型）？密码字段在这几个模型里分别该怎么安排？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "因为输入模型应该含密码、输出模型不应含密码、数据库模型可能需要包含哈希后的密码；拆分可避免把密码等字段返回给客户端。",
+      "answered": true,
+      "answer": "拆成多个模型是因为同一实体在不同场景下需要不同“状态”：用户实体可能有包含 password、包含 password_hash 以及不含密码等多种状态，可针对不同场景使用不同 Pydantic 模型并通过继承复用 [E4]。密码字段的安排：输入模型应含密码 [E1]；输出模型不应含密码 [E1]，例如用 UserIn 接收明文密码、用不含密码的 UserOut 作为 response_model，即使函数返回含密码的对象，响应也不会暴露密码 [E5]；数据库模型可能需要包含哈希后的密码 [E1]。不要存储明文密码，始终只存储可用于校验的安全哈希 [E1]；也不要在响应中发送明文密码 [E2]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "extra-models::001",
+        "response-model::005",
+        "extra-models::012",
+        "response-model::006"
+      ],
+      "latency_ms": 2047.8,
+      "model_usage": {
+        "prompt_tokens": 1424,
+        "completion_tokens": 189,
+        "total_tokens": 1613,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1168
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，覆盖了拆分原因及输入/输出/数据库模型中密码字段的安排，且所有关键事实均有引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1362,
+          "completion_tokens": 63,
+          "total_tokens": 1425,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1234
+        }
+      }
+    },
+    {
+      "id": "q014",
+      "question": "在 FastAPI 中使用 `datetime.datetime` 类型的参数或字段时，它在请求和响应里会以什么形式表示？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "在请求和响应中表示为 ISO 8601 格式的 `str`，例如 `2008-09-15T15:53:00+05:00`。",
+      "answered": true,
+      "answer": "在 FastAPI 中，`datetime.datetime` 类型的参数或字段在请求和响应中都会表示为 ISO 8601 格式的字符串（str），例如 `2008-09-15T15:53:00+05:00` [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "extra-data-types::002"
+      ],
+      "latency_ms": 2662.6,
+      "model_usage": {
+        "prompt_tokens": 1584,
+        "completion_tokens": 89,
+        "total_tokens": 1673,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1328
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，准确说明 datetime.datetime 在请求和响应中表示为 ISO 8601 格式的 str，并给出相同示例；引用证据 [E1] 明确支持该说法。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 739,
+          "completion_tokens": 76,
+          "total_tokens": 815,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 611
+        }
+      }
+    },
+    {
+      "id": "q015",
+      "question": "`jsonable_encoder()` 对一个含 `datetime` 的 Pydantic 模型调用后会返回什么？是 JSON 字符串吗？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "返回 JSON 兼容的 Python 数据结构（如 `dict`）：Pydantic 模型转为 `dict`、`datetime` 转为 `str`；它不是 JSON 格式的字符串。",
+      "answered": true,
+      "answer": "不是 JSON 字符串。jsonable_encoder() 接收 Pydantic 模型后返回一个 JSON 兼容的 Python 标准数据结构（例如 dict），其中 Pydantic 模型被转换为 dict，datetime 被转换为 ISO 格式的 str [E1]。教程明确说明它不会返回包含 JSON 格式数据的庞大 str，而是返回值和子值都与 JSON 兼容的 Python 数据结构，之后可用 json.dumps() 编码 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "encoder::002"
+      ],
+      "latency_ms": 692.5,
+      "model_usage": {
+        "prompt_tokens": 1831,
+        "completion_tokens": 128,
+        "total_tokens": 1959,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1575
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，准确说明返回 JSON 兼容的 Python 数据结构（如 dict）、Pydantic 模型转 dict、datetime 转 ISO 格式 str，且不是 JSON 字符串；引用证据 [E1] 完整支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 762,
+          "completion_tokens": 88,
+          "total_tokens": 850,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 634
+        }
+      }
+    },
+    {
+      "id": "q016",
+      "question": "`response_model` 参数和函数返回类型注解有什么区别？两者同时声明时以哪个为准？",
+      "answerable": true,
+      "question_type": "compare",
+      "reference_answer": "当返回的数据与声明类型不完全一致（例如返回 dict 或数据库对象却想用 Pydantic 模型做文档/校验）时，可用路径操作装饰器的 `response_model` 参数；若同时声明返回类型和 `response_model`，以后者为准并由 FastAPI 使用。",
+      "answered": true,
+      "answer": "区别：response_model 是路径操作装饰器（get、post 等）的参数，不是路径操作函数的参数 [E4]；它接收与 Pydantic 模型字段相同的类型（如 Pydantic 模型或 List[Item]），FastAPI 用它完成数据文档、校验，并将输出数据转换、过滤为该类型声明 [E3]。函数返回类型注解则主要供编辑器和 mypy 等工具使用 [E1]。当返回数据与声明类型不一致时（例如返回 dict 但声明为 Pydantic 模型），返回类型注解会让工具报错，此时应改用 response_model [E4]。两者同时声明时，response_model 具有优先级并由 FastAPI 使用 [E1]。此外，可用 response_model=None 禁用响应模型生成，同时保留返回类型注解 [E5]。",
+      "citation_markers": [
+        "E1",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "response-model::004",
+        "response-model::003",
+        "response-model::002",
+        "response-model::017"
+      ],
+      "latency_ms": 1107.0,
+      "model_usage": {
+        "prompt_tokens": 1468,
+        "completion_tokens": 216,
+        "total_tokens": 1684,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1212
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确覆盖了 response_model 与返回类型注解的区别、同时声明时 response_model 优先，以及 response_model=None 的用法，且各关键事实均有对应引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1427,
+          "completion_tokens": 72,
+          "total_tokens": 1499,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1299
+        }
+      }
+    },
+    {
+      "id": "q017",
+      "question": "响应里有 `tax`、`tags` 这类带默认值的字段，但我希望响应只返回实际设置过的值、省略默认值，应该设置哪个参数？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "在路径操作装饰器上设置 `response_model_exclude_unset=True`，响应中就只包含实际设置过的值，不包含那些未被设置的默认值。",
+      "answered": true,
+      "answer": "应设置路径操作装饰器参数 response_model_exclude_unset=True，这样响应中不会包含默认值，只包含实际设置的值 [E4]。注意：如果字段被显式设置为与默认值相同的值（如 tax=10.5、tags=[]），它们仍会包含在响应中 [E1]。",
+      "citation_markers": [
+        "E4",
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "response-model::019",
+        "response-model::021"
+      ],
+      "latency_ms": 958.1,
+      "model_usage": {
+        "prompt_tokens": 1843,
+        "completion_tokens": 104,
+        "total_tokens": 1947,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1587
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确给出 response_model_exclude_unset=True，并补充了显式设置与默认值相同的字段仍会返回这一正确细节，引用证据 E4、E1 均支持相应说法。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 915,
+          "completion_tokens": 75,
+          "total_tokens": 990,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 787
+        }
+      }
+    },
+    {
+      "id": "q018",
+      "question": "FastAPI 路径操作的默认响应状态码是多少？`201` 和 `204` 分别表示什么？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "`200` 是默认状态码；`201` 表示“已创建”；`204` 表示“无内容”，该响应不能包含响应体。",
+      "answered": true,
+      "answer": "FastAPI 路径操作的默认响应状态码是 200，表示一切“OK” [E1]。201 表示“已创建”，通常在数据库中创建新记录后使用 [E1]；204 表示“无内容”，用于没有为客户端返回内容时，因此该响应不能包含响应体 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "response-status-code::002"
+      ],
+      "latency_ms": 991.4,
+      "model_usage": {
+        "prompt_tokens": 1472,
+        "completion_tokens": 100,
+        "total_tokens": 1572,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1216
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，完整覆盖默认状态码 200、201 表示已创建、204 表示无内容且不能包含响应体，且所有关键事实均可在引用证据 [E1] 中找到支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 686,
+          "completion_tokens": 76,
+          "total_tokens": 762,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 174
+        }
+      }
+    },
+    {
+      "id": "q019",
+      "question": "我想彻底关闭 OpenAPI 模式和随之提供的文档界面，应该给 `FastAPI()` 传什么参数？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "把 `openapi_url` 设为 `None`（`openapi_url=None`）；这样也会禁用使用它的文档用户界面。",
+      "answered": true,
+      "answer": "给 `FastAPI()` 传入 `openapi_url=None`，即可完全禁用 OpenAPI 模式，同时也会禁用使用它的文档用户界面 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "metadata::010"
+      ],
+      "latency_ms": 535.7,
+      "model_usage": {
+        "prompt_tokens": 871,
+        "completion_tokens": 67,
+        "total_tokens": 938,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 615
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案一致，指出传入 openapi_url=None 可完全禁用 OpenAPI 模式并同时禁用文档界面，且引用证据 [E1] 明确支持该说法。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 471,
+          "completion_tokens": 71,
+          "total_tokens": 542,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 343
+        }
+      }
+    },
+    {
+      "id": "q020",
+      "question": "自动文档 UI 里标签（tags）的显示顺序是由什么决定的？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "由 `openapi_tags` 列表中每个标签元数据字典的顺序决定：列表里排在前面的标签在文档 UI 中先显示。",
+      "answered": true,
+      "answer": "标签在文档 UI 中的显示顺序由 openapi_tags 列表中各标签元数据字典的顺序决定，而不是按标签名字母顺序排列 [E1]。例如即使 users 排在 items 之后，只要把 users 的元数据字典放在列表第一位，它就会显示在前面 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "metadata::009"
+      ],
+      "latency_ms": 716.8,
+      "model_usage": {
+        "prompt_tokens": 842,
+        "completion_tokens": 95,
+        "total_tokens": 937,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 586
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，准确说明显示顺序由 openapi_tags 列表中标签元数据字典的顺序决定，且引用证据直接支持该结论及示例。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 413,
+          "completion_tokens": 66,
+          "total_tokens": 479,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 285
+        }
+      }
+    },
+    {
+      "id": "q021",
+      "question": "`Body()` 的 `examples` 和 `openapi_examples` 有什么区别？为什么 Swagger UI 里用前者看不到多个示例？",
+      "answerable": true,
+      "question_type": "compare",
+      "reference_answer": "`examples` 是 JSON Schema 中的示例列表；`openapi_examples` 是 OpenAPI 特定的示例，放在每个路径操作的详细信息中，结构是带 `summary`、`description`、`value` 等字段的 dict。当时 Swagger UI 不支持显示 JSON Schema 中的多个示例，所以要用 `openapi_examples` 展示多个示例。",
+      "answered": true,
+      "answer": "区别在于示例被放置的位置不同：`Body()` 的 `examples` 会成为请求体数据内部 JSON Schema 的一部分 [E4]；而 `openapi_examples` 对应的是 OpenAPI 特定的 `examples` 字段，它直接放在路径操作上，而不是放在各个 JSON Schema 里 [E2]。Swagger UI 里用前者看不到多个示例，是因为截至 2023-08-26，Swagger UI 不支持显示 JSON Schema 中数据的多个示例 [E1][E4]；而 OpenAPI 特定的 `examples` 字段 Swagger UI 早就支持，可用于在文档 UI 中展示不同示例 [E2]。为此 FastAPI 0.103.0 增加了 `openapi_examples` 参数来声明这个旧式 OpenAPI 特定的 `examples` 字段 [E1]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "cited_chunk_ids": [
+        "schema-extra-example::016",
+        "schema-extra-example::009",
+        "schema-extra-example::008"
+      ],
+      "latency_ms": 1236.3,
+      "model_usage": {
+        "prompt_tokens": 1379,
+        "completion_tokens": 217,
+        "total_tokens": 1596,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1123
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确说明了 examples 属于请求体 JSON Schema、openapi_examples 对应路径操作上的 OpenAPI 特定 examples 字段，并解释了 Swagger UI 不支持 JSON Schema 多示例及 FastAPI 0.103.0 新增参数的原因，关键事实均有引用支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1104,
+          "completion_tokens": 89,
+          "total_tokens": 1193,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 976
+        }
+      }
+    },
+    {
+      "id": "q022",
+      "question": "如果路径操作没有定义 `response_description`，FastAPI 会自动生成什么响应描述？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "FastAPI 会自动生成内容为 \"Successful response\" 的响应描述。",
+      "answered": true,
+      "answer": "如果没有定义响应描述，FastAPI 会自动生成内容为 \"Successful response\" 的响应描述 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "path-operation-configuration::007"
+      ],
+      "latency_ms": 662.0,
+      "model_usage": {
+        "prompt_tokens": 1365,
+        "completion_tokens": 57,
+        "total_tokens": 1422,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1109
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，且引用证据[E1]明确说明未定义响应描述时 FastAPI 自动生成 \"Successful response\"。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 59,
+          "total_tokens": 658,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 215
+        }
+      }
+    },
+    {
+      "id": "q023",
+      "question": "在 SQLModel 示例里，PATCH 更新 hero 时怎样只更新客户端实际发送的字段，而不用默认值覆盖已有数据？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "用 `exclude_unset=True` 得到只含客户端实际发送字段的 `dict`（`hero_data`），再用 `hero_db.sqlmodel_update(hero_data)` 更新已存储的 hero。",
+      "answered": true,
+      "answer": "使用 HeroUpdate 模型，其所有字段都是可选的（默认值为 None），因此客户端可以只发送想更新的字段 [E1]。在 PATCH 处理中，对收到的数据使用 exclude_unset=True 得到仅包含客户端实际发送字段的 dict，排除仅作为默认值存在的值 [E2]。然后用 hero_db.sqlmodel_update(hero_data) 将这些数据更新到 hero_db 上 [E2]。",
+      "citation_markers": [
+        "E1",
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "sql-databases::038",
+        "sql-databases::050"
+      ],
+      "latency_ms": 981.9,
+      "model_usage": {
+        "prompt_tokens": 2069,
+        "completion_tokens": 125,
+        "total_tokens": 2194,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1813
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案一致：使用全字段可选的 HeroUpdate，通过 exclude_unset=True 得到仅含客户端实际发送字段的 dict，再用 hero_db.sqlmodel_update(hero_data) 更新，且各关键事实均有 E1、E2 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1169,
+          "completion_tokens": 88,
+          "total_tokens": 1257,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1041
+        }
+      }
+    },
+    {
+      "id": "q024",
+      "question": "FastAPI 的 `HTTPException` 和 Starlette 的 `HTTPException` 有什么区别？注册自定义异常处理器时应该注册哪一个？",
+      "answerable": true,
+      "question_type": "compare",
+      "reference_answer": "FastAPI 的 `HTTPException` 继承自 Starlette 的，唯一区别是 FastAPI 的 `detail` 接受任意可转换为 JSON 的数据，而 Starlette 的只接受字符串；注册异常处理器时，应该注册来自 Starlette 的 `HTTPException`。",
+      "answered": true,
+      "answer": "区别：FastAPI 的 HTTPException 继承自 Starlette 的 HTTPException，唯一区别是 FastAPI 的 HTTPException 的 detail 字段接受任意可转换为 JSON 的数据，而 Starlette 的只接受字符串 [E1]。注册自定义异常处理器时，应注册到来自 Starlette 的 HTTPException，这样当 Starlette 内部代码、扩展或插件触发 Starlette HTTPException 时，你的处理器也能捕获并处理它 [E1]。代码中可继续触发 FastAPI 的 HTTPException，并可将 Starlette 的异常重命名为 StarletteHTTPException 以便同时使用两者 [E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "handling-errors::015"
+      ],
+      "latency_ms": 814.7,
+      "model_usage": {
+        "prompt_tokens": 1326,
+        "completion_tokens": 166,
+        "total_tokens": 1492,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1070
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了继承关系、detail 字段差异以及应注册 Starlette HTTPException 的要点，且所有关键事实均有引用证据 [E1] 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 674,
+          "completion_tokens": 69,
+          "total_tokens": 743,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 546
+        }
+      }
+    },
+    {
+      "id": "q025",
+      "question": "在 `main.py` 里写了 `if __name__ == \"__main__\": uvicorn.run(app, ...)`，这行什么时候会执行、什么时候不会？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "直接运行该文件（如 `uv run python myapp.py`）时，`__name__` 的值为 `\"__main__\"`，会执行；被其它文件 `import` 时不会执行。",
+      "answered": true,
+      "answer": "当直接运行该文件时执行，例如 `uv run python main.py`，此时 Python 自动创建的 `__name__` 变量值为 `\"__main__\"`，所以 `uvicorn.run(app, ...)` 会运行 [E1][E2]。当该文件被其他模块导入时不会执行，例如 `from main import app`，此时 `__name__` 不是 `\"__main__\"`，所以 `uvicorn.run(app, ...)` 不会被执行 [E1][E2]。",
+      "citation_markers": [
+        "E1",
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "debugging::004",
+        "debugging::003"
+      ],
+      "latency_ms": 2421.9,
+      "model_usage": {
+        "prompt_tokens": 1178,
+        "completion_tokens": 147,
+        "total_tokens": 1325,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 922
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致：直接运行文件时 __name__ 为 \"__main__\" 会执行 uvicorn.run，被其他模块导入时不会执行；引用证据 E1、E2 均支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 713,
+          "completion_tokens": 83,
+          "total_tokens": 796,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 585
+        }
+      }
+    },
+    {
+      "id": "q026",
+      "question": "我想用 FastAPI 实现 SSE 流式响应，应该使用哪个 response class，怎么在路径操作里声明？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "在路径操作函数中使用 `yield`，并设置 `response_class=EventSourceResponse`；`EventSourceResponse` 从 `fastapi.sse` 导入。",
+      "answered": true,
+      "answer": "使用 EventSourceResponse：从 fastapi.sse 导入 EventSourceResponse，并在路径操作装饰器中设置 response_class=EventSourceResponse [E2]。在路径操作函数中使用 yield 流式输出，每个被 yield 的项会被编码为 JSON 并放入 SSE 事件的 data: 字段发送 [E2][E5]。示例：@app.get(\"/items/stream\", response_class=EventSourceResponse) async def sse_items() -> AsyncIterable[Item]: for item in items: yield item [E2]。也可以使用常规 def 函数（非 async），同样用 yield，此时返回类型应为 Iterable[Item] [E4]。",
+      "citation_markers": [
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "server-sent-events::003",
+        "server-sent-events::006",
+        "server-sent-events::004"
+      ],
+      "latency_ms": 962.9,
+      "model_usage": {
+        "prompt_tokens": 1604,
+        "completion_tokens": 179,
+        "total_tokens": 1783,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1348
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案覆盖了参考答案的全部要点（使用 EventSourceResponse、从 fastapi.sse 导入、在路径操作装饰器中设置 response_class、函数内使用 yield），并补充了 JSON 编码与 def 函数用法的细节，均有引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1409,
+          "completion_tokens": 86,
+          "total_tokens": 1495,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1281
+        }
+      }
+    },
+    {
+      "id": "q027",
+      "question": "用 FastAPI 流式传输 JSON Lines 时，响应的内容类型是什么？它和普通 JSON 数组有什么区别？",
+      "answerable": true,
+      "question_type": "fact",
+      "reference_answer": "内容类型是 `application/jsonl`（不是 `application/json`）；它不是用 `[]` 包裹、用 `,` 分隔，而是每行一个 JSON 对象，彼此以换行符分隔。",
+      "answered": true,
+      "answer": "内容类型是 application/jsonl（而不是 application/json）[E1]。与普通 JSON 数组的区别：JSON 数组用 [] 包裹、各项之间用 , 分隔；JSON Lines 则是每行一个 JSON 对象，彼此以换行符分隔 [E1]。因此每个 JSON 对象内容中不能包含字面量换行符，但可以包含转义换行符（\\n）[E1]。",
+      "citation_markers": [
+        "E1"
+      ],
+      "cited_chunk_ids": [
+        "stream-json-lines::003"
+      ],
+      "latency_ms": 703.8,
+      "model_usage": {
+        "prompt_tokens": 1296,
+        "completion_tokens": 123,
+        "total_tokens": 1419,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1040
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案完整覆盖了内容类型 application/jsonl、与 JSON 数组在包裹符和分隔符上的区别，以及每行一个 JSON 对象的格式；额外提到的字面量换行符限制也有引用支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 666,
+          "completion_tokens": 78,
+          "total_tokens": 744,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 538
+        }
+      }
+    },
+    {
+      "id": "q028",
+      "question": "我有一组表单字段想复用 Pydantic 模型来声明（比如 `username`、`password`），应该怎么做？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "声明一个包含所需表单字段的 Pydantic 模型，然后把参数声明为 `Form`；FastAPI 会从表单数据中提取每个字段的数据并提供该模型。",
+      "answered": true,
+      "answer": "可以：声明一个包含 username、password 字段的 Pydantic 模型，然后在路径操作函数中把参数声明为 `Annotated[FormData, Form()]`，FastAPI 会从表单数据中提取各字段并填充该模型 [E3]。示例：\n\n```python\nfrom typing import Annotated\nfrom fastapi import FastAPI, Form\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass FormData(BaseModel):\n    username: str\n    password: str\n\n@app.post(\"/login/\")\nasync def login(data: Annotated[FormData, Form()]):\n    return data\n```\n\n注意必须显式使用 Form，否则参数会被当作查询参数或 JSON 请求体参数 [E1]。如需禁止模型之外的额外表单字段，可在模型中设置 `model_config = {\"extra\": \"forbid\"}`（FastAPI 0.114.0 起支持）[E2]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "request-forms::003",
+        "request-form-models::004",
+        "request-form-models::002"
+      ],
+      "latency_ms": 986.9,
+      "model_usage": {
+        "prompt_tokens": 1274,
+        "completion_tokens": 256,
+        "total_tokens": 1530,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1018
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致：声明含 username、password 的 Pydantic 模型并将参数声明为 Form，FastAPI 从表单数据提取字段填充模型；示例、必须显式使用 Form 及 extra=forbid 的补充说明均有 E1/E2/E3 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1257,
+          "completion_tokens": 95,
+          "total_tokens": 1352,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1129
+        }
+      }
+    },
+    {
+      "id": "q029",
+      "question": "我启用了 `allow_credentials=True`（需要跨域携带 Cookie），这时 `allow_origins`、`allow_methods`、`allow_headers` 还能用 `['*']` 吗？应该怎么配？",
+      "answerable": true,
+      "question_type": "how_to",
+      "reference_answer": "不能。`allow_credentials=True` 时，`allow_origins`、`allow_methods`、`allow_headers` 都不能设为 `['*']`，必须显式指定允许的源、方法和请求头。",
+      "answered": true,
+      "answer": "不能。当 allow_credentials 设为 True 时，allow_origins、allow_methods 和 allow_headers 都不能设为 ['*']，必须显式指定 [E1]。通配符 '*' 仅允许某些类型的通信，不包括涉及凭据的内容（如 Cookies、Bearer 令牌的 Authorization 请求头），因此最好显式指定允许的源 [E3]。配置方式：把允许的源写成具体列表（如 ['http://localhost', 'http://localhost:8080']），allow_methods 和 allow_headers 也列出具体的方法和请求头，而不是用 ['*'] [E1][E2]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "cors::006",
+        "cors::005",
+        "cors::004"
+      ],
+      "latency_ms": 948.5,
+      "model_usage": {
+        "prompt_tokens": 1309,
+        "completion_tokens": 175,
+        "total_tokens": 1484,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1053
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，明确指出 allow_credentials=True 时三个参数都不能用 ['*']，必须显式指定源、方法和请求头，且所引证据 E1/E2/E3 支持这些关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1270,
+          "completion_tokens": 80,
+          "total_tokens": 1350,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1142
+        }
+      }
+    },
+    {
+      "id": "q030",
+      "question": "只想托管静态文件时可以用 `StaticFiles`，而要托管带客户端路由的前端应用时，文档为什么建议改用 `app.frontend()`？两者是什么关系？",
+      "answerable": true,
+      "question_type": "compare",
+      "reference_answer": "`app.frontend()` 底层使用 `StaticFiles`，并额外处理客户端路由等，托管前端应优先用它。StaticFiles 挂载的应用是独立的，其内容不会出现在主应用的 OpenAPI 和文档里。",
+      "answered": true,
+      "answer": "两者是底层与封装的关系：app.frontend() 底层使用 StaticFiles，并在此基础上为前端提供额外优势，例如处理客户端路由 [E1]。\n\n建议改用 app.frontend() 的原因：\n1. 客户端路由需要回退行为。默认 fallback=\"auto\" 时，若前端目录存在 404.html，缺失的前端路径会以 404 提供该文件；否则若存在 index.html，缺失的浏览器导航路径会提供 index.html，这正是许多使用客户端路由的前端应用所期望的行为 [E4]。\n2. 它会按前端框架所需的约定提供构建输出目录（如 ./dist/）[E2]。\n3. FastAPI 会先检查路径操作，只有在没有普通路由匹配时才检查前端文件，因此 API 不受影响 [E2]。\n\n注意：app.frontend() 只提供前端构建已生成的静态文件，不运行服务端渲染 [E3]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "cited_chunk_ids": [
+        "static-files::001",
+        "frontend::001",
+        "frontend::010",
+        "frontend::005"
+      ],
+      "latency_ms": 2072.0,
+      "model_usage": {
+        "prompt_tokens": 1043,
+        "completion_tokens": 245,
+        "total_tokens": 1288,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 787
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案准确说明 app.frontend() 底层使用 StaticFiles 并额外处理客户端路由，且补充的 fallback、构建目录、路由优先级与不运行 SSR 等要点均有引用支持，与参考答案语义一致。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 970,
+          "completion_tokens": 75,
+          "total_tokens": 1045,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 842
+        }
+      }
+    },
+    {
+      "id": "q031",
+      "question": "用 `app.frontend(..., fallback=\"index.html\")` 托管 SPA 后，访问不存在的 `/dashboard/settings` 会返回什么？缺失的 JS/CSS 文件也会返回 index.html 吗？",
+      "answerable": true,
+      "question_type": "behavior",
+      "reference_answer": "对明确接受 HTML 的 `GET`/`HEAD` 请求，缺失路径会 fallback 到 `index.html`；缺失的 JavaScript、CSS 和图片等文件仍返回 `404`，`POST`/`PUT` 只匹配前端 fallback 时也返回 404。",
+      "answered": true,
+      "answer": "访问不存在的 `/dashboard/settings` 时，若请求是浏览器导航（GET/HEAD 且 Accept 为 text/html 或 application/xhtml+xml），会返回 index.html，由前端框架处理客户端路由 [E2]。缺失的 JS/CSS 等文件不会返回 index.html，仍会返回 404 [E2]。",
+      "citation_markers": [
+        "E2"
+      ],
+      "cited_chunk_ids": [
+        "frontend::003"
+      ],
+      "latency_ms": 952.2,
+      "model_usage": {
+        "prompt_tokens": 1275,
+        "completion_tokens": 105,
+        "total_tokens": 1380,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1019
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致：明确 GET/HEAD 且 Accept 为 HTML 的导航请求会 fallback 到 index.html，缺失的 JS/CSS 仍返回 404；仅省略了 POST/PUT 返回 404 这一非核心补充，引用证据 [E2] 支持其全部关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 738,
+          "completion_tokens": 101,
+          "total_tokens": 839,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 610
+        }
+      }
+    },
+    {
+      "id": "q032",
+      "question": "查询参数模型、Header 参数模型和 Cookie 参数模型在“可选参数模型”上的规则是否一致？如果一组字段里只发送其中一个，会发生什么？",
+      "answerable": true,
+      "question_type": "multi_section",
+      "reference_answer": "一致：用 `| None` 并把默认值设为 `None` 才可让这组参数变为可选；若只发送其中任意一个字段，FastAPI 就会验证模型并要求提供模型的所有字段。此外，每个模型的 `extra` 配置适用于所有同类参数。",
+      "answered": true,
+      "answer": "一致。三种参数模型都用 `| None` 并把默认值设为 `None` 来声明为可选 [E1][E2][E3]。若一组字段中一个都未发送，则对应参数为 `None`；若只发送其中任意一个，FastAPI 就会验证模型并要求所有字段都存在，因此只发一个会触发验证错误 [E1][E2][E3]。另外，Header 和 Cookie 的默认值、额外字段和 OpenAPI 规则与可选查询参数模型相同 [E1][E3]；但 Header 有例外：使用 `extra=\"allow\"` 时，即使未提供任何已声明字段，Host 等 headers 也会使模型被视为已提供 [E3]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "cited_chunk_ids": [
+        "cookie-param-models::006",
+        "query-param-models::006",
+        "header-param-models::007"
+      ],
+      "latency_ms": 1408.9,
+      "model_usage": {
+        "prompt_tokens": 1325,
+        "completion_tokens": 196,
+        "total_tokens": 1521,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1069
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，覆盖了三种模型可选规则一致、需用 | None 且默认 None、只发一个字段会触发模型验证并要求全部字段，以及 extra 配置适用于同类参数；额外补充的 Header extra=\"allow\" 例外也有引用支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1182,
+          "completion_tokens": 86,
+          "total_tokens": 1268,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1054
+        }
+      }
+    },
+    {
+      "id": "q033",
+      "question": "我想在同一个请求里同时接收文本表单字段和上传文件：该用哪些参数类型？能同时再声明一个 JSON `Body` 字段吗？",
+      "answerable": true,
+      "question_type": "multi_section",
+      "reference_answer": "同时使用 `File` 和 `Form` 声明文件和表单字段。不能同时声明要接收 JSON 的 `Body` 字段，因为此时请求体编码为 `multipart/form-data`，不是 `application/json`（这是 HTTP 协议的规定，不是 FastAPI 的限制）。",
+      "answered": true,
+      "answer": "在同一个请求中同时接收文本表单字段和上传文件时，应同时使用 `File` 和 `Form` 参数：文件可用 `bytes` 或 `UploadFile` 配合 `File()` 声明，文本字段用 `str` 配合 `Form()` 声明 [E2][E5]。不能同时再声明一个以 JSON 接收的 `Body` 字段，因为此时请求体编码为 `multipart/form-data` 而非 `application/json`，这是 HTTP 协议的规定 [E2][E3]。另外需先安装 `python-multipart` [E4]。",
+      "citation_markers": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "request-forms-and-files::003",
+        "request-files::006",
+        "request-forms-and-files::001",
+        "request-forms-and-files::004"
+      ],
+      "latency_ms": 831.8,
+      "model_usage": {
+        "prompt_tokens": 1370,
+        "completion_tokens": 164,
+        "total_tokens": 1534,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1114
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案覆盖了同时使用 File 和 Form、不能同时声明 JSON Body 字段及其 multipart/form-data 编码原因，并补充了 python-multipart 依赖，均与参考答案一致且引用证据支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1014,
+          "completion_tokens": 78,
+          "total_tokens": 1092,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 758
+        }
+      }
+    },
+    {
+      "id": "q034",
+      "question": "同时使用了 `yield` 依赖、中间件和 `BackgroundTasks` 时，它们的退出/执行先后顺序是怎样的？多个中间件之间又是谁先谁后？",
+      "answerable": true,
+      "question_type": "multi_section",
+      "reference_answer": "`yield` 依赖的退出代码在中间件之后运行；后台任务在所有中间件之后运行。多个中间件时，后添加的包裹在外层、请求时最外层先运行，响应时最外层最后运行。",
+      "answered": true,
+      "answer": "退出/执行顺序：使用 yield 的依赖，其退出代码在中间件之后运行 [E1]；后台任务（BackgroundTasks）在所有中间件之后运行 [E1]，且后台任务在响应发出之后执行 [E2]。因此整体顺序为：中间件 → yield 依赖退出代码 → 后台任务。\n\n多个中间件之间：每个新中间件都会包裹应用形成栈，最后添加的是最外层、最先添加的是最内层 [E4]。请求路径上最外层先运行，响应路径上最外层最后运行 [E4]。例如先 add MiddlewareA 再 add MiddlewareB，则请求顺序为 MiddlewareB → MiddlewareA → 路由，响应顺序为 路由 → MiddlewareA → MiddlewareB [E4]。",
+      "citation_markers": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "cited_chunk_ids": [
+        "middleware::001",
+        "background-tasks::005",
+        "middleware::004"
+      ],
+      "latency_ms": 1351.8,
+      "model_usage": {
+        "prompt_tokens": 1315,
+        "completion_tokens": 206,
+        "total_tokens": 1521,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1059
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案语义一致，正确说明了 yield 依赖退出代码在中间件之后、后台任务在所有中间件之后运行，以及多个中间件后添加者最外层、请求时最外层先运行、响应时最外层最后运行；所引证据 E1、E2、E4 均支持相应关键事实。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1215,
+          "completion_tokens": 97,
+          "total_tokens": 1312,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1087
+        }
+      }
+    },
+    {
+      "id": "q035",
+      "question": "按“更大的应用”拆成 `app/main.py` 和 `app/routers/` 后，`test_main.py` 应该放在哪里、怎么导入 `app` 并创建 `TestClient`？",
+      "answerable": true,
+      "question_type": "multi_section",
+      "reference_answer": "可以把 `test_main.py` 放在同一个 Python 包中（目录里带 `__init__.py`），通过相对导入从 `main` 模块导入 `app` 对象，再传入 app 创建 `TestClient`，并写普通的 `def test_...` 函数配合 `assert` 使用。",
+      "answered": true,
+      "answer": "把 `test_main.py` 放在 `app/` 包内（与 `main.py` 同目录，该目录有 `__init__.py`），即 `app/test_main.py` [E1]。因为测试文件与 `main.py` 在同一个包中，可用相对导入 `from .main import app` 导入 app 对象 [E1]。然后导入 `TestClient` 并传入 app 创建客户端：`from fastapi.testclient import TestClient`、`client = TestClient(app)` [E1]。测试函数用普通 `def`（非 `async def`），调用 `client.get(...)` 也不用 `await` [E5]。",
+      "citation_markers": [
+        "E1",
+        "E5"
+      ],
+      "cited_chunk_ids": [
+        "testing::005",
+        "testing::002"
+      ],
+      "latency_ms": 1068.6,
+      "model_usage": {
+        "prompt_tokens": 1829,
+        "completion_tokens": 180,
+        "total_tokens": 2009,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1573
+      },
+      "trace_steps": 3,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 1,
+        "max_search_rounds": 2,
+        "rewritten_queries": []
+      },
+      "judge": {
+        "correct": true,
+        "citations_support": true,
+        "rationale": "候选答案与参考答案一致：将 test_main.py 放在 app 包内（含 __init__.py），用相对导入 from .main import app，传入 app 创建 TestClient，并用普通 def 测试函数配合 assert；所有关键事实均有 E1、E5 支持。",
+        "missing_points": [],
+        "unsupported_claims": [],
+        "usage": {
+          "prompt_tokens": 1033,
+          "completion_tokens": 92,
+          "total_tokens": 1125,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 905
+        }
+      }
+    },
+    {
+      "id": "q036",
+      "question": "我想做一个实时聊天功能，应该怎样用 FastAPI 的 WebSocket 写服务端并让浏览器连接？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1499.0,
+      "model_usage": {
+        "prompt_tokens": 3453,
+        "completion_tokens": 98,
+        "total_tokens": 3551,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2941
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI WebSocket 服务端 浏览器连接 实时聊天"
+        ]
+      }
+    },
+    {
+      "id": "q037",
+      "question": "如何实现基于 JWT 的登录认证：用户登录成功后签发 token，之后的请求再校验它？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1019.4,
+      "model_usage": {
+        "prompt_tokens": 2775,
+        "completion_tokens": 102,
+        "total_tokens": 2877,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2263
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "JWT token 登录认证 OAuth2PasswordBearer 签发 token 校验"
+        ]
+      }
+    },
+    {
+      "id": "q038",
+      "question": "怎么用 `Depends` 声明可复用的依赖项，并在多个路径操作之间共享同一个 `get_db` 依赖？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1037.3,
+      "model_usage": {
+        "prompt_tokens": 4123,
+        "completion_tokens": 110,
+        "total_tokens": 4233,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3611
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "Depends 声明依赖项 get_db 路径操作 共享依赖"
+        ]
+      }
+    },
+    {
+      "id": "q039",
+      "question": "如何使用 `lifespan` 在应用启动时初始化连接池，并在应用关闭时释放资源？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1412.7,
+      "model_usage": {
+        "prompt_tokens": 4862,
+        "completion_tokens": 110,
+        "total_tokens": 4972,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 4350
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "lifespan 上下文管理器 应用关闭时释放资源 连接池"
+        ]
+      }
+    },
+    {
+      "id": "q040",
+      "question": "怎么用 Docker 打包 FastAPI 应用，并用 Gunicorn 启动多个 worker 部署到生产环境？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 939.3,
+      "model_usage": {
+        "prompt_tokens": 2108,
+        "completion_tokens": 98,
+        "total_tokens": 2206,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1596
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "Docker 容器 部署 FastAPI Gunicorn worker 生产环境"
+        ]
+      }
+    },
+    {
+      "id": "q041",
+      "question": "怎样让 `fastapi dev` 或 uvicorn 使用自签 HTTPS 证书启动？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1154.5,
+      "model_usage": {
+        "prompt_tokens": 2418,
+        "completion_tokens": 111,
+        "total_tokens": 2529,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1906
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "fastapi dev uvicorn SSL HTTPS 证书 ssl_keyfile ssl_certfile 自签证书"
+        ]
+      }
+    },
+    {
+      "id": "q042",
+      "question": "如何给接口加限流，比如限制每个 IP 每分钟最多 60 次请求？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 2564.6,
+      "model_usage": {
+        "prompt_tokens": 3862,
+        "completion_tokens": 90,
+        "total_tokens": 3952,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3350
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI 限流 中间件 每个 IP 每分钟请求次数 限制"
+        ]
+      }
+    },
+    {
+      "id": "q043",
+      "question": "如何用 `FileResponse` 或 `StreamingResponse` 让客户端下载一个大文件？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1232.6,
+      "model_usage": {
+        "prompt_tokens": 3271,
+        "completion_tokens": 92,
+        "total_tokens": 3363,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2759
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FileResponse StreamingResponse 下载大文件 自定义响应"
+        ]
+      }
+    },
+    {
+      "id": "q044",
+      "question": "怎么用 pytest fixture 在多个测试之间复用同一个 `TestClient` 实例？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1115.5,
+      "model_usage": {
+        "prompt_tokens": 3328,
+        "completion_tokens": 89,
+        "total_tokens": 3417,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2816
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "pytest fixture TestClient 复用 多个测试 共享实例"
+        ]
+      }
+    },
+    {
+      "id": "q045",
+      "question": "如何用 pytest-asyncio 为 async 路径操作函数编写异步测试？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1302.6,
+      "model_usage": {
+        "prompt_tokens": 3049,
+        "completion_tokens": 98,
+        "total_tokens": 3147,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2537
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "异步测试 pytest-asyncio async 函数 测试 FastAPI 高级教程"
+        ]
+      }
+    },
+    {
+      "id": "q046",
+      "question": "怎么用 Jinja2 模板渲染 HTML 页面，并从路径操作返回模板响应？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1226.0,
+      "model_usage": {
+        "prompt_tokens": 2861,
+        "completion_tokens": 101,
+        "total_tokens": 2962,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2349
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "Jinja2 模板 TemplateResponse 路径操作 返回 HTML 页面"
+        ]
+      }
+    },
+    {
+      "id": "q047",
+      "question": "如何配置 FastAPI 的日志，例如自定义日志级别和输出格式？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1129.7,
+      "model_usage": {
+        "prompt_tokens": 3122,
+        "completion_tokens": 87,
+        "total_tokens": 3209,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2610
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI 日志 logging 配置 自定义日志级别 输出格式"
+        ]
+      }
+    },
+    {
+      "id": "q048",
+      "question": "如何在路径操作里获取客户端 IP 地址？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1234.8,
+      "model_usage": {
+        "prompt_tokens": 3704,
+        "completion_tokens": 99,
+        "total_tokens": 3803,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3192
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI 请求对象 Request 获取客户端 IP 地址 client.host 路径操作函数"
+        ]
+      }
+    },
+    {
+      "id": "q049",
+      "question": "如何用 Alembic 初始化迁移环境，并自动生成、执行数据库迁移脚本？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1424.2,
+      "model_usage": {
+        "prompt_tokens": 3219,
+        "completion_tokens": 112,
+        "total_tokens": 3331,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2707
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "Alembic 初始化迁移环境 alembic init 自动生成迁移脚本 alembic revision --autogenerate 执行迁移 alembic upgrade head"
+        ]
+      }
+    },
+    {
+      "id": "q050",
+      "question": "如何在 FastAPI 中集成 GraphQL（例如使用 Strawberry）并定义查询？",
+      "answerable": false,
+      "question_type": "unanswerable",
+      "reference_answer": "",
+      "answered": false,
+      "answer": "当前已收录的教程中没有足够证据回答该问题。",
+      "citation_markers": [],
+      "cited_chunk_ids": [],
+      "latency_ms": 1084.9,
+      "model_usage": {
+        "prompt_tokens": 4203,
+        "completion_tokens": 92,
+        "total_tokens": 4295,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3691
+      },
+      "trace_steps": 5,
+      "tool_loop": {
+        "enabled": true,
+        "search_rounds": 2,
+        "max_search_rounds": 2,
+        "rewritten_queries": [
+          "FastAPI GraphQL Strawberry 集成 定义查询 schema"
+        ]
+      }
+    }
+  ]
+}
