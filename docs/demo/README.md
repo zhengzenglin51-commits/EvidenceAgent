@@ -1,5 +1,7 @@
 # EvidenceAgent · 3 分钟演示视频（v1）
 
+> 2026-12-20 晚注：视频是 v0.3 快照；v0.4–v1.0 的后续结果见 README / [portfolio/POST_V2_UPDATES.md](../portfolio/POST_V2_UPDATES.md)。
+
 ▶ **[观看 EvidenceAgent 3 分钟演示视频](EvidenceAgent_3min_demo.mp4)**（MP4，1280×720，约 3:05，6.0 MB）
 
 录制于 2026-12-20 01:04（CST），录的是本地 `evidence-agent serve --port 8765` 的真实页面。

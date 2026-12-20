@@ -63,7 +63,7 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 .\.venv\Scripts\python.exe scripts\run_answer_eval.py --questions eval\test_questions.v0.jsonl --stem answer_deepseek_holdout_v0
 ```
 
-脚本逐题调用 `deepseek-chat`（temperature=0，top_k=5）生成答案，再用同一个 `deepseek-chat` 按固定 rubric 做 LLM-as-judge，对照作者写的 `reference_answer` 与被引 excerpt。**这不是人工金标**：同模型自评可能偏宽，reference 也是作者/AI 初稿，只有一次 judge、没有第二评委或人工逐题标注。结果见下方“回答层”。
+脚本逐题调用 `deepseek-chat`（temperature=0，top_k=5）生成答案，再用同一个 `deepseek-chat` 按固定 rubric 做 LLM-as-judge，对照作者写的 `reference_answer` 与被引 excerpt。**这不是人工金标**：同模型自评可能偏宽，reference 也是作者/AI 初稿。主判是 `deepseek-chat`；已补 `deepseek-reasoner` 同 rubric 第二评审（holdout 33 条：correct 一致 33/33、引用支持 32/33），仍不是人工逐题复核（人工抽检表 0/15 已填）。结果见下方“回答层”。
 
 ## 评测结果（真实数字，2026-12-19）
 
@@ -269,3 +269,4 @@ FastAPI 文档来自 <https://github.com/fastapi/fastapi>，固定 commit `be154
 - [EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v2.pdf)
 - [Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v2.pdf)
 - [作品集包的说明与设计逻辑](docs/portfolio/README.md)
+- [v2 之后的口径更新（2026-12-20 晚）](docs/portfolio/POST_V2_UPDATES.md) — v2 PDF 是当天白天快照，后续 tool loop / embedding / holdout-B / CI / token 结果看这里。

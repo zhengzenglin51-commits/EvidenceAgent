@@ -3,6 +3,8 @@
 > 配套作品：EvidenceAgent — 可验证的 RAG 知识库问答 Agent
 > 适用：AI Agent / LLM 应用开发工程师 · 郑增林
 > 用法：先背 Q1 的 90 秒版；其余按「要点 → 参考回答」过，只引用 holdout，主动交代 judge 边界。
+>
+> **2026-12-20 晚注（v2 后更新）**：本文是 v2 快照；之后新增 v0.4 有界 tool loop、v0.5 embedding A/B、v0.6 缩减 cross-encoder、v0.7 抽检表（人工栏 0/15 未填）、v0.8 Actions CI、v0.9 holdout-B、v1.0 token 口径。文中「没有 tool loop / 未做 embedding A/B / 下一步」等旧说法以 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 与根 README 为准。
 
 ## 数字速记：先把口径说对
 
@@ -98,7 +100,7 @@
 
 **答题要点：** RRF 避免分数尺度不可比；k=60 常用默认；权重评测前固定；离线条件限制。
 
-**参考回答：** RRF 是 `score = 1/(k + rank_BM25) + 1/(k + rank_vec)`，k=60。只看排名，避免 BM25 与余弦分数尺度不可比，也对单路偶然高分稳健；k=60 是常用默认，不是调出来的。重排权重 0.60/0.30/0.10 在首轮评测前固定、没做超参搜索。没用预训练 embedding 或 cross-encoder，是因为当时本机不能拉 Hugging Face 模型、也没有缓存；先用完全离线方案建可复现 baseline。下一步在同一 holdout 上做 A/B 并明确披露。
+**参考回答：** RRF 是 `score = 1/(k + rank_BM25) + 1/(k + rank_vec)`，k=60。只看排名，避免 BM25 与余弦分数尺度不可比，也对单路偶然高分稳健；k=60 是常用默认，不是调出来的。重排权重 0.60/0.30/0.10 在首轮评测前固定、没做超参搜索。没用预训练 embedding 或 cross-encoder，是因为当时本机不能拉 Hugging Face 模型、也没有缓存；先用完全离线方案建可复现 baseline。（2026-12-20 晚更新：已做真实 embedding 与缩减 cross-encoder A/B，见 `POST_V2_UPDATES.md`；embedding-only Hit@5 1.000 但 MRR .713，cross-encoder 缩减协议无改善。）
 
 ### Q13. 检索指标 Hit@5、Recall@5、MRR@10、nDCG@10 分别是什么？gold 怎么来？
 
@@ -116,7 +118,7 @@
 
 **答题要点：** h007/h017/h023；恰是 3 个 top-5 miss；top-5 命中 32/32 对；先改检索。
 
-**参考回答：** h007（SQLite `check_same_thread`）与 h017（deprecated）被拒答，h023（路径参数可选）被判不完整/错误；它们正好是仅有的 3 个 top-5 未命中 gold 的题，h007 连 top-10 都没进；top-5 命中的 32 题 32/32 判对。说明主要瓶颈在检索，不在生成。下一步：查询改写、标题/代码块切片、预训练 embedding 或 cross-encoder 重排，再扩题量。但 n=35 很小，只能说明这批失败与检索有关，不能证明「所有错误都来自检索」。
+**参考回答：** h007（SQLite `check_same_thread`）与 h017（deprecated）被拒答，h023（路径参数可选）被判不完整/错误；它们正好是仅有的 3 个 top-5 未命中 gold 的题，h007 连 top-10 都没进；top-5 命中的 32 题 32/32 判对。说明主要瓶颈在检索，不在生成。下一步：查询改写、标题/代码块切片、预训练 embedding 或 cross-encoder 重排，再扩题量。但 n=35 很小，只能说明这批失败与检索有关，不能证明「所有错误都来自检索」。（2026-12-20 晚更新：已做 embedding / 缩减 cross-encoder A/B 与 holdout-B；opt-in tool loop 第 2 轮改写救回 h007/h017 → 34/35，但单次、不显著，h023 仍错；主口径仍 32/35。）
 
 ## 四、Tool Calling 与 Agent 工作流（Q16–Q18）
 
@@ -130,7 +132,7 @@
 
 **答题要点：** 当前是固定编排，不是 function calling；trace 记录；扩工具时的 schema、权限、预算、评测。
 
-**参考回答：** 当前没有让模型自主 function calling：编排器固定调 `search_docs` → generate → validate，trace 记录 `step=retrieve`、`tool=search_docs`、`input={query, mode, top_k}`、`output={chunk_ids, scores}`。只有一个工具时这样更可控、可测。若扩多工具：用 JSON Schema 定义 name / description / 参数；执行前校验并设白名单；只读优先，写操作人工确认；超时、重试、最大步数、token 预算；返回带证据 id 的结构化 observation；记完整 trace；评工具选择准确率与端到端成功率。
+**参考回答：** 当前没有让模型自主 function calling：编排器固定调 `search_docs` → generate → validate，trace 记录 `step=retrieve`、`tool=search_docs`、`input={query, mode, top_k}`、`output={chunk_ids, scores}`。只有一个工具时这样更可控、可测。若扩多工具：用 JSON Schema 定义 name / description / 参数；执行前校验并设白名单；只读优先，写操作人工确认；超时、重试、最大步数、token 预算；返回带证据 id 的结构化 observation；记完整 trace；评工具选择准确率与端到端成功率。 （2026-12-20 晚注：v0.4 已增 opt-in 有界 `search_docs` tool loop，默认关闭；最多 2 轮，模型可返回 `action=search` 改写 query；holdout 32→34/35，单次不显著、answer tokens +68.6%。）
 
 ### Q18. 你的 SSE 是真正流式输出吗？
 

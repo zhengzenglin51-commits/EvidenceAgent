@@ -48,7 +48,7 @@
 3. [x] **LLM judge 复核**：2026-12-20 18:00 轮次 —— 可人工填抽检表已生成：`docs/reviews/llm_judge_spotcheck_v0.{md,csv}`。15/33 judged（强制 h023、h033 + `random.Random(20261220).sample(31,13)` → h001,h003,h004,h009,h011,h013,h014,h020,h021,h022,h030,h032,h035），含 question / reference / answer / 引用 excerpt / 主审+二审决定；**人工栏 0/15 已填，未做人工复核，不能称人工金标**；h023、h033 分歧已记录。生成脚本 `scripts/build_llm_judge_spotcheck.py`。
 4. [x] **扩 holdout**：2026-12-20 19:00 轮次 —— 新增 `eval/test_questions.holdout_b_v0.jsonl` 15 道可回答题（b001–b015，fact 5 / how_to 6 / behavior 4）；`validate_questions.py` → questions 15 failures 0、quotes without chunk match 0、gold 全映射；115 条题面 unique 115。4 模式检索复评 `retrieval_holdout_b_v0`：hybrid_rerank Hit@1 .800 / Hit@5 1.000 / MRR .900 / nDCG .910；BM25 1.000 / .850；差 +.0500 CI [+.0000,+.1333] 含 0，不显著；n=15。**AI 起草、非盲测、未人工复核、不含拒答题、未做回答层** → 不替换主 holdout。另修 `render_report_md` 写死 35/50 题的问题，pytest 35 passed。
 5. [x] **GitHub CI / 工程卫生**：2026-12-20 18:30 轮次 —— 新增 `.github/workflows/tests.yml`（push/PR：Python 3.12 → pip install -e ".[dev]" → python -m evidence_agent.cli build → python -m pytest -q）。**首次 Actions 运行 success**（run 50613687245，commit 9d028bd；install / rebuild chunks / pytest 步骤都 success）。本地先模拟：删除 chunks.jsonl 后 build 哈希一致 + 34 passed。README 已加 badge（有真实 run 支撑）。
-6. [ ] **作品集/手册小修**：把最新第二评审、v2 链接、失败归因同步到任何仍有过时说法的地方；每改 PDF 都核对页数与文本。
+6. [x] **作品集/手册小修**：2026-12-20 20:00 轮次 —— 新增 `docs/portfolio/POST_V2_UPDATES.md`（v2 后 4 个改口 + v0.4–v1.0 更新 + 仍未做）；修 README 方法段的“没有第二评委”旧说法；更新 `docs/portfolio/README.md`（不再说还没做 tool loop/embedding/扩题）、INTERVIEW_QA.md/.html 的 Q12/Q15/Q17 + 顶部晚注；DEMO_SCRIPT/demo README 加 v0.3 快照说明；portfolio.html 加注释指向更新。**v2 PDF 未改**（仍 11/10 页快照；没有重生成）。
 7. [x] **成本/延迟记录**：2026-12-20 19:30 轮次 —— `eval/reports/cost_latency_v0.{md,json}` + `scripts/build_cost_latency_report.py`：默认 holdout answer 65,906 / judge 29,106 / 二审 33,385 tokens，延迟 P50/P95 786.6/1549.0ms；tool loop 111,125 (+68.6%) / 31,816 / 36,171，延迟 1080.4/1691.6ms；含 prompt/completion/cache 拆分、dev、检索延迟。**只报 token，不写货币价格**。
 
 ## 保护清单（任何轮次都不变）
@@ -63,4 +63,5 @@
 - v0.8 CI（2026-12-20）：GitHub Actions `tests` 首次运行 success（run 50613687245，commit 9d028bd）；workflow 先重建 chunks 再 pytest；本地模拟 34 passed。badge 有真实 run 支撑。
 - v0.9 holdout-B（2026-12-20，15 新可回答题，AI 起草+quote 程序校验）：hybrid_rerank Hit@5 1.000 / MRR .900；BM25 1.000 / .850；差 +.050 CI [+.000,+.133] 含 0 → 不得称显著；n=15、仅检索、非盲测、未人工复核、不含拒答题，**不得替代原 holdout**。
 - v1.0 token 口径（2026-12-20）：默认 holdout answer 65,906 + 主判 29,106 + 二审 33,385；tool loop 111,125 (+68.6%) + 31,816 + 36,171；延迟见 `eval/reports/cost_latency_v0.md`。**只报 token，不折算货币价格**。
+- v2 后口径（2026-12-20 晚）：`docs/portfolio/POST_V2_UPDATES.md` 是 v2 PDF 之后的权威更新；v2 PDF/HTML 是快照，未重生成。旧“没有第二评委 / 没有 tool loop / 未做 embedding A/B / 还没扩 holdout”已经过时；主口径仍 32/35。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

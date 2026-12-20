@@ -32,7 +32,7 @@ h3 + p{margin-top:0}
 h3 + blockquote{margin-top:1.5mm}
 .qa{break-inside:avoid}
 @media print { a { color: inherit } }
-</style></head><body><h1 id="evidenceagent">EvidenceAgent 面试问答手册</h1>
+</style></head><body><h1 id="evidenceagent">EvidenceAgent 面试问答手册</h1><p><strong>2026-12-20 晚注（v2 后更新）</strong>：本文是 v2 快照；v0.4 tool loop、v0.5 embedding A/B、v0.6 缩减 cross-encoder、v0.7 抽检表（0/15 未填）、v0.8 CI、v0.9 holdout-B、v1.0 token 口径见仓库 POST_V2_UPDATES.md 与 README。</p>
 <blockquote>
 <p>配套作品：EvidenceAgent — 可验证的 RAG 知识库问答 Agent
 适用：AI Agent / LLM 应用开发工程师 · 郑增林
@@ -95,7 +95,7 @@ h3 + blockquote{margin-top:1.5mm}
 <p><strong>参考回答：</strong> 四种都在 468 个 chunk 上：① BM25，jieba 中文 + ASCII 词，k1=1.5、b=0.75；② 向量：char_wb 2–4 gram TF-IDF（3 万特征）→ TruncatedSVD 128 维 → L2 归一化 → 余弦；③ RRF 混合：对两路全量排名做 <code>1/(60+rank)</code> 融合；④ 混合 top-30 上用 <code>0.60×BM25_norm + 0.30×vector_norm + 0.10×heading_overlap</code> 重排取 top-5。Holdout 35 题 MRR@10 依次 0.842 / 0.682 / 0.800 / 0.855，Hit@5 依次 0.914 / 0.857 / 0.914 / 0.914。向量基线是 TF-IDF+SVD，不是预训练 embedding；重排是透明特征规则，不是 cross-encoder。</p>
 </div><div class="qa"><h3 id="q12-rrf-embedding-cross-encoder">Q12. RRF 公式是什么？权重怎么来的？为什么不用 embedding 或 cross-encoder？</h3>
 <p><strong>答题要点：</strong> RRF 避免分数尺度不可比；k=60 常用默认；权重评测前固定；离线条件限制。</p>
-<p><strong>参考回答：</strong> RRF 是 <code>score = 1/(k + rank_BM25) + 1/(k + rank_vec)</code>，k=60。只看排名，避免 BM25 与余弦分数尺度不可比，也对单路偶然高分稳健；k=60 是常用默认，不是调出来的。重排权重 0.60/0.30/0.10 在首轮评测前固定、没做超参搜索。没用预训练 embedding 或 cross-encoder，是因为当时本机不能拉 Hugging Face 模型、也没有缓存；先用完全离线方案建可复现 baseline。下一步在同一 holdout 上做 A/B 并明确披露。</p>
+<p><strong>参考回答：</strong> RRF 是 <code>score = 1/(k + rank_BM25) + 1/(k + rank_vec)</code>，k=60。只看排名，避免 BM25 与余弦分数尺度不可比，也对单路偶然高分稳健；k=60 是常用默认，不是调出来的。重排权重 0.60/0.30/0.10 在首轮评测前固定、没做超参搜索。没用预训练 embedding 或 cross-encoder，是因为当时本机不能拉 Hugging Face 模型、也没有缓存；先用完全离线方案建可复现 baseline。（2026-12-20 晚更新：已做真实 embedding 与缩减 cross-encoder A/B，见 POST_V2_UPDATES.md；embedding-only Hit@5 1.000 但 MRR .713，cross-encoder 缩减协议无改善。）</p>
 </div><div class="qa"><h3 id="q13-hit5recall5mrr10ndcg10-gold">Q13. 检索指标 Hit@5、Recall@5、MRR@10、nDCG@10 分别是什么？gold 怎么来？</h3>
 <p><strong>答题要点：</strong> 定义 + gold 由 quote 派生 + 只看 retrieval；延迟口径。</p>
 <p><strong>参考回答：</strong> Gold chunk 由每题的 <code>evidence_quotes</code> 归一化后子串匹配得到，限定在该题 <code>source_files</code> 内；一条 quote 跨多块就映射多个 gold。Hit@1 / Hit@5：第一个 gold 是否在第 1 / 前 5；Recall@5：前 5 覆盖的 gold 比例；MRR@10：第一个 gold 排名倒数的均值（只看前 10）；nDCG@10：二元相关性按 log2 折损再除以理想 DCG。Hit@5 0.914 是 32/35，不是「准确率」。延迟是暖机后每条 3 次进程内检索的中位数，不含约 1.5 s 索引构建、生成与网络。</p>
@@ -104,14 +104,14 @@ h3 + blockquote{margin-top:1.5mm}
 <p><strong>参考回答：</strong> 不能声称更好。holdout 上重排 MRR@10 0.855，BM25 0.842，差 +0.0132；配对 bootstrap（5000 次）95% CI [−0.0082, +0.0456] 包含 0；2 胜 2 负 31 平。Hit@5 都是 0.914（32/35），Hit@1 28/35 对 27/35，nDCG@10 0.841 对 0.839。dev 更乐观（Hit@5 1.000）而 holdout 0.914，所以我只引用 holdout。结论：BM25 是强 baseline，重排只是当前最高点估计，统计上无法与 BM25 区分；上线若追求简单，BM25 是很好的默认。</p>
 </div><div class="qa"><h3 id="q15">Q15. 三个失败案例说明什么？下一步怎么改？</h3>
 <p><strong>答题要点：</strong> h007/h017/h023；恰是 3 个 top-5 miss；top-5 命中 32/32 对；先改检索。</p>
-<p><strong>参考回答：</strong> h007（SQLite <code>check_same_thread</code>）与 h017（deprecated）被拒答，h023（路径参数可选）被判不完整/错误；它们正好是仅有的 3 个 top-5 未命中 gold 的题，h007 连 top-10 都没进；top-5 命中的 32 题 32/32 判对。说明主要瓶颈在检索，不在生成。下一步：查询改写、标题/代码块切片、预训练 embedding 或 cross-encoder 重排，再扩题量。但 n=35 很小，只能说明这批失败与检索有关，不能证明「所有错误都来自检索」。</p>
+<p><strong>参考回答：</strong> h007（SQLite <code>check_same_thread</code>）与 h017（deprecated）被拒答，h023（路径参数可选）被判不完整/错误；它们正好是仅有的 3 个 top-5 未命中 gold 的题，h007 连 top-10 都没进；top-5 命中的 32 题 32/32 判对。说明主要瓶颈在检索，不在生成。下一步：查询改写、标题/代码块切片、预训练 embedding 或 cross-encoder 重排，再扩题量。（2026-12-20 晚更新：已做 embedding / 缩减 cross-encoder A/B 与 holdout-B；opt-in tool loop 第 2 轮改写救回 h007/h017 → 34/35，但单次、不显著，h023 仍错；主口径仍 32/35。）但 n=35 很小，只能说明这批失败与检索有关，不能证明「所有错误都来自检索」。</p>
 </div><h2 id="tool-calling-agent-q16q18">四、Tool Calling 与 Agent 工作流（Q16–Q18）</h2>
 <div class="qa"><h3 id="q16-agent-reactmulti-agentmcp">Q16. 你这个算 Agent 吗？为什么不用 ReAct、Multi-Agent、MCP 或长期记忆？</h3>
 <p><strong>答题要点：</strong> 更准确叫「带工具的单 Agent 工作流」；不自称 ReAct。</p>
 <p><strong>参考回答：</strong> 更准确是「带工具的单 Agent 工作流」或 grounded QA pipeline：有工具 <code>search_docs</code>、有状态与 trace、有「答还是拒答」的决策、有程序校验；但不是自主规划、自主选工具的 ReAct Agent，也没有多轮记忆。没为「Agent 味」硬上 Multi-Agent：一次检索 + 一次生成就够，多 Agent 只会增加延迟、成本和不可测性。若任务变成多文档、多 API、要写操作，我会引入 planner、工具路由、记忆与预算，并用端到端任务成功率评测。</p>
 </div><div class="qa"><h3 id="q17-tool-calling-search_docs">Q17. 你用了 tool calling 吗？search_docs 的输入输出是什么？怎么扩展第二个工具？</h3>
 <p><strong>答题要点：</strong> 当前是固定编排，不是 function calling；trace 记录；扩工具时的 schema、权限、预算、评测。</p>
-<p><strong>参考回答：</strong> 当前没有让模型自主 function calling：编排器固定调 <code>search_docs</code> → generate → validate，trace 记录 <code>step=retrieve</code>、<code>tool=search_docs</code>、<code>input={query, mode, top_k}</code>、<code>output={chunk_ids, scores}</code>。只有一个工具时这样更可控、可测。若扩多工具：用 JSON Schema 定义 name / description / 参数；执行前校验并设白名单；只读优先，写操作人工确认；超时、重试、最大步数、token 预算；返回带证据 id 的结构化 observation；记完整 trace；评工具选择准确率与端到端成功率。</p>
+<p><strong>参考回答：</strong> （2026-12-20 晚注：v0.4 已增 opt-in 有界 search_docs tool loop，默认关闭；最多 2 轮，模型可返回 action=search 改写 query。）当前默认仍是固定编排、没有让模型自主 function calling：编排器固定调 <code>search_docs</code> → generate → validate，trace 记录 <code>step=retrieve</code>、<code>tool=search_docs</code>、<code>input={query, mode, top_k}</code>、<code>output={chunk_ids, scores}</code>。只有一个工具时这样更可控、可测。若扩多工具：用 JSON Schema 定义 name / description / 参数；执行前校验并设白名单；只读优先，写操作人工确认；超时、重试、最大步数、token 预算；返回带证据 id 的结构化 observation；记完整 trace；评工具选择准确率与端到端成功率。</p>
 </div><div class="qa"><h3 id="q18-sse">Q18. 你的 SSE 是真正流式输出吗？</h3>
 <p><strong>答题要点：</strong> 不是逐 token；是计算完成后按阶段发 status → evidence → answer → trace → done；为什么；真流式怎么做。</p>
 <p><strong>参考回答：</strong> 不是逐 token 流式。当前是后端算完整条结果后，按 <code>status → evidence → answer → trace → done</code> 依次发 SSE 阶段事件；用 FastAPI <code>StreamingResponse</code>，加 <code>Cache-Control: no-cache</code> 与 <code>X-Accel-Buffering: no</code>。因为答案要整段通过引用校验后才放心展示，逐 token 会把未校验内容提前暴露；所以我叫它「阶段事件」，不叫「流式生成」。要做真流式，可以流式输出草稿、校验后替换，或先展示阶段事件、校验完成后一次性展示答案。</p>

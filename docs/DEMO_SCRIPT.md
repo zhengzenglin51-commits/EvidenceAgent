@@ -1,5 +1,7 @@
 # EvidenceAgent — 3 分钟演示脚本（v0.3，DeepSeek 版）
 
+> 2026-12-20 晚注：脚本与成片是 v0.3 快照；v0.4–v1.0 的实验结果见 README / [portfolio/POST_V2_UPDATES.md](portfolio/POST_V2_UPDATES.md)。脚本里“下一步补第二评委”等说法已被第二评审及后续实验更新。
+
 > 已录制 v1：[docs/demo/EvidenceAgent_3min_demo.mp4](demo/EvidenceAgent_3min_demo.mp4)（约 3:05，中文合成旁白 + 字幕；下面时间轴是目标稿，成片按实际语速略有出入）。
 
 > 录屏前：`.venv\Scripts\evidence-agent.exe serve --port 8765`，浏览器打开 <http://127.0.0.1:8765>。Key 已配置在本地 .env；**录屏时不要打开或展示 .env**。

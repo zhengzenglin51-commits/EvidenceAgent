@@ -1,4 +1,4 @@
-# EvidenceAgent 作品集包（v1）
+# EvidenceAgent 作品集包（v2 PDF + 2026-12-20 晚后续更新）
 
 > GitHub 仓库：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
 
@@ -28,10 +28,13 @@
 ## 当前就绪度
 
 - 已完成：作品集 v2、面试问答手册、GitHub 公开仓库（代码、评测、作品集）、EvidenceAgent v0.3 评测、[3 分钟演示视频](../../docs/demo/EvidenceAgent_3min_demo.mp4)、简历 GitHub 链接，以及 `deepseek-reasoner` 同 rubric 第二评审（correct 一致 33/33；引用支持 32/33）。
-- 还没做：按第 10 页计划补人工抽检、真实 embedding / cross-encoder 的 A/B、有界 tool loop、扩 holdout 题量。视频 v1 用系统中文 TTS 旁白，可后续用真声重录。
+- v2 之后（15:30–19:30）又完成 8 轮：opt-in 有界 tool loop v0.4、BGE embedding A/B v0.5、cross-encoder 重排 v0.6（缩减）、人工抽检表 v0.7（**待填 0/15**）、GitHub Actions CI v0.8、holdout-B 15 题 v0.9、token 口径 v1.0。**最新数字与 caveat 见 [POST_V2_UPDATES.md](POST_V2_UPDATES.md) 和根 README**。
+- 还没做：真人填 v0.7 抽检表（0/15 已填）；tool-loop 重复运行一致性；cross-encoder top-30 双池完整 A/B；真声重录。
+- **v2 的两个 PDF 与 HTML 是 2026-12-20 白天快照，未重新生成**；后续更新只在本文件 + `POST_V2_UPDATES.md` + README。
 - 没有真实用户、没有生产监控；不要把项目说成“生产级自主 Agent”。
 
 ## 更新记录
 
+- `晚`（2026-12-20 20:00）：v2 后口径同步 `POST_V2_UPDATES.md`（tool loop / embedding / cross-encoder / 抽检表 / CI / holdout-B / token）；未重生成 PDF。
 - `v2`（2026-12-20）：写入 GitHub 与演示链接、发布状态；加入第二评审（`eval/reports/answer_deepseek_holdout_judge2_v0.md`）与引用支持 32/33 的 caveat。
 - `v1`（2026-12-19）：首次随作品集和面试问答手册交付（已发送微信文件传输助手）。
