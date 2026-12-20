@@ -10,7 +10,7 @@
 
 > 状态：v0.3 / Day 3 可运行增量。评测时配置了本地 `DEEPSEEK_API_KEY`，用 `deepseek-chat` 完成 dev + holdout 回答层评测；判分来自同模型 LLM-as-judge，不是人工金标。检索与回答分开汇报。
 >
-> v0.4（2026-12-20）：**opt-in 有界 `search_docs` tool loop 实验**（默认关闭）已实现并完成 dev→holdout 首轮真实 LLM 对比：holdout 32/35→34/35 correct（同一 LLM judge、单次、不显著），answer tokens +68.6%；主结果口径仍是默认单轮的 32/35。见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+> v0.4（2026-12-20）：**opt-in 有界 `search_docs` tool loop 实验**（默认关闭）已实现并完成 dev→holdout 首轮真实 LLM 对比：holdout 32/35→34/35 correct（主判 deepseek-chat，第二评审 deepseek-reasoner 35/35 一致；单次、不显著），answer tokens +68.6%；主结果口径仍是默认单轮的 32/35。见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 
 ## 现在有什么
 
@@ -18,7 +18,7 @@
 - **四种可对比检索**：BM25、字符 n-gram TF-IDF → SVD 向量、RRF 混合、特征重排。
 - **真实评测**：两套各 50 题（dev + 独立 holdout，各 35 可回答 + 15 不可回答）；检索侧有 Hit@1/5、Recall@5、MRR@10、nDCG@10、P50/P95 延迟。
 - **回答编排**：`检索 → 证据 → 回答 → 引用校验 → 拒答`；产出答案、引用 JSON、证据列表与 trace。
- - **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。首次实测（holdout 32/35→34/35 correct，引用支持 33/33→34/35，answer tokens +68.6%；同一 LLM judge、单次、不显著）见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+ - **v0.4 有界 tool loop（实验，默认关闭）**：可选 `tool_loop=True`，最多 2 轮 `search_docs`，LLM 判断证据缺口 → 改写 query → 新证据去重合并（≤10 条）→ 同一套引用校验。首次实测（holdout 32/35→34/35 correct，引用支持 33/33→34/35，answer tokens +68.6%；第二评审 35/35 一致；单次、不显著）见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
 - **两种回答模式**：`extractive` 离线抽取基线（无需 Key，可复现）；`deepseek` JSON 生成 + 引用编号校验（需要 Key）。
 - **可演示界面**：EvidenceAgent Console（默认 `serve` 端口 8000；本次运行截图临时用 8765），支持 SSE 阶段事件、证据卡片、引用点击、执行轨迹。
 
@@ -83,7 +83,7 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 
 完整结果：[answer_deepseek_holdout_v0.md](eval/reports/answer_deepseek_holdout_v0.md) · [第二评审报告](eval/reports/answer_deepseek_holdout_judge2_v0.md) · [answer_extractive_holdout_v0.md](eval/reports/answer_extractive_holdout_v0.md)（同 judge 基线）。**dev 回答层**：34/35 正确（97.1%）、15/15 拒答、35/35 引用支持（[answer_deepseek_v0.md](eval/reports/answer_deepseek_v0.md)）——只用于调试，泛化引用只取 holdout。
 
-### v0.4 有界 tool loop · opt-in 首轮实测（2026-12-20，同一 LLM judge）
+### v0.4 有界 tool loop · opt-in 首轮实测（2026-12-20，主判 + 第二评审）
 
 `tool_loop=True`（默认关闭）允许最多 2 轮 `search_docs`：首轮证据不够时，模型按缺口改写 query 再搜。用同一 `deepseek-chat` rubric 判分、dev + holdout 各 50 题、**单次运行**（dev 跑完未改 prompt 即跑 holdout）：
 
@@ -98,7 +98,8 @@ Key 只放本地 `.env`（已在 `.gitignore`）；**不要把 Key 提交或贴�
 
 - 改善来自 **h007、h017**：首轮证据不足 → 第 2 轮改写 query → 找回 gold → judged correct。**h023 仍 incorrect**，且 `citations_support` 由 true 变 false → 引用支持 33/33→34/35（不是全面变好）。
 - dev 同步 34/35→35/35 correct（只用于调试，不作泛化）；可回答题中只有 1/35（dev）、2/35（holdout）真的触发第 2 轮，15/15 不可回答题都走了第 2 轮并仍拒答。
-- **单次、同一 LLM judge、非人工金标**：正确数 32→34（2 得 0 失），exact McNemar p=0.5，**不显著**；成本 +68.6% answer tokens。没有第二评审/重复运行。32/35 的默认单轮口径不变，34/35 是 opt-in 变体的首轮观测。详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+- **单次、同一 LLM judge、非人工金标**：正确数 32→34（2 得 0 失），exact McNemar p=0.5，**不显著**；成本 +68.6% answer tokens。**没有重复运行一致性**。32/35 的默认单轮口径不变，34/35 是 opt-in 变体的首轮观测。详见 [tool_loop_v0.md](eval/reports/tool_loop_v0.md)。
+- **第二评审（16:30）**：`deepseek-reasoner` 同 rubric 复判 35 条已作答：correct 34/35、citations_support 34/35，均与主审 **35/35 一致**（Cohen's κ=1.0），分歧 id 空；h007/h017 二审 True/True，h023 二审 False/False；tokens 36,171。仍是同 provider 家族的 LLM judge，非人工金标。
 
 ### 检索层 · holdout 主结果（35 道可回答题）
 
@@ -192,7 +193,7 @@ evidence-agent/
 
 **2026-12-20 已发布：** GitHub 公开仓库 <https://github.com/zhengzenglin51-commits/EvidenceAgent>；3 分钟演示视频；简历 v5 的 GitHub 链接；作品集 v2 + 第二评审（deepseek-reasoner，同 rubric）。
 
-**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；给 tool-loop 结果补第二评审与重复运行一致性；扩充 held-out 题量；真声重录演示。
+**还能继续做：** 人工逐题复核 LLM judge；真实 embedding / cross-encoder 的 A/B；tool-loop 重复运行一致性；扩充 held-out 题量；真声重录演示。
 
 ## 局限
 

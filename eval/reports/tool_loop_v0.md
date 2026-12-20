@@ -1,7 +1,7 @@
 # EvidenceAgent — 有界 `search_docs` tool loop（v0.4 实验）
 
 - 日期：2026-12-20（15:30 离线验证；16:00 真实 DeepSeek dev→holdout 首轮对比）
-- 状态：**已实现 + 离线验证 + 真实 LLM dev→holdout 单次对比**
+- 状态：**已实现 + 离线验证 + 真实 LLM dev→holdout 单次对比 + deepseek-reasoner 第二评审**
 - 相关：`src/evidence_agent/answer.py`（`tool_loop=True`）、`tests/test_answer.py`、`scripts/run_tool_loop_probe.py`
 - 原始结果：`eval/reports/answer_deepseek_tool_loop_dev_v0.{json,md}` · `eval/reports/answer_deepseek_tool_loop_holdout_v0.{json,md}`
 
@@ -37,7 +37,7 @@
 
 ## 真实 LLM 对比（2026-12-20 16:00，本轮）
 
-同一 `deepseek-chat`、同一 rubric、temperature 0、**单次运行**，没有人工复核，也没有第二评审。prompt/实现对 dev 与 holdout 相同（dev 结果出来后未改）。
+同一 `deepseek-chat`、同一 rubric、temperature 0、**单次运行**，没有人工复核（第二评审见下）。prompt/实现对 dev 与 holdout 相同（dev 结果出来后未改）。
 
 ### Holdout（35 可回答 + 15 不可回答，锁定题集）
 
@@ -79,9 +79,18 @@
 - 代价：holdout answer tokens 65,906 → 111,125（**+68.6%**，+45,219）；judge tokens +9.3%；P50 延迟 +37.4%；dev answer tokens +67.7%。
 - 运行前粗估：按字符数放大，round-1-only ≈ 69.9k prompt tokens，最坏全 50 题都走第 2 轮 ≈ 190.9k；实际 answer tokens dev 109,524 / holdout 111,125。没有批量重试，errors=0。
 
+### 第二评审（deepseek-reasoner，同 rubric，16:30）
+
+`scripts/run_second_judge.py --report eval/reports/answer_deepseek_tool_loop_holdout_v0.json --stem answer_deepseek_tool_loop_holdout_judge2_v0`。
+
+- 35 条已作答可回答样本全部复判：correct 判定 34 vs 34、**一致 35/35**，Cohen's κ=1.0；citations_support 34 vs 34、**一致 35/35**，κ=1.0；分歧 id 为空；errors=0。
+- h007、h017 的第二评审都是 correct=True / citations_support=True；h023 是 False/False（与主审一致）。
+- 第二评审 tokens 36,171（运行前按字符比例粗估 ≈36.2k，实际一致）；仍为同一 provider 家族的 LLM judge，不是人工金标。
+- 原件：`eval/reports/answer_deepseek_tool_loop_holdout_judge2_v0.{json,md}`。
+
 ### Caveats（不能省）
 
-- 答题和主判都是 `deepseek-chat`，temperature 0，每问单次；**没有重复运行一致性、没有第二评审**（第二评审 32/33 是默认单轮旧结果的），更不是人工金标。
+- 答题和主判都是 `deepseek-chat`，temperature 0，每问单次；已补 `deepseek-reasoner` 第二评审（correct 与 citations_support 均 35/35 一致，κ=1.0），但**没有重复运行一致性**，也不是人工金标。
 - holdout 未用于调 prompt/实现：loop 的 prompt 与代码在上一轮固定，dev 跑完未改即跑 holdout。但 dev 数字只用于调试，不是泛化成绩。
 - 34/35 是 opt-in 变体在本 35 题上的一次观测，n 小且不显著；主结果口径仍保留默认单轮的 32/35。
 - 第 2 轮只在模型自己返回 `action=search` 时触发；可回答题里触发率很低（dev 1/35、holdout 2/35）。
@@ -121,6 +130,6 @@
 
 ## 还没做 / 下一步
 
-- 对 tool-loop holdout 结果补第二评审（deepseek-reasoner，同 rubric）与重复运行一致性；当前没有。
+- 重复运行一致性仍未测（需要再跑一遍 dev/holdout）；第二评审已做（见上）。
 - 研究是否收紧「按缺口触发第 2 轮」的判定（现在模型很少对可回答题主动再搜），以及 +68.6% token 的成本是否值得。
-- 在本轮结果被人工/第二评审复核前，不把 34/35 写成新的主结论。
+- 即使第二评审一致，34/35 仍是一次运行、同一 provider 家族的结果；不把它写成新的主结论。
