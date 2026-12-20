@@ -19,6 +19,8 @@
 > v0.6（2026-12-20）：**cross-encoder 重排 A/B（缩减 top-10 协议）**：`bge-reranker-base` 重排 v0.5 的 RRF(BM25,BGE) frozen top-10 后，MRR@10 0.852→0.789、Hit@1 0.743→0.629、Hit@5 1.000→0.971 → **本轮没有改善**；原 top-30 双池运行 CPU >11 分钟无结果，已终止。见 [cross_encoder_ab_holdout_v0.md](eval/reports/cross_encoder_ab_holdout_v0.md)。
 >
 > v0.9（2026-12-20）：**扩 holdout**：新增 15 道可回答的 holdout-B 题（quote 程序校验 15/15 映射 gold，题面无重复），4 模式复评 **hybrid_rerank Hit@5 1.000 / MRR@10 0.900**、BM25 1.000 / 0.850（差 +0.050，CI 含 0，不显著）；**非盲测、未人工复核、不替换主结果**。见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)。
+>
+> v0.9 回答层（21:00）：holdout-B 默认单轮 **14/15 correct**（93.3%）、14/15 作答、引用支持 14/14；b014 因 top-5 只覆盖 2 个 gold 中的 1 个而拒答。同 judge、单次、非盲测、未人工复核。
 
 ## 现在有什么
 
@@ -173,9 +175,10 @@ Holdout 上：混合 + 特征重排的 MRR@10 0.855，BM25 0.842，差 +0.013；
 
 - 新题文件：[test_questions.holdout_b_v0.jsonl](eval/test_questions.holdout_b_v0.jsonl)（`b001`–`b015`，15 条全部 answerable）；`validate_questions.py` → 15/15 quote 可映射 gold、0 failures；dev+holdout 100 题 + 这 15 题题面共 115 条全部不重复。
 - 用现成 4 模式复评（未调参）：BM25 Hit@5 1.000 / MRR@10 0.850；TF-IDF 向量 0.867 / 0.602；混合 RRF 1.000 / 0.889；**混合+特征重排 1.000 / 0.900**。hybrid_rerank−BM25 的 MRR 差 +0.0500，95% CI [+0.0000, +0.1333]，2 胜 0 负 13 平 → CI 含 0，**仍不能声称显著改善**。
-- **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题，无回答层 LLM 判分）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试，35 passed）。
+- **非盲测、AI 起草、未人工复核**：本轮看过教程原文后新写，不替换原 locked holdout 的主结果；只做检索复评（15 可回答，无拒答题）。顺带修了 `render_report_md` 写死 35/50 题的模板问题（新增测试，35 passed）。
+- **回答层（21:00 补跑，默认单轮）**：**14/15 correct（93.3%）**、14/15 作答（93.3%）、among answered 14/14；引用支持 14/14（judged）；answer 20,067 / judge 11,387 tokens；P50/P95 681.7 / 1185.0 ms。唯一未作答 **b014**：gold 有 2 个 chunk，top-5 只命中 `query-params-str-validations::020` → 证据不足拒答。**同 deepseek-chat judge、单次、无第二评审/重复、非盲测**；不能与原 holdout 的 32/35 并表，也不改主口径。
 
-详见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md) 与 [retrieval_holdout_b_v0.md](eval/reports/retrieval_holdout_b_v0.md)。
+详见 [holdout_b_v0.md](eval/reports/holdout_b_v0.md)、[retrieval_holdout_b_v0.md](eval/reports/retrieval_holdout_b_v0.md) 与 [answer_deepseek_holdout_b_v0.md](eval/reports/answer_deepseek_holdout_b_v0.md)。
 
 ### 离线抽取基线的门控（holdout 诊断，不是回答准确率）
 

@@ -51,6 +51,7 @@
 6. [x] **作品集/手册小修**：2026-12-20 20:00 轮次 —— 新增 `docs/portfolio/POST_V2_UPDATES.md`（v2 后 4 个改口 + v0.4–v1.0 更新 + 仍未做）；修 README 方法段的“没有第二评委”旧说法；更新 `docs/portfolio/README.md`（不再说还没做 tool loop/embedding/扩题）、INTERVIEW_QA.md/.html 的 Q12/Q15/Q17 + 顶部晚注；DEMO_SCRIPT/demo README 加 v0.3 快照说明；portfolio.html 加注释指向更新。**v2 PDF 未改**（仍 11/10 页快照；没有重生成）。
 7. [x] **成本/延迟记录**：2026-12-20 19:30 轮次 —— `eval/reports/cost_latency_v0.{md,json}` + `scripts/build_cost_latency_report.py`：默认 holdout answer 65,906 / judge 29,106 / 二审 33,385 tokens，延迟 P50/P95 786.6/1549.0ms；tool loop 111,125 (+68.6%) / 31,816 / 36,171，延迟 1080.4/1691.6ms；含 prompt/completion/cache 拆分、dev、检索延迟。**只报 token，不写货币价格**。
 8. [x] **tool-loop 重复运行一致性**：2026-12-20 20:30 轮次 —— 同配置重跑 `answer_deepseek_tool_loop_holdout_rep2_v0`：correct 34/35、35/35 作答、15/15 拒答、citations_support 34/35，逐题判决与第 1 次 **35/35 一致**；第 2 轮触发同 h007/h017；answer tokens 110,283；P50/P95 1099.2/2562.5ms；文本非确定（22/50 answer 逐字同）。**仅 2 次运行，不能声称稳定；没重跑第二评审；不改主口径**。报告 `eval/reports/tool_loop_repeat_v0.md`。
+9. [x] **holdout-B 回答层复评**：2026-12-20 21:00 轮次 —— `answer_deepseek_holdout_b_v0`（默认单轮，deepseek-chat judge）：14/15 correct（93.3%）、14/15 作答、among answered 14/14、citations_support 14/14；answer 20,067 / judge 11,387 tokens；P50/P95 681.7/1185.0ms。唯一未作答 b014（gold 2 个 chunk，top5 只命中 020）。同 judge、单次、无第二评审/重复、非盲测、未人工复核 → 不改主口径。
 
 ## 保护清单（任何轮次都不变）
 
@@ -66,4 +67,5 @@
 - v1.0 token 口径（2026-12-20）：默认 holdout answer 65,906 + 主判 29,106 + 二审 33,385；tool loop 111,125 (+68.6%) + 31,816 + 36,171；延迟见 `eval/reports/cost_latency_v0.md`。**只报 token，不折算货币价格**。
 - v2 后口径（2026-12-20 晚）：`docs/portfolio/POST_V2_UPDATES.md` 是 v2 PDF 之后的权威更新；v2 PDF/HTML 是快照，未重生成。旧“没有第二评委 / 没有 tool loop / 未做 embedding A/B / 还没扩 holdout”已经过时；主口径仍 32/35。
 - v0.4 重复运行（2026-12-20 20:30）：第 2 次 holdout 逐题 correct/citations_support 与第 1 次 35/35 一致（均 34/35）、15/15 拒答、35/35 作答；tokens 110,283；延迟 1099.2/2562.5ms。只有 2 次、n=35，不得称“稳定”；未重跑第二评审。
+- v0.9b holdout-B 回答层（2026-12-20 21:00，默认单轮，n=15）：**14/15 correct**、14/15 作答、citations_support 14/14；b014 未作答（gold 2 个 chunk、top5 只 1 个）。同 judge、单次、非盲测、未人工复核；不得与原 holdout 32/35 并表当主结果。
 - 不要把 RAG 说成自主规划 Agent；不要声称生产级、真实用户、人工金标。

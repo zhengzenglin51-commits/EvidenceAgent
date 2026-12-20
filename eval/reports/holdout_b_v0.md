@@ -24,7 +24,25 @@ fact 5 · how_to 6 · behavior 4。来源文档：background-tasks、metadata、
 
 - hybrid_rerank − BM25 的 MRR@10 差：+0.0500，95% CI [+0.0000, +0.1333]，2 胜 / 0 负 / 13 平 → CI 下界为 0（含 0），按保守口径**仍不能声称显著改善**；n=15 很小。
 - 这和原 holdout 的结论方向一致：BM25 是强 baseline，hybrid_rerank 的点估计略高但不足以声称显著。
-- 本集只含可回答题，无拒答评估；只做检索复评，未跑回答层（LLM 判分）。
+- 本集只含可回答题，无拒答评估；回答层在 21:00 补跑（见下）。
+
+## 回答层复评（21:00，默认单轮，deepseek-chat judge）
+
+`python scripts/run_answer_eval.py --questions eval/test_questions.holdout_b_v0.jsonl --stem answer_deepseek_holdout_b_v0`
+
+| 指标 | 结果 |
+|---|---:|
+| n | 15 可回答 |
+| 有作答 | 14/15 = 93.3% |
+| judged correct（15 分母） | **14/15 = 93.3%** |
+| among answered correct | 14/14 = 100% |
+| 被引证据支持（14 judged） | 14/14 = 100% |
+| answer tokens / judge tokens | 20,067 / 11,387 |
+| 延迟 P50 / P95 | 681.7 / 1185.0 ms |
+
+- 唯一未作答 **b014**（问 Query 的 deprecated 与 include_in_schema）：它的 gold 有 2 个 chunk（`query-params-str-validations::019`、`::020`）；hybrid_rerank top-5 只命中 `::020`（first gold rank 1），缺 `::019` → 模型说证据不足。可能是 top-5 证据覆盖不全（**未调**）。
+- 同一 `deepseek-chat` 主判、单次运行；**无第二评审、无重复运行、未人工复核、非盲测**。不能与原 locked holdout 的 32/35 并表当主结果。
+- 原始报告：`eval/reports/answer_deepseek_holdout_b_v0.{json,md}`。
 
 ## 顺带修复
 
@@ -40,5 +58,5 @@ fact 5 · how_to 6 · behavior 4。来源文档：background-tasks、metadata、
 
 ## 下一步
 
-- 若要把它当正式第二套 holdout，需先冻结并做人工复核/回答层评测；当前只能算 15 道补充题。
-- 未做新题的回答层（LLM judge）与不可回答题。
+- 若要把它当正式第二套 holdout，需先冻结并做人工复核；当前只能算 15 道补充题。
+- 回答层已在 21:00 补跑（14/15 correct）；**未做不可回答题，也没有第二评审/重复/人工复核**。
