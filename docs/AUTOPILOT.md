@@ -5,8 +5,8 @@
 
 ## 固定边界
 
-- 仓库：`D:\edgu\evidence-agent`；公开仓库：https://github.com/zhengzenglin51-commits/EvidenceAgent （main）。
-- 可修改仓库内的代码/文档/评测/作品集；可运行测试、git commit、git push origin main。
+- 仓库：`D:\edgu\evidence-agent`；公开仓库：https://github.com/zhengzenglin51-commits/EvidenceAgent （main）；**Gitee 镜像（国内）**：https://gitee.com/zzl44021/EvidenceAgent （main，2026-12-21 由用户要求创建）。
+- 可修改仓库内的代码/文档/评测/作品集；可运行测试、git commit。每轮提交后 **push origin main，然后 push gitee main**（本地已配置 `gitee` remote；两端 SHA 应一致）。
 - **不做**：不读/打印/提交 `.env` 和 Key；不给其他人发消息；不删仓库、不改 private；不重写 git 历史；不编造指标；不把 LLM judge 称人工金标；不购买新服务/订阅或大额支出。
 - **可以**：使用 `.env` 中已有的 DeepSeek Key 做小规模本项目评测（先粗估 token，控制在少量调用；不批量重试）。
 - 每个 30 分钟轮次尽量在 10–20 分钟内完成一个「小而完整、可验证」的改进。做不完的记入 state，不要留半坏状态。

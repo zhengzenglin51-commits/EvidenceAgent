@@ -3,6 +3,7 @@
 [![tests](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/workflows/tests.yml/badge.svg)](https://github.com/zhengzenglin51-commits/EvidenceAgent/actions/workflows/tests.yml)
 
 > **GitHub 仓库**：<https://github.com/zhengzenglin51-commits/EvidenceAgent>
+> **Gitee 镜像（国内）**：<https://gitee.com/zzl44021/EvidenceAgent>（main 同步；主仓仍是 GitHub）
 > **作品集**：[EvidenceAgent 作品集（11 页 PDF）](docs/portfolio/EvidenceAgent_作品集_郑增林_v2.pdf) · **面试问答手册**：[Agent 开发工程师面试问答手册（10 页 PDF）](docs/portfolio/Agent开发工程师_面试问答手册_郑增林_v2.pdf)
 > **3 分钟演示**：[观看 EvidenceAgent 演示视频](docs/demo/EvidenceAgent_3min_demo.mp4)（1280×720 · 约 3:05 · 中文合成旁白与字幕）
 
