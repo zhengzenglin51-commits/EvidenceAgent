@@ -1,14 +1,15 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-21 21:06 +08:00
+updated: 2026-12-21 21:01 +08:00
 
 ## 当前状态
 
-- HEAD: b27d579（main == origin/main；本轮 state 记录随后另提交）
+- HEAD: c3d29b6（main == origin/gitee；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：连续第 36 轮无新候选（20:30）—— 候选队列 1–19 全部完成，无新可验证任务，未改代码、未重跑测试；git 干净，HEAD=远端 `b27d579`；最新 CI run **50795941064** (b27d579) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
+- 最新：**Gitee 国内镜像已建立（20:56，用户新指令）** —— 已创建并公开 `https://gitee.com/zzl44021/EvidenceAgent`（main）；Gitee API 验证 private=false、default_branch=main；本地 `gitee` remote 已配置；README 顶部加镜像链接，AUTOPILOT 写入后续每轮 push origin+gitee。首次推送 c98a875（全历史）；README/AUTOPILOT 更新 commit `c3d29b6`，local=origin=gitee；42 pytest passed。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
 - 候选队列 1–19 全部 [x]。仍未做/待人工：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
+- [x] **Gitee 国内镜像（用户新指令）**：公开 `zzl44021/EvidenceAgent`，`gitee` remote 已加；后续轮提交后同时 push origin 和 gitee。
 - Tests: 42 passed. 本文件所在 repo 的 `docs/AUTOPILOT.md` 是操作协议。
 - 新调度：`schedule-526c1565-7d94-407a-b553-8e77882ba870`，active，`new_once` 专用会话，每 30 分钟。旧已完成的 GitHub 发布巡检 `schedule-e452f16f-a0e8-48e9-baca-f12808f07f49` 仍是 paused。
 
@@ -97,3 +98,4 @@ updated: 2026-12-21 21:06 +08:00
 - 2026-12-21 19:30–20:06 — 第 57 轮：连续第 34 轮无新候选；未改代码、未重跑测试；git 干净、HEAD=远端 16d24de；最新 CI run 50785868941 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 19:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-21 20:00–20:36 — 第 58 轮：连续第 35 轮无新候选；未改代码、未重跑测试；git 干净、HEAD=远端 8c97365；最新 CI run 50791046321 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 20:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-21 20:30–21:06 — 第 59 轮：连续第 36 轮无新候选；未改代码、未重跑测试；git 干净、HEAD=远端 b27d579；最新 CI run 50795941064 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 20:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-21 20:56–21:01 — 第 60 轮（用户新指令）：建 Gitee 国内镜像。使用 Windows 凭据管理器中已存的 gitee.com 凭据（用户名 zzl44021，未输出密钥）调 Gitee API：空仓新建默认 private，push 全历史 `c98a875` 后 PATCH 设 `private=false` 成功；`git remote add gitee https://gitee.com/zzl44021/EvidenceAgent.git`。README 顶部加 Gitee 镜像链接、AUTOPILOT 增加 dual-push 规则。commit c3d29b6 已 push origin 和 gitee；`git ls-remote` 两端均为 c3d29b6；Gitee API private=false/default_branch=main；Gitee contents API 的 README 已含链接（raw 端有缓存，稍后再验）。42 pytest passed。
