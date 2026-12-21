@@ -1,12 +1,12 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-22 04:05 +08:00
+updated: 2026-12-22 04:35 +08:00
 
 ## 当前状态
 
-- HEAD: a1fcfc4（main == origin/gitee；本轮 state 记录随后另提交）
+- HEAD: c49c211（main == origin/gitee；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：第 75 轮无新候选（12月22日 04:00）—— Gitee 镜像已完成；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`a1fcfc4`；最新 CI run **50881138722** (a1fcfc4) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
+- 最新：第 76 轮无新候选（12月22日 04:30）—— Gitee 镜像已完成；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`c49c211`；最新 CI run **50886675981** (c49c211) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
 - 候选队列 1–19 全部 [x]。仍未做/待人工：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
 - [x] **Gitee 国内镜像（用户新指令）**：公开 `zzl44021/EvidenceAgent`，`gitee` remote 已加；后续轮提交后同时 push origin 和 gitee。
@@ -114,3 +114,4 @@ updated: 2026-12-22 04:05 +08:00
 - 2026-12-22 03:00–03:05 — 第 73 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=ba15344；最新 CI run 50869917383 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 03:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-22 03:30–03:35 — 第 74 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=8e41e8e；最新 CI run 50875514208 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 03:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-22 04:00–04:05 — 第 75 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=a1fcfc4；最新 CI run 50881138722 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 04:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-22 04:30–04:35 — 第 76 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=c49c211；最新 CI run 50886675981 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 04:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
