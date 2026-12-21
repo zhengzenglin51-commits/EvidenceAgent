@@ -1,12 +1,12 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-21 21:05 +08:00
+updated: 2026-12-21 21:35 +08:00
 
 ## 当前状态
 
-- HEAD: 00d9586（main == origin/gitee；本轮 state 记录随后另提交）
+- HEAD: e46b67a（main == origin/gitee；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：第 61 轮无新候选（21:00）—— Gitee 镜像已完成（GitHub/Gitee main=`00d9586`）；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`00d9586`；最新 CI run **50806165280** (00d9586) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
+- 最新：第 62 轮无新候选（21:30）—— Gitee 镜像已完成；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`e46b67a`；最新 CI run **50806441870** (e46b67a) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
 - 候选队列 1–19 全部 [x]。仍未做/待人工：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
 - [x] **Gitee 国内镜像（用户新指令）**：公开 `zzl44021/EvidenceAgent`，`gitee` remote 已加；后续轮提交后同时 push origin 和 gitee。
@@ -100,3 +100,4 @@ updated: 2026-12-21 21:05 +08:00
 - 2026-12-21 20:30–21:06 — 第 59 轮：连续第 36 轮无新候选；未改代码、未重跑测试；git 干净、HEAD=远端 b27d579；最新 CI run 50795941064 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 20:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-21 20:56–21:01 — 第 60 轮（用户新指令）：建 Gitee 国内镜像。使用 Windows 凭据管理器中已存的 gitee.com 凭据（用户名 zzl44021，未输出密钥）调 Gitee API：空仓新建默认 private，push 全历史 `c98a875` 后 PATCH 设 `private=false` 成功；`git remote add gitee https://gitee.com/zzl44021/EvidenceAgent.git`。README 顶部加 Gitee 镜像链接、AUTOPILOT 增加 dual-push 规则。commit c3d29b6 已 push origin 和 gitee；`git ls-remote` 两端均为 c3d29b6；Gitee API private=false/default_branch=main；Gitee contents API 的 README 已含链接（raw 端有缓存，稍后再验）。42 pytest passed。微信 21:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-21 21:00–21:05 — 第 61 轮：Gitee 镜像后的首个定时轮，无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=00d9586；最新 CI run 50806165280 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 21:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-21 21:30–21:35 — 第 62 轮：Gitee 同步后仍无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=e46b67a；最新 CI run 50806441870 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 21:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
