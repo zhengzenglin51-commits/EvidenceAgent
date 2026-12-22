@@ -1,12 +1,12 @@
 # AUTOPILOT_STATE
 
-updated: 2026-12-22 21:05 +08:00
+updated: 2026-12-22 21:35 +08:00
 
 ## 当前状态
 
-- HEAD: c1daf08（main == origin/gitee；本轮 state 记录随后另提交）
+- HEAD: 237f5e9（main == origin/gitee；本轮 state 记录随后另提交）
 - GitHub：https://github.com/zhengzenglin51-commits/EvidenceAgent （public）
-- 最新：第 109 轮无新候选（12月22日 21:00）—— Gitee 镜像已完成；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`c1daf08`；最新 CI run **51058133091** (c1daf08) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
+- 最新：第 110 轮无新候选（12月22日 21:30）—— Gitee 镜像已完成；本轮未改代码、未重跑测试；git 干净，HEAD=origin=gitee=`237f5e9`；最新 CI run **51064235417** (237f5e9) success。仍建议：可暂停该 30 分钟调度或给新方向；需人工：真人填 v0.7 抽检表（0/15）、真声重录。
 - 主口径仍默认单轮：**32/35 correct、15/15 拒答、主 judge 33/33 引用支持、第二评审 32/33、BM25 不显著**。tool-loop v0.4：34/35；holdout-B 回答层 14/15、重复一致、二审 14/14；holdout-B 不可回答 5/5 拒答；CE 两个 top-30 池均 negative。
 - 候选队列 1–19 全部 [x]。仍未做/待人工：真人填 v0.7 抽检表（0/15 已填）、真声重录；人工金标仍没有。
 - [x] **Gitee 国内镜像（用户新指令）**：公开 `zzl44021/EvidenceAgent`，`gitee` remote 已加；后续轮提交后同时 push origin 和 gitee。
@@ -148,3 +148,4 @@ updated: 2026-12-22 21:05 +08:00
 - 2026-12-22 20:00–20:05 — 第 107 轮：用户 19:51 问“怎么测试”，已教 8765 界面手测、pytest、15 条抽检表填法；复跑 pytest 42 passed（18.16s）；确认 8765 health ok（40 docs/468 chunks, has_deepseek_key=true）。未改代码；git 干净、HEAD=origin=gitee=7a5d42a；最新 CI run 51046539748 success。仍建议暂停调度或给新方向；微信 20:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-22 20:30–20:35 — 第 108 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=9dd899e；最新 CI run 51052147349 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 20:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
 - 2026-12-22 21:00–21:05 — 第 109 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=c1daf08；最新 CI run 51058133091 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 21:00 已发并截图确认→切回小瓜瓜→UIA 最小化。
+- 2026-12-22 21:30–21:35 — 第 110 轮：无新候选；未改代码、未重跑测试；git 干净、HEAD=origin=gitee=237f5e9；最新 CI run 51064235417 success。仍建议暂停调度或给新方向；待人工项同上。只写 state；微信 21:30 已发并截图确认→切回小瓜瓜→UIA 最小化。
